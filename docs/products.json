@@ -1,6 +1,18 @@
 {
  "products": [
   {
+   "id": "mos-999",
+   "name": "مطبخ MOS999 تجربة",
+   "categoryId": "720",
+   "image": "/photos/kitchen/k24.jpg",
+   "short": "موديل تجربة بيتضاف زي ما لوحة التحكم بتضيف.",
+   "long": "وصف كامل لموديل التجربة.",
+   "badge": "جديد",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
    "id": "mos-100",
    "name": "مطبخ MOS100",
    "categoryId": "720",
