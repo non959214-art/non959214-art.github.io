@@ -1,0 +1,76 @@
+# لوحة تحكم المتجر (Pages CMS) — بتعدّل ملف واحد: docs/products.json
+# الصور اللي بتترفع من الموبايل بتتحفظ في docs/photos وبيتكتب مسارها /photos/اسم-الصورة
+media:
+  input: docs/photos
+  output: /photos
+
+content:
+  - name: products
+    label: المنتجات
+    type: file
+    path: docs/products.json
+    fields:
+      - name: products
+        label: موديلات المتجر
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - name: name
+            label: اسم الموديل
+            type: string
+            required: true
+          - name: id
+            label: كود الموديل
+            type: string
+            required: true
+            description: 'بالإنجليزي من غير مسافات، مثال: MOS134 — الكود بيظهر في لينك الموديل ولازم يكون مختلف عن كل الموديلات'
+          - name: categoryId
+            label: القسم
+            type: select
+            required: true
+            options:
+              values:
+                - value: '720'
+                  label: مطبخ
+                - value: '721'
+                  label: سفره
+                - value: '722'
+                  label: نوم
+                - value: '723'
+                  label: نوم اطفال
+                - value: '724'
+                  label: ركنه
+                - value: '725'
+                  label: انتريه
+                - value: '727'
+                  label: وحدات تخزين
+                - value: '728'
+                  label: مكتب
+          - name: image
+            label: صورة الموديل
+            type: image
+            required: true
+          - name: short
+            label: وصف قصير
+            type: text
+            description: 'سطر أو سطرين بيظهروا تحت اسم الموديل'
+          - name: long
+            label: وصف كامل
+            type: text
+          - name: badge
+            label: شارة صغيرة
+            type: string
+            description: 'اختياري — زي: جديد أو عرض'
+          - name: priceLabel
+            label: السعر
+            type: string
+            description: 'اختياري — سيبيه فاضي لو مش عايزة تعرضي سعر'
+          - name: priceShort
+            label: السعر المختصر
+            type: string
+          - name: priceNote
+            label: ملاحظة على السعر
+            type: string

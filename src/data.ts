@@ -1,0 +1,636 @@
+// بيانات حيّة: main.tsx بيجيب products.json قبل ما يحمّل التطبيق ويحطّه هنا.
+// لو موجود بنستخدمه بدل النسخة المتجمّعة في الكود، فإضافة منتج من لوحة التحكم
+// بتظهر على الموقع من غير أي إعادة بناء.
+const LIVE: any = (globalThis as any).__STORE_DATA__ || null;
+
+const kitchen = '/photos/product-kitchen.webp';
+const phSalon = '/photos/p1-salon.jpg';
+const phDining = '/photos/p3-dining.jpg';
+const phTv = '/photos/p5-tvunit.jpg';
+const k01 = '/photos/kitchen/k01.jpg';
+const k02 = '/photos/kitchen/k02.jpg';
+const k03 = '/photos/kitchen/k03.jpg';
+const k04 = '/photos/kitchen/k04.jpg';
+const k05 = '/photos/kitchen/k05.jpg';
+const k06 = '/photos/kitchen/k06.jpg';
+const k07 = '/photos/kitchen/k07.jpg';
+const k08 = '/photos/kitchen/k08.jpg';
+const k09 = '/photos/kitchen/k09.jpg';
+const k10 = '/photos/kitchen/k10.jpg';
+const k11 = '/photos/kitchen/k11.jpg';
+const k12 = '/photos/kitchen/k12.jpg';
+const k13 = '/photos/kitchen/k13.jpg';
+const k14 = '/photos/kitchen/k14.jpg';
+const k15 = '/photos/kitchen/k15.jpg';
+const k16 = '/photos/kitchen/k16.jpg';
+const k17 = '/photos/kitchen/k17.jpg';
+const k18 = '/photos/kitchen/k18.jpg';
+const k19 = '/photos/kitchen/k19.jpg';
+const k20 = '/photos/kitchen/k20.jpg';
+const k21 = '/photos/kitchen/k21.jpg';
+const k22 = '/photos/kitchen/k22.jpg';
+const k23 = '/photos/kitchen/k23.jpg';
+const k24 = '/photos/kitchen/k24.jpg';
+const k25 = '/photos/kitchen/k25.jpg';
+const k26 = '/photos/kitchen/k26.jpg';
+const k27 = '/photos/kitchen/k27.jpg';
+const k28 = '/photos/kitchen/k28.jpg';
+const k29 = '/photos/kitchen/k29.jpg';
+const k30 = '/photos/kitchen/k30.jpg';
+const k31 = '/photos/kitchen/k31.jpg';
+const k32 = '/photos/kitchen/k32.jpg';
+const k33 = '/photos/kitchen/k33.jpg';
+const k34 = '/photos/kitchen/k34.jpg';
+const m01 = '/photos/desk/m01.jpg';
+const m02 = '/photos/desk/m02.jpg';
+const m03 = '/photos/desk/m03.jpg';
+const m04 = '/photos/desk/m04.jpg';
+const m05 = '/photos/desk/m05.jpg';
+const m06 = '/photos/desk/m06.jpg';
+const m07 = '/photos/desk/m07.jpg';
+const m08 = '/photos/desk/m08.jpg';
+
+
+// فيديو قصير لكل موديل: زوم هادي على نفس الصورة، ٦ ثواني، بدون صوت.
+const k01c = '/photos/clips/k01.mp4';
+const k02c = '/photos/clips/k02.mp4';
+const k03c = '/photos/clips/k03.mp4';
+const k04c = '/photos/clips/k04.mp4';
+const k05c = '/photos/clips/k05.mp4';
+const k06c = '/photos/clips/k06.mp4';
+const k07c = '/photos/clips/k07.mp4';
+const k08c = '/photos/clips/k08.mp4';
+const k09c = '/photos/clips/k09.mp4';
+const k10c = '/photos/clips/k10.mp4';
+const k11c = '/photos/clips/k11.mp4';
+const k12c = '/photos/clips/k12.mp4';
+const k13c = '/photos/clips/k13.mp4';
+const k14c = '/photos/clips/k14.mp4';
+const k15c = '/photos/clips/k15.mp4';
+const k16c = '/photos/clips/k16.mp4';
+const k17c = '/photos/clips/k17.mp4';
+const k18c = '/photos/clips/k18.mp4';
+const k19c = '/photos/clips/k19.mp4';
+const k20c = '/photos/clips/k20.mp4';
+const k21c = '/photos/clips/k21.mp4';
+const k22c = '/photos/clips/k22.mp4';
+const k23c = '/photos/clips/k23.mp4';
+const k24c = '/photos/clips/k24.mp4';
+const k25c = '/photos/clips/k25.mp4';
+const k26c = '/photos/clips/k26.mp4';
+const k27c = '/photos/clips/k27.mp4';
+const k28c = '/photos/clips/k28.mp4';
+const k29c = '/photos/clips/k29.mp4';
+const k30c = '/photos/clips/k30.mp4';
+const k31c = '/photos/clips/k31.mp4';
+const k32c = '/photos/clips/k32.mp4';
+const k33c = '/photos/clips/k33.mp4';
+const k34c = '/photos/clips/k34.mp4';
+const a01 = '/photos/salon/a01.jpg';
+const a02 = '/photos/salon/a02.jpg';
+const a03 = '/photos/salon/a03.jpg';
+const a04 = '/photos/salon/a04.jpg';
+const a05 = '/photos/salon/a05.jpg';
+const a06 = '/photos/salon/a06.jpg';
+const a07 = '/photos/salon/a07.jpg';
+
+const d01 = '/photos/dining/d01.jpg';
+const d02 = '/photos/dining/d02.jpg';
+const d03 = '/photos/dining/d03.jpg';
+const d04 = '/photos/dining/d04.jpg';
+const d05 = '/photos/dining/d05.jpg';
+const d06 = '/photos/dining/d06.jpg';
+const d07 = '/photos/dining/d07.jpg';
+const d08 = '/photos/dining/d08.jpg';
+const d09 = '/photos/dining/d09.jpg';
+const d10 = '/photos/dining/d10.jpg';
+
+const u01 = '/photos/storage/u01.jpg';
+const u02 = '/photos/storage/u02.jpg';
+
+const n01 = '/photos/kids/n01.jpg';
+const r01 = '/photos/corner/r01.jpg';
+const r02 = '/photos/corner/r02.jpg';
+const r03 = '/photos/corner/r03.jpg';
+const r04 = '/photos/corner/r04.jpg';
+const r05 = '/photos/corner/r05.jpg';
+const r06 = '/photos/corner/r06.jpg';
+const r07 = '/photos/corner/r07.jpg';
+const r08 = '/photos/corner/r08.jpg';
+const r09 = '/photos/corner/r09.jpg';
+const r10 = '/photos/corner/r10.jpg';
+const b01 = '/photos/bedroom/b01.jpg';
+const b02 = '/photos/bedroom/b02.jpg';
+const b03 = '/photos/bedroom/b03.jpg';
+const b04 = '/photos/bedroom/b04.jpg';
+const b05 = '/photos/bedroom/b05.jpg';
+const b06 = '/photos/bedroom/b06.jpg';
+const b07 = '/photos/bedroom/b07.jpg';
+
+const kitchenClips = [
+    k01c,
+    k02c,
+    k03c,
+    k04c,
+    k05c,
+    k06c,
+    k07c,
+    k08c,
+    k09c,
+    k10c,
+    k11c,
+    k12c,
+    k13c,
+    k14c,
+    k15c,
+    k16c,
+    k17c,
+    k18c,
+    k19c,
+    k20c,
+    k21c,
+    k22c,
+    k23c,
+    k24c,
+    k25c,
+    k26c,
+    k27c,
+    k28c,
+    k29c,
+    k30c,
+    k31c,
+    k32c,
+    k33c,
+    k34c,
+];
+
+const s01c = '/photos/clips/s01.mp4';
+const s02c = '/photos/clips/s02.mp4';
+const s03c = '/photos/clips/s03.mp4';
+const s04c = '/photos/clips/s04.mp4';
+const s05c = '/photos/clips/s05.mp4';
+const s06c = '/photos/clips/s06.mp4';
+const s07c = '/photos/clips/s07.mp4';
+const d01c = '/photos/clips/d01.mp4';
+const d02c = '/photos/clips/d02.mp4';
+const d03c = '/photos/clips/d03.mp4';
+const d04c = '/photos/clips/d04.mp4';
+const d05c = '/photos/clips/d05.mp4';
+const d06c = '/photos/clips/d06.mp4';
+const d07c = '/photos/clips/d07.mp4';
+const d08c = '/photos/clips/d08.mp4';
+const d09c = '/photos/clips/d09.mp4';
+const d10c = '/photos/clips/d10.mp4';
+const u01c = '/photos/clips/u01.mp4';
+const u02c = '/photos/clips/u02.mp4';
+const n01c = '/photos/clips/n01.mp4';
+const r01c = '/photos/clips/r01.mp4';
+const r02c = '/photos/clips/r02.mp4';
+const r03c = '/photos/clips/r03.mp4';
+const r04c = '/photos/clips/r04.mp4';
+const r05c = '/photos/clips/r05.mp4';
+const r06c = '/photos/clips/r06.mp4';
+const r07c = '/photos/clips/r07.mp4';
+const r08c = '/photos/clips/r08.mp4';
+const r09c = '/photos/clips/r09.mp4';
+const r10c = '/photos/clips/r10.mp4';
+const b01c = '/photos/clips/b01.mp4';
+const b02c = '/photos/clips/b02.mp4';
+const b03c = '/photos/clips/b03.mp4';
+const b04c = '/photos/clips/b04.mp4';
+const b05c = '/photos/clips/b05.mp4';
+const b06c = '/photos/clips/b06.mp4';
+const b07c = '/photos/clips/b07.mp4';
+const m01c = '/photos/clips/m01.mp4';
+const m02c = '/photos/clips/m02.mp4';
+const m03c = '/photos/clips/m03.mp4';
+const m04c = '/photos/clips/m04.mp4';
+const m05c = '/photos/clips/m05.mp4';
+const m06c = '/photos/clips/m06.mp4';
+const m07c = '/photos/clips/m07.mp4';
+const m08c = '/photos/clips/m08.mp4';
+
+const storageClips = [u01c, u02c];
+const kidsClips = [n01c];
+const cornerClips = [r01c, r02c, r03c, r04c, r05c, r06c, r07c, r08c, r09c, r10c];
+const bedroomClips = [b01c, b02c, b03c, b04c, b05c, b06c, b07c];
+const deskClips = [m01c, m02c, m03c, m04c, m05c, m06c, m07c, m08c];
+
+const diningClips = [
+    d01c,
+    d02c,
+    d03c,
+    d04c,
+    d05c,
+    d06c,
+    d07c,
+    d08c,
+    d09c,
+    d10c,
+];
+
+const salonClips = [
+    s01c,
+    s02c,
+    s03c,
+    s04c,
+    s05c,
+    s06c,
+    s07c,
+];
+
+const defaultStore = {
+    name: 'موبيليات المصطفى',
+    tagline: 'احلم وعلينا التنفيذ',
+    address: 'المنطقه الصناعيه بالمنيا الجديده-',
+    // لينك الفيسبوك اللي بعته، متحوّل لعنوان الصفحة الأصلي بعد ما اتأكد إنه نفس الصفحة.
+    facebook: 'https://www.facebook.com/100064191845307/',
+    copyright: '© 2026 موبيليات المصطفى',
+    // رقم واتساب المتجر (01099146879) — متخزّن هنا ومش بيتولّد منه أي لينك في نسخة المعاينة دي
+    whatsapp: '201099146879',
+    // لينك واتساب المتجر، بيتستخدم في زرار واحد بس تحت الصفحة (باقي الأزرار لسه مقفولة).
+    whatsappLink: 'https://wa.me/201099146879',
+    // سطر النبذة في صفحة «عن المتجر» بكلامها.
+    aboutText: 'دقة التفاصيل تعكس مهارة أيدٍ محترفة، لنقدم جودة تُرى وتدوم.',
+    // العنوان اللي بعته صاحب المصنع. اللوكيشن بالظبط لسه، فبنبحث بالعنوان.
+    mapQuery: 'المنطقة الصناعية، المنيا الجديدة، المنيا، مصر',
+    url: 'https://files.instinct.com/bxkpejqpxwmt',
+    facebookShare: 'https://www.facebook.com/share/19peh5WdTj/',
+};
+
+export const store: typeof defaultStore = LIVE && LIVE.store ? { ...defaultStore, ...LIVE.store } : defaultStore;
+
+// الخريطة: صورة خريطة جاهزة من OpenStreetMap (مش iframe، لأن الـ embed بيتمنع في الصفحة المستضافة).
+// عشان تغيّر اللوكيشن، غيّر الإحداثيات دي وشغّل make_map.py تاني.
+export const mapPoint = { lat: 28.0850987, lon: 30.8185382 };
+export const mapDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store.mapQuery)}`;
+
+// الواتساب مقفول في نسخة المعاينة دي: الرقم متخزّن فوق بس، ومفيش أي لينك بيتولّد منه.
+// لما المتجر يخلص، الأزرار ترجع تفتح الشات بالرسالة الجاهزة.
+// كل أزرار الواتساب في الموقع اتفعّلت على رقم المتجر بناءً على طلبها.
+export const whatsappReady = true;
+
+export type Category = { id: string; name: string; count: number; image: string };
+
+// صورة كل قسم: موديل واضح ومضوء من شغلها، بيتقرأ كإنه أوضة القسم على الموبايل.
+const defaultCategories: Category[] = [
+    { id: '720', name: 'مطبخ', count: 1, image: k03 },
+    { id: '721', name: 'سفره', count: 0, image: d03 },
+    { id: '722', name: 'نوم', count: 0, image: b02 },
+    { id: '723', name: 'نوم اطفال', count: 0, image: n01 },
+    { id: '724', name: 'ركنه', count: 0, image: r01 },
+    { id: '725', name: 'انتريه', count: 0, image: a03 },
+    { id: '727', name: 'وحدات تخزين', count: 0, image: u01 },
+    { id: '728', name: 'مكتب', count: 0, image: m01 },
+];
+
+export const categories: Category[] = LIVE && Array.isArray(LIVE.categories) && LIVE.categories.length > 0 ? LIVE.categories : defaultCategories;
+
+// صورة كل قسم بتتغير كل ٣ أيام: بنلف على موديلات القسم نفسه بس،
+// ومختارين من كل قسم أحسن صوره الواضحة، عشان الغلاف يفضل يقرأ كإنه القسم.
+const categoryCoverPools: Record<string, string[]> = {
+    '720': [k03, k08, k01, k06],
+    '721': [d03, d09, d07, d01],
+    '722': [b02, b03, b07],
+    '723': [n01],
+    '724': [r01, r04, r02],
+    '725': [a03, a06, a01],
+    '727': [u01, u02],
+    '728': [m01, m06, m03],
+};
+
+export const categoryCoverForDay = (catId: string, day: number, fallback: string): string => {
+    const pool = categoryCoverPools[catId];
+    if (!pool || pool.length === 0) return fallback;
+    const step = Math.floor(day / 3);
+    return pool[((step % pool.length) + pool.length) % pool.length];
+};
+
+// ترتيب الفئات في الصفحة الرئيسية زي ما طلبته: مطبخ، ركنة، انتريه، غرف نوم، غرف اطفال، سفرة، وبعدهم الباقي.
+const homeCategoryOrder = ['720', '724', '725', '722', '723', '721'];
+export const orderedCategories: Category[] = [
+    ...homeCategoryOrder.map((id) => categories.find((c) => c.id === id)).filter((c): c is Category => !!c),
+    ...categories.filter((c) => !homeCategoryOrder.includes(c.id)),
+];
+
+export type Product = {
+    id: string;
+    name: string;
+    categoryId: string;
+    short: string;
+    priceLabel: string;
+    priceShort: string;
+    priceNote: string;
+    badge: string;
+    image: string;
+    photos: string[];
+    clip: string;
+    // contain: الصورة تبان كاملة جوّه الإطار بدل ما تتقص (بنستخدمها في صورة الكولاج)
+    fit?: 'cover' | 'contain';
+    colors: { name: string; hex: string }[];
+    long: string;
+};
+
+// صور المطبخ الحقيقية بالترتيب اللي وصلت بيه. كل صورة = موديل لوحده.
+// الترقيم: MOS100 لحد MOS133 — بترتيب اللي وصل، بعد استبعاد الصور المكرّرة واللي عليها ووتر مارك
+export const kitchenPhotos = [
+    k01, k02, k03, k04, k05, k06,
+    k07, k08, k09, k10, k11, k12,
+    k13, k14, k15, k16, k17, k18,
+    k19, k20, k21, k22, k23, k24,
+    k25, k26, k27, k28, k29, k30,
+    k31, k32, k33, k34,
+];
+
+const kitchenShort = 'مطبخ عصري وأنيق تجربة طهي فريدة مع تصميمه المبتكر والمساحة الواسعة للتخزين.';
+
+const kitchenLong = 'مطبخ عصري وأنيق تجربة طهي فريدة مع تصميمه المبتكر والمساحة الواسعة للتخزين. ✨ استمتع بتحضير أشهى المأكولات بوخزانات مغلقة تحمي أدوات المطبخ وتمنع تناثر الغبار والأوساخ. ✨ 🚀 أطلق إبداعك مع سطح الطهي الكبير والمستدام الذي يلبي احتياجاتك المختلفة. 🛡️ احمي مطبخك وعائلتك من درجات الحرارة المرتفعة بفضل نظام التبريد الفعال والممتاز. 💧 استفد من نظام التصريف السهل الذي يجعل تنظيف المكان مهمة ممتعة وسريعة. المطبخ المثالي لأسلوب حياة عصري، يشمل: ⚡ طاقة تخزين عالية في الأجهزة المنزلية لسهولة الحركة والتنظيم. ⚡ 📦 توصيل مجاني وضمان كامل للمنتج. ⚡ مستلزمات المطبخ عالية الجودة والمتانة لضمان تجربة استخدام ممتعة. ✨ تصميم عصري وأنيق يتناسب مع ديكورات المطابخ المتنوعة. 🎁 عرض خاص لفترة محدودة! احصل على جهاز مطبخ إضافي مجانا عند شرائك لهذا المطبخ. لا تدع فرصتك الذهبية تفوتك واحصل على مطبخ الأحلام اليوم!';
+
+const kitchenColors = [
+    { name: 'بيج', hex: '#cbb79a' },
+    { name: 'ابيض', hex: '#f2f1ee' },
+    { name: 'اسود', hex: '#101010' },
+    { name: 'رمادي', hex: '#8b8b8b' },
+];
+
+const kitchenProducts: Product[] = kitchenPhotos.map((photo, i) => ({
+    id: `mos-${100 + i}`,
+    name: `مطبخ MOS${100 + i}`,
+    categoryId: '720',
+    short: kitchenShort,
+    // السعر مقفول على كل الموديلات لحد ما تتأكد الأرقام: مفيش سعر، ومفيش بديل مكانه.
+    priceLabel: '',
+    priceShort: '',
+    priceNote: '',
+    badge: '',
+    image: photo,
+    photos: [photo],
+    clip: kitchenClips[i],
+    colors: kitchenColors,
+    long: kitchenLong,
+}));
+
+// انتريهات: صور حقيقية وصلت من صاحبة المتجر، كل صورة موديل لوحده، والترقيم MOS300 وطالع (بطلبها).
+// السعر لسه ما وصلش، فمكان السعر سايبه فاضي ومش بيتعرض لحد ما يوصل الرقم.
+export const salonPhotos = [a01, a02, a03, a04, a05, a06, a07];
+
+const salonShort = 'موديل انتريه من مجموعة موبيليات المصطفى.';
+const salonLong = 'موديل انتريه من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر.';
+
+export const salonProducts: Product[] = salonPhotos.map((photo, i) => ({
+    id: `mos-${300 + i}`,
+    name: `انتريه MOS${300 + i}`,
+    categoryId: '725',
+    short: salonShort,
+    priceLabel: '',
+    priceShort: '',
+    priceNote: '',
+    badge: '',
+    image: photo,
+    photos: [photo],
+    clip: salonClips[i],
+    // a05 هي الصورة اللي فيها ٣ لوحات لنفس الطقم، فبنعرضها كاملة بدل ما تتقص
+    fit: i === 4 ? 'contain' : 'cover',
+    colors: [],
+    long: salonLong,
+}));
+
+// سفرة: صور حقيقية من صاحبة المتجر، كل صورة موديل لوحده، والترقيم MOS200 وطالع.
+// مفيش سعر لسه، ومفيش أي بديل مكتوب مكانه.
+export const diningPhotos = [d01, d02, d03, d04, d05, d06, d07, d08, d09, d10];
+
+const diningShort = 'موديل سفرة من مجموعة موبيليات المصطفى.';
+const diningLong = 'موديل سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر.';
+
+export const diningProducts: Product[] = diningPhotos.map((photo, i) => ({
+    id: `mos-${200 + i}`,
+    name: `سفرة MOS${200 + i}`,
+    categoryId: '721',
+    short: diningShort,
+    priceLabel: '',
+    priceShort: '',
+    priceNote: '',
+    badge: '',
+    image: photo,
+    photos: [photo],
+    clip: diningClips[i],
+    colors: [],
+    long: diningLong,
+}));
+
+// وحدات تخزين: صور حقيقية من صاحبة المتجر، MOS400 وطالع، ومن غير سعر لحد ما يوصل.
+export const storagePhotos = [u01, u02];
+
+const storageShort = 'وحدة تخزين من مجموعة موبيليات المصطفى.';
+const storageLong = 'وحدة تخزين من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر.';
+
+export const storageProducts: Product[] = storagePhotos.map((photo, i) => ({
+    id: `mos-${400 + i}`,
+    name: `وحدة تخزين MOS${400 + i}`,
+    categoryId: '727',
+    short: storageShort,
+    priceLabel: '',
+    priceShort: '',
+    priceNote: '',
+    badge: '',
+    image: photo,
+    photos: [photo],
+    clip: storageClips[i],
+    colors: [],
+    long: storageLong,
+}));
+
+// غرف اطفال: MOS500 وطالع، الترقيم مفتوح لحد ما توصل باقي الصور.
+export const kidsPhotos = [n01];
+
+const kidsShort = 'غرفة اطفال من مجموعة موبيليات المصطفى.';
+const kidsLong = 'غرفة اطفال من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر.';
+
+export const kidsProducts: Product[] = kidsPhotos.map((photo, i) => ({
+    id: `mos-${500 + i}`,
+    name: `نوم اطفال MOS${500 + i}`,
+    categoryId: '723',
+    short: kidsShort,
+    priceLabel: '',
+    priceShort: '',
+    priceNote: '',
+    badge: '',
+    image: photo,
+    photos: [photo],
+    clip: kidsClips[i],
+    colors: [],
+    long: kidsLong,
+}));
+
+// ركنة: MOS600 وطالع. غرف نوم: MOS700 وطالع. الترقيم مفتوح في الاتنين.
+export const cornerPhotos = [r01, r02, r03, r04, r05, r06, r07, r08, r09, r10];
+export const bedroomPhotos = [b01, b02, b03, b04, b05, b06, b07];
+
+const cornerShort = 'ركنة من مجموعة موبيليات المصطفى.';
+const cornerLong = 'ركنة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر.';
+const bedroomShort = 'غرفة نوم من مجموعة موبيليات المصطفى.';
+const bedroomLong = 'غرفة نوم من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر.';
+
+export const cornerProducts: Product[] = cornerPhotos.map((photo, i) => ({
+    id: `mos-${600 + i}`,
+    name: `ركنة MOS${600 + i}`,
+    categoryId: '724',
+    short: cornerShort,
+    priceLabel: '',
+    priceShort: '',
+    priceNote: '',
+    badge: '',
+    image: photo,
+    photos: [photo],
+    clip: cornerClips[i],
+    colors: [],
+    long: cornerLong,
+}));
+
+export const bedroomProducts: Product[] = bedroomPhotos.map((photo, i) => ({
+    id: `mos-${700 + i}`,
+    name: `غرفة نوم MOS${700 + i}`,
+    categoryId: '722',
+    short: bedroomShort,
+    priceLabel: '',
+    priceShort: '',
+    priceNote: '',
+    badge: '',
+    image: photo,
+    photos: [photo],
+    clip: bedroomClips[i],
+    colors: [],
+    long: bedroomLong,
+}));
+
+// مكتب: MOS800 وطالع — مكتبات ومكاتب دراسية، الترقيم مفتوح.
+export const deskPhotos = [m01, m02, m03, m04, m05, m06, m07, m08];
+
+const deskShort = 'مكتب من مجموعة موبيليات المصطفى.';
+const deskLong = 'مكتب من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر.';
+
+export const deskProducts: Product[] = deskPhotos.map((photo, i) => ({
+    id: `mos-${800 + i}`,
+    name: `مكتب MOS${800 + i}`,
+    categoryId: '728',
+    short: deskShort,
+    priceLabel: '',
+    priceShort: '',
+    priceNote: '',
+    badge: '',
+    image: photo,
+    photos: [photo],
+    clip: deskClips[i],
+    colors: [],
+    long: deskLong,
+}));
+
+const defaultProducts: Product[] = [...kitchenProducts, ...diningProducts, ...salonProducts, ...storageProducts, ...kidsProducts, ...cornerProducts, ...bedroomProducts, ...deskProducts];
+
+
+export const products: Product[] = LIVE && Array.isArray(LIVE.products) && LIVE.products.length > 0 ? LIVE.products : defaultProducts;
+
+/* ---------- مختارات اليوم: ٤ موديلات بتتغير كل يوم لوحدها ---------- */
+
+// ترتيب ثابت بيوزع الأقسام على الكتالوج: كل مرة بياخد القسم اللي لسه فيه
+// موديلات أكتر، وبيرفض ياخد نفس القسم مرتين ورا بعض، فالمطابخ (٣٤ موديل)
+// بتتفرش على الطول ومفيش أربع مطابخ ورا بعض.
+const featuredDeck: Product[] = (() => {
+    const queues = categories
+        .map((c) => ({ id: c.id, items: products.filter((p) => p.categoryId === c.id), at: 0 }))
+        .filter((q) => q.items.length > 0);
+    const deck: Product[] = [];
+    let prev = '';
+    const pick = (skipPrev: boolean) => {
+        let best = -1;
+        let bestLeft = -1;
+        queues.forEach((q, i) => {
+            const left = q.items.length - q.at;
+            if (left <= 0) return;
+            if (skipPrev && q.id === prev) return;
+            if (left > bestLeft) {
+                bestLeft = left;
+                best = i;
+            }
+        });
+        return best;
+    };
+    while (deck.length < products.length) {
+        let idx = pick(true);
+        if (idx < 0) idx = pick(false);
+        if (idx < 0) break;
+        deck.push(queues[idx].items[queues[idx].at]);
+        queues[idx].at += 1;
+        prev = queues[idx].id;
+    }
+    return deck;
+})();
+
+// رقم اليوم بتوقيت القاهرة: اليوم بيتقلب بعد نص الليل عندها.
+export const storeDayNumber = (now: Date = new Date()) => {
+    const key = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Africa/Cairo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }).format(now);
+    return Math.floor(Date.parse(`${key}T00:00:00Z`) / 86400000);
+};
+
+// ترتيب تاني لنفس الكتالوج، مزحزح، فصفوف اليوم ما بتاخدش نفس الموديلات.
+const offerDeck: Product[] = (() => {
+    const shift = Math.floor(featuredDeck.length / 3);
+    return [...featuredDeck.slice(shift), ...featuredDeck.slice(0, shift)];
+})();
+
+// أداة واحدة بتحسب صفوف اليوم كلها مع بعض، وبتمنع إن موديل يظهر في أكتر من صف
+// في نفس اليوم: أول صف بياخد اللي عايزه، واللي بعده بياخد من غير الموديلات اللي اتاخدت.
+const rowStart = (day: number, n: number, perRow: number, shift: number) => {
+    const perCycle = Math.max(1, Math.ceil(n / perRow));
+    const cycle = Math.floor(day / perCycle);
+    const pos = ((day % perCycle) + perCycle) % perCycle;
+    return (perRow * pos + ((cycle * shift) % n) + n * 4) % n;
+};
+
+const takeRow = (deck: Product[], count: number, start: number, taken: Set<string>): Product[] => {
+    const out: Product[] = [];
+    const n = deck.length;
+    for (let i = 0; i < n && out.length < count; i += 1) {
+        const p = deck[(start + i) % n];
+        if (taken.has(p.id)) continue;
+        out.push(p);
+        taken.add(p.id);
+    }
+    return out;
+};
+
+export type HomeRows = { featured: Product[]; offer: Product[]; best: Product[] };
+
+// الأكثر طلباً: صاحبة المتجر قالت إن كل موديل بعتته اتعمل أكتر من ٤٠ مرة،
+// فالكتالوج كله هو القايمة. لو حبت تقصرها على موديلات معينة، بنحط أرقامها هنا بس.
+export const bestSellerPool: string[] = products.map((p) => p.id);
+const BEST_ROW_SIZE = 4;
+
+export const homeRowsForDay = (day: number, pool: string[] = bestSellerPool): HomeRows => {
+    const taken = new Set<string>();
+    const featured = featuredDeck.length
+        ? takeRow(featuredDeck, 4, rowStart(day, featuredDeck.length, 4, 11), taken)
+        : [];
+    const offer = offerDeck.length
+        ? takeRow(offerDeck, 2, rowStart(day, offerDeck.length, 2, 7), taken)
+        : [];
+    // القايمة اللي بتوصل من صاحبة المتجر بترتب على ترتيب الكتالوج المخلوط،
+    // عشان الصف ما يطلعش أربع مطابخ ورا بعض.
+    const deckIndex = new Map(featuredDeck.map((p, i) => [p.id, i]));
+    const bestDeck = pool
+        .map((id) => products.find((p) => p.id === id))
+        .filter((p): p is Product => !!p)
+        .sort((a, b) => (deckIndex.get(a.id) ?? 0) - (deckIndex.get(b.id) ?? 0));
+    // كل يومين: بنقسم اليوم على ٢ فالصف بيتغير مرة كل يومين.
+    const best = bestDeck.length
+        ? takeRow(bestDeck, Math.min(BEST_ROW_SIZE, bestDeck.length), rowStart(Math.floor(day / 2), bestDeck.length, BEST_ROW_SIZE, 5), taken)
+        : [];
+    return { featured, offer, best };
+};
+
+export const money = (n: number) => `${n.toLocaleString('en-US')} ج.م`;
