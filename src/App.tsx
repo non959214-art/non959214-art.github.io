@@ -284,7 +284,15 @@ function Home() {
     // لعبة الطريق: قسم في آخر الصفحة الرئيسية، وبتتفتح كمان من لينك المشاركه ?game=road
     const [roadOpen, setRoadOpen] = useState(false);
     useEffect(() => {
-        if (new URLSearchParams(window.location.search).get('game') === 'road') setRoadOpen(true);
+        const q = new URLSearchParams(window.location.search);
+        if (q.get('game') === 'road') setRoadOpen(true);
+        if (q.get('to') !== 'road') return undefined;
+        // بنستنى صفحة التنقل تخلص تصفير السكرول، وبعدين ننزل بهدوء لحد قسم اللعبة التانية
+        const id = window.setTimeout(() => {
+            const el = document.querySelector('.store-road-sec');
+            el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 1300);
+        return () => window.clearTimeout(id);
     }, []);
     const featuredToday = rows.featured;
     const offerToday = rows.offer;
@@ -873,7 +881,7 @@ async function buildHouseCard(playerName: string, picks: GamePicks): Promise<str
 
     ctx.fillStyle = '#d4b87f';
     ctx.font = '700 32px Cairo, system-ui, sans-serif';
-    ctx.fillText(`${location.host}/game`, W / 2, 1244);
+    ctx.fillText(location.host, W / 2, 1244);
     ctx.fillStyle = 'rgba(236,236,238,.72)';
     ctx.font = '400 26px Cairo, system-ui, sans-serif';
     ctx.fillText('ابني بيتك إنت كمان وابعت اللعبه لصحابك', W / 2, 1296);
@@ -907,7 +915,8 @@ function GamePage() {
     const total = gameSteps.length;
     const cleanName = playerName.trim();
     const allPopped = popped.length >= balloonColors.length;
-    const gameUrl = `${window.location.origin}/game`;
+    // أي مشاركة بتروح للصفحة الرئيسية، عشان الزائر يدخل المتجر ويلعب اللعبتين
+    const gameUrl = `${window.location.origin}/`;
 
     useEffect(() => {
         if (stage === 'name') inputRef.current?.focus();
@@ -1215,7 +1224,7 @@ function GamePage() {
                 <section className="store-game store-game-result">
                     <p className="store-eyebrow">بيت {cleanName}</p>
                     <h1 className="store-game-h store-game-congrats">مبروك المنزل يا {cleanName}</h1>
-                    <Link to="/?game=road" className="store-game-xlink">ماتنساش اللعبة التانية في نهاية الصفحة الرئيسية</Link>
+                    <Link to="/?to=road" className="store-game-xlink">ماتنساش اللعبة التانية في نهاية الصفحة الرئيسية</Link>
                     {!inside ? (
                         <div className={`store-scene${entering ? ' store-scene-in' : ''}`}>
                             <div className="store-sky" aria-hidden="true">
@@ -1566,7 +1575,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
     const builtRef = useRef('');
 
     const cleanName = name.trim();
-    const gameUrl = `${window.location.origin}/?game=road`;
+    const gameUrl = `${window.location.origin}/`;
     const allPopped = popped.length >= balloonColors.length;
 
     useEffect(() => {
@@ -1860,6 +1869,11 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                         <p className="store-game-popline">
                             {allPopped ? 'مبروك عليك أثاثك 🎉' : `فرقع البالونات (${arabicNum(popped.length)} من ${arabicNum(balloonColors.length)})`}
                         </p>
+                        {allPopped && (
+                            <a className="road-fb" href={store.facebook} target="_blank" rel="noopener noreferrer">
+                                <IconFacebook size={17} /> ماتنساش تتابعنا على الفيسبوك
+                            </a>
+                        )}
                         <div className="store-quiz-share">
                             <a className="store-btn store-btn-gold" href={waShare} target="_blank" rel="noopener noreferrer">
                                 <IconWhatsApp size={17} /> ابعت اللعبه على واتساب
