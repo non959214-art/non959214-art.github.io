@@ -325,6 +325,10 @@ export type Product = {
     image: string;
     photos: string[];
     clip: string;
+    // preview: معاينة الفيديو على الكارت في الجريد (بتشتغل لما الكارت يبان، وتتحمّل ساعتها بس)
+    preview?: string;
+    // videoItem: الموديل نفسه فيديو، فصفحته بتعرض الفيديو الطولي كامل
+    videoItem?: boolean;
     // contain: الصورة تبان كاملة جوّه الإطار بدل ما تتقص (بنستخدمها في صورة الكولاج)
     fit?: 'cover' | 'contain';
     colors: { name: string; hex: string }[];

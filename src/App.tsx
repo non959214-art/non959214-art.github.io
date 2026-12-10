@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 const logo = '/photos/logo.webp';
 const mapImg = '/photos/map-minya.jpg';
@@ -193,8 +193,24 @@ function PhotoGrid({ items, title }: { items: { src: string; href: string; label
 function ProductCard({ product, action = 'اختر الخيارات', badgeSlot = false }: { product: Product; action?: string; badgeSlot?: boolean }) {
     const [saved, setSaved] = useState(false);
     const [added, setAdded] = useState(false);
+    // الموديلات اللي ليها فيديو: المعاينة بتشتغل بس لما الكارت يبان في الشاشة،
+    // وبنتحمّل وقتها بس (preload=none) عشان الجريد ما يتقلش.
+    const mediaRef = useRef<HTMLDivElement | null>(null);
+    const [previewOn, setPreviewOn] = useState(false);
     const navigate = useNavigate();
     const { add } = useCart();
+    useEffect(() => {
+        const el = mediaRef.current;
+        if (!el || !product.preview) return;
+        if (typeof IntersectionObserver === 'undefined') return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const io = new IntersectionObserver(
+            (entries) => setPreviewOn(entries.some((e) => e.isIntersecting)),
+            { threshold: 0.6 }
+        );
+        io.observe(el);
+        return () => io.disconnect();
+    }, [product.preview]);
     const addToCart = () => {
         add(product.id);
         setAdded(true);
@@ -209,9 +225,23 @@ function ProductCard({ product, action = 'اختر الخيارات', badgeSlot 
     };
     return (
         <article className="store-card" onClick={openCard}>
-            <div className="store-card-media">
+            <div className="store-card-media" ref={mediaRef}>
                 <Link to={`/product/${product.id}`} aria-label={product.name}>
-                    <img src={product.image} alt={product.name} />
+                    <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
+                    {product.preview && previewOn ? (
+                        <video
+                            className="store-card-video"
+                            src={product.preview}
+                            poster={product.image}
+                            muted
+                            loop
+                            playsInline
+                            autoPlay
+                            preload="none"
+                            aria-hidden="true"
+                            tabIndex={-1}
+                        />
+                    ) : null}
                 </Link>
                 {product.badge && <span className="store-badge store-badge-new">{product.badge}</span>}
                 {badgeSlot && <span className="store-badge store-badge-offer" />}
@@ -419,7 +449,7 @@ function ProductPage({ product }: { product: Product }) {
                     </div>
                 </div>
 
-                {product.clip ? <section className="pdp-clip">
+                {product.clip ? <section className={`pdp-clip${product.videoItem ? ' pdp-clip-tall' : ''}`}>
                     <p className="pdp-clip-cap">فيديو قصير للموديل</p>
                     <video
                         src={product.clip}
