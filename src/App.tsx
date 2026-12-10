@@ -492,6 +492,7 @@ function ProductPage({ product }: { product: Product }) {
                     <video
                         src={product.clip}
                         poster={product.image}
+                        style={product.clipAspect ? { aspectRatio: product.clipAspect } : undefined}
                         autoPlay
                         muted
                         loop

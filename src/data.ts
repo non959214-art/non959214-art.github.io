@@ -331,6 +331,8 @@ export type Product = {
     preview?: string;
     // videoItem: الموديل نفسه فيديو، فصفحته بتعرض الفيديو الطولي كامل
     videoItem?: boolean;
+    // clipAspect: نسبة أبعاد إطار الفيديو على صفحة الموديل لو الفيديو مش 9:16 (زي 2 / 3)
+    clipAspect?: string;
     // contain: الصورة تبان كاملة جوّه الإطار بدل ما تتقص (بنستخدمها في صورة الكولاج)
     fit?: 'cover' | 'contain';
     colors: { name: string; hex: string }[];

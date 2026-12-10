@@ -6913,6 +6913,26 @@
    "clip": "",
    "colors": [],
    "long": "انتريه من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر."
+  },
+  {
+   "id": "mos-934",
+   "name": "سفرة MOS934",
+   "categoryId": "721",
+   "short": "سفرة من مجموعة موبيليات المصطفى.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d29.jpg",
+   "photos": [
+    "/photos/dining/d29.jpg"
+   ],
+   "clip": "/photos/clips/d29.mp4",
+   "preview": "/photos/clips/d29.mp4",
+   "videoItem": true,
+   "clipAspect": "2 / 3",
+   "colors": [],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر."
   }
  ]
 }
