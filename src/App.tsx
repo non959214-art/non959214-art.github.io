@@ -1486,11 +1486,11 @@ type RoadShape = { pts: RoadPoint[]; total: number; roadW: number; truck: number
 
 // الطريق المتعرّج: بيتولد على مقاس الشاشة، من قدام المعرض (تحت) لحد البيت (فوق).
 function buildRoad(w: number, h: number): RoadShape {
-    const roadW = Math.max(96, Math.min(w * 0.36, 150));
-    const truck = Math.max(34, Math.min(w * 0.13, 50));
-    const amp = Math.max(16, (w - roadW) / 2 - 12);
-    const top = 66;
-    const bottom = h - 62;
+    const roadW = Math.max(88, Math.min(w * 0.3, 130));
+    const truck = Math.max(36, Math.min(w * 0.14, 54));
+    const amp = Math.max(14, Math.min(88, (w - roadW) / 2 - truck * 0.55 - 10));
+    const top = 96;
+    const bottom = h - 96;
     const n = 120;
     const pts: RoadPoint[] = [];
     let len = 0;
@@ -1766,7 +1766,6 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                             }}
                             onPointerUp={() => { grabRef.current = null; }}
                             onPointerCancel={() => { grabRef.current = null; }}
-                            onPointerLeave={() => { grabRef.current = null; }}
                         >
                             {dims.w > 0 && (
                                 <svg className="road-svg" viewBox={`0 0 ${dims.w} ${dims.h}`} width="100%" height="100%" aria-hidden="true">
@@ -1778,20 +1777,6 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                                     </defs>
                                     <rect x={0} y={0} width={dims.w} height={dims.h} fill="url(#roadBg)" />
 
-                                    {/* البيت في آخر الطريق */}
-                                    <g>
-                                        <rect x={0} y={0} width={dims.w} height={66} fill="#e3d7c2" />
-                                        <polygon
-                                            points={`${dims.w / 2 - 44},30 ${dims.w / 2},10 ${dims.w / 2 + 44},30`}
-                                            fill="#8c5a3c"
-                                        />
-                                        <rect x={dims.w / 2 - 34} y={30} width={68} height={30} rx={3} fill="#f2e7d2" />
-                                        <rect x={dims.w / 2 - 7} y={42} width={14} height={18} rx={2} fill="#8c5a3c" />
-                                        <rect x={dims.w / 2 - 26} y={38} width={12} height={11} rx={2} fill="#9cc4dd" />
-                                        <rect x={dims.w / 2 + 14} y={38} width={12} height={11} rx={2} fill="#9cc4dd" />
-                                        <text x={dims.w / 2} y={62} textAnchor="middle" fill="#6b4a30" fontSize={10} fontWeight={800} fontFamily="Cairo, system-ui, sans-serif">البيت</text>
-                                    </g>
-
                                     {/* الرصيف */}
                                     <path d={roadD} fill="none" stroke="#cfc7b7" strokeWidth={road ? road.roadW + road.truck * 0.9 : 0} strokeLinejoin="round" strokeLinecap="round" />
                                     {/* الطريق */}
@@ -1799,12 +1784,23 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                                     {/* الخط الأصفر في النص */}
                                     <path d={roadD} fill="none" stroke="#f0d48a" strokeWidth={2.4} strokeDasharray="10 12" strokeLinecap="round" opacity={0.85} />
 
+                                    {/* البيت في آخر الطريق */}
+                                    <g>
+                                        <rect x={0} y={0} width={dims.w} height={94} fill="#e3d7c2" />
+                                        <text x={dims.w / 2} y={12} textAnchor="middle" fill="#6b4a30" fontSize={11} fontWeight={800} fontFamily="Cairo, system-ui, sans-serif">البيت</text>
+                                        <polygon points={`${dims.w / 2 - 52},48 ${dims.w / 2},18 ${dims.w / 2 + 52},48`} fill="#8c5a3c" />
+                                        <rect x={dims.w / 2 - 42} y={48} width={84} height={44} rx={4} fill="#f2e7d2" />
+                                        <rect x={dims.w / 2 - 9} y={66} width={18} height={26} rx={2} fill="#8c5a3c" />
+                                        <rect x={dims.w / 2 - 33} y={58} width={15} height={13} rx={2} fill="#9cc4dd" />
+                                        <rect x={dims.w / 2 + 18} y={58} width={15} height={13} rx={2} fill="#9cc4dd" />
+                                    </g>
+
                                     {/* المعرض تحت */}
                                     <g>
-                                        <rect x={0} y={dims.h - 58} width={dims.w} height={58} fill="#2f3a33" />
-                                        <rect x={0} y={dims.h - 58} width={dims.w} height={4} fill="#c9a96a" />
-                                        <text x={dims.w / 2} y={dims.h - 26} textAnchor="middle" fill="#f2dfae" fontSize={signSize} fontWeight={800} fontFamily="Cairo, system-ui, sans-serif">موبيليات المصطفى</text>
-                                        <text x={dims.w / 2} y={dims.h - 10} textAnchor="middle" fill="rgba(242,223,174,.65)" fontSize={Math.max(8, signSize * 0.55)} fontWeight={700} fontFamily="Cairo, system-ui, sans-serif">المعرض</text>
+                                        <rect x={0} y={dims.h - 70} width={dims.w} height={70} fill="#2f3a33" />
+                                        <rect x={0} y={dims.h - 70} width={dims.w} height={4} fill="#c9a96a" />
+                                        <text x={dims.w / 2} y={dims.h - 32} textAnchor="middle" fill="#f2dfae" fontSize={signSize} fontWeight={800} fontFamily="Cairo, system-ui, sans-serif">موبيليات المصطفى</text>
+                                        <text x={dims.w / 2} y={dims.h - 12} textAnchor="middle" fill="rgba(242,223,174,.62)" fontSize={Math.max(8, signSize * 0.55)} fontWeight={700} fontFamily="Cairo, system-ui, sans-serif">المعرض</text>
                                     </g>
 
                                     {road && (
