@@ -129,8 +129,6 @@ body { background: #0d0d0f; }
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; display: block;
 }
-/* فيديوهات الموديلات الطولية (9:16): بنوريهم كاملين على صفحة الموديل */
-.pdp-clip-tall video { aspect-ratio: 9 / 16; object-fit: cover; }
 .store-badge {
     position: absolute; inset-inline-start: 8px; padding: 2px 8px; border-radius: 8px;
     font-size: 10.5px; font-weight: 700; line-height: 1.6;
@@ -298,6 +296,8 @@ body { background: #0d0d0f; }
     aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px;
     border: 1px solid var(--line); background: var(--card);
 }
+/* فيديوهات الموديلات الطولية (9:16): بنعرض الفيديو كامل على صفحة الموديل */
+.pdp-clip.pdp-clip-tall video { aspect-ratio: 9 / 16; }
 .pdp-disc {
     position: absolute; inset-inline-end: 6px; top: 6px; z-index: 2;
     background: #e0393f; color: #fff; padding: 14px 12px 10px; border-radius: 8px;
