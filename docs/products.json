@@ -3761,6 +3761,150 @@
    ],
    "colors": [],
    "long": "مرآة طولية واقفة على الأرض بإطار خشب بشكل موجي، بقاعدة دائرية."
+  },
+  {
+   "id": "mos-770",
+   "name": "ديكورات خشبية MOS770",
+   "categoryId": "729",
+   "short": "حامل حائطي للراوتر بتصميم إشارة واي فاي، يثبت الراوتر على الحائط ويجمع مكانه في نقطة واحدة.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o41.jpg",
+   "photos": [
+    "/photos/decor/o41.jpg"
+   ],
+   "colors": [],
+   "long": "حامل حائطي للراوتر بتصميم إشارة واي فاي، يثبت الراوتر على الحائط ويجمع مكانه في نقطة واحدة."
+  },
+  {
+   "id": "mos-771",
+   "name": "ديكورات خشبية MOS771",
+   "categoryId": "729",
+   "short": "حامل حائطي للمكواة بشكل مقوس، يثبت المكواة على الحائط وبيه مكان للفيشة والسلك.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o42.jpg",
+   "photos": [
+    "/photos/decor/o42.jpg"
+   ],
+   "colors": [],
+   "long": "حامل حائطي للمكواة بشكل مقوس، يثبت المكواة على الحائط وبيه مكان للفيشة والسلك."
+  },
+  {
+   "id": "mos-772",
+   "name": "ديكورات خشبية MOS772",
+   "categoryId": "729",
+   "short": "منظم ريموتات خشبي بحفر أرابيسك على الجنب، بأدراج مائلة بتشيل أكتر من ريموت.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o43.jpg",
+   "photos": [
+    "/photos/decor/o43.jpg"
+   ],
+   "colors": [],
+   "long": "منظم ريموتات خشبي بحفر أرابيسك على الجنب، بأدراج مائلة بتشيل أكتر من ريموت."
+  },
+  {
+   "id": "mos-773",
+   "name": "ديكورات خشبية MOS773",
+   "categoryId": "729",
+   "short": "حامل ريموتات خشبي بشكل كرسي صغير، قطعة ديكور تتشال على الطربيزة أو الكومودينو.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o44.jpg",
+   "photos": [
+    "/photos/decor/o44.jpg"
+   ],
+   "colors": [],
+   "long": "حامل ريموتات خشبي بشكل كرسي صغير، قطعة ديكور تتشال على الطربيزة أو الكومودينو."
+  },
+  {
+   "id": "mos-774",
+   "name": "ديكورات خشبية MOS774",
+   "categoryId": "729",
+   "short": "رف حائطي بشكل شجرة لغرفة الأطفال، بأرفف جانبية للديكور وأغراض صغيرة.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o45.jpg",
+   "photos": [
+    "/photos/decor/o45.jpg"
+   ],
+   "colors": [],
+   "long": "رف حائطي بشكل شجرة لغرفة الأطفال، بأرفف جانبية للديكور وأغراض صغيرة."
+  },
+  {
+   "id": "mos-775",
+   "name": "ديكورات خشبية MOS775",
+   "categoryId": "729",
+   "short": "مكتبة خشبية بشكل شجرة لغرفة الأطفال، بأرفف للكتب والألعاب ومكان للجلوس.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o46.jpg",
+   "photos": [
+    "/photos/decor/o46.jpg"
+   ],
+   "colors": [],
+   "long": "مكتبة خشبية بشكل شجرة لغرفة الأطفال، بأرفف للكتب والألعاب ومكان للجلوس."
+  },
+  {
+   "id": "mos-776",
+   "name": "ديكورات خشبية MOS776",
+   "categoryId": "729",
+   "short": "رفوف ركنة بلون أخضر بحواف مدورة، تلات أدوار للديكور والنباتات.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o47.jpg",
+   "photos": [
+    "/photos/decor/o47.jpg"
+   ],
+   "colors": [],
+   "long": "رفوف ركنة بلون أخضر بحواف مدورة، تلات أدوار للديكور والنباتات."
+  },
+  {
+   "id": "mos-777",
+   "name": "ديكورات خشبية MOS777",
+   "categoryId": "729",
+   "short": "رف ركنة خشبي منحني بشكل S، تلات أرفف صغيرة للديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o48.jpg",
+   "photos": [
+    "/photos/decor/o48.jpg"
+   ],
+   "colors": [],
+   "long": "رف ركنة خشبي منحني بشكل S، تلات أرفف صغيرة للديكور."
+  },
+  {
+   "id": "mos-778",
+   "name": "ديكورات خشبية MOS778",
+   "categoryId": "729",
+   "short": "رفوف حائطية من خشب طبيعي على شكل فروع شجر، مجموعة قطع للديكور والنباتات.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o49.jpg",
+   "photos": [
+    "/photos/decor/o49.jpg"
+   ],
+   "colors": [],
+   "long": "رفوف حائطية من خشب طبيعي على شكل فروع شجر، مجموعة قطع للديكور والنباتات."
   }
  ]
 }
