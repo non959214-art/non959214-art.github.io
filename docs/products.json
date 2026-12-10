@@ -2381,6 +2381,54 @@
    ],
    "colors": [],
    "long": "موديل سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر."
+  },
+  {
+   "id": "mos-610",
+   "name": "ركنة MOS610",
+   "categoryId": "724",
+   "short": "ركنة من مجموعة موبيليات المصطفى.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/corner/r11.jpg",
+   "photos": [
+    "/photos/corner/r11.jpg"
+   ],
+   "colors": [],
+   "long": "ركنة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر."
+  },
+  {
+   "id": "mos-611",
+   "name": "ركنة MOS611",
+   "categoryId": "724",
+   "short": "ركنة من مجموعة موبيليات المصطفى.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/corner/r12.jpg",
+   "photos": [
+    "/photos/corner/r12.jpg"
+   ],
+   "colors": [],
+   "long": "ركنة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر."
+  },
+  {
+   "id": "mos-612",
+   "name": "ركنة MOS612",
+   "categoryId": "724",
+   "short": "ركنة من مجموعة موبيليات المصطفى.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/corner/r13.jpg",
+   "photos": [
+    "/photos/corner/r13.jpg"
+   ],
+   "colors": [],
+   "long": "ركنة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر."
   }
  ]
 }
