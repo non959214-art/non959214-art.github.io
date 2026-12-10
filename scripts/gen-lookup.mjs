@@ -267,7 +267,7 @@ const CLIENT_JS = `
       out.appendChild(notFound(typed));
       return;
     }
-    count.textContent = hits.length === 1 ? (secName(hits[0].c) || 'موديل') : hits.length + ' نتيجة';
+    count.textContent = hits.length === 1 ? ('قسم ' + (secName(hits[0].c) || 'المتجر')) : hits.length + ' نتيجة';
     if (hits.length === 1) out.appendChild(card(hits[0]));
     else out.appendChild(rows(hits));
   }
