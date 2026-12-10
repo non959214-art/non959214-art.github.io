@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="theme-color" content="#0d0d0f" />
+<meta name="apple-mobile-web-app-title" content="بحث بالكود" />
+<title>بحث بكود المنتج | موبيليات المصطفى</title>
+<style>
+@font-face{font-family:Cairo;src:url(/fonts/cairo-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC}
+@font-face{font-family:Cairo;src:url(/fonts/cairo-latin-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Cairo;src:url(/fonts/cairo-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC}
+@font-face{font-family:Cairo;src:url(/fonts/cairo-latin-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Cairo;src:url(/fonts/cairo-arabic-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC}
+@font-face{font-family:Cairo;src:url(/fonts/cairo-latin-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--bg:#0d0d0f;--card:#1c1c1e;--card2:#16161a;--line:rgba(255,255,255,.09);--ink:#ececee;--ink2:rgba(236,236,238,.62);--gold:#d4b87f;--goldb:#f5d34a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 2px 10px}
+.brand{font-weight:700;font-size:15px}
+.sub{color:var(--gold);font-size:12.5px}
+.field{position:relative}
+#q{width:100%;height:62px;padding:0 46px 0 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card2);color:var(--ink);font-family:inherit;font-size:22px;font-weight:700;letter-spacing:.5px;outline:none;transition:border-color .15s,background .15s;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:rgba(236,236,238,.34);font-weight:400;font-size:16px;letter-spacing:0}
+#q:focus{border-color:var(--gold);background:#191a1e}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.clear{position:absolute;inset-inline-start:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--ink2);font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.clear:active{background:rgba(255,255,255,.08)}
+.count{color:var(--ink2);font-size:12.5px;padding:8px 4px 0}
+main{padding-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.shot{background:#101012;position:relative}
+.shot img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.shot.contain img{object-fit:contain}
+.thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;background:#121214;border-top:1px solid var(--line)}
+.thumbs button{padding:0;border:1.5px solid transparent;border-radius:10px;background:none;overflow:hidden;flex:0 0 auto;cursor:pointer;line-height:0}
+.thumbs button.on{border-color:var(--gold)}
+.thumbs img{width:54px;height:54px;object-fit:cover;border-radius:8px}
+.meta{padding:12px 14px 4px;display:flex;flex-direction:column;gap:6px}
+.coderow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.code{background:rgba(212,184,127,.14);border:1px solid rgba(212,184,127,.42);color:var(--gold);border-radius:9px;padding:2px 10px;font-size:13.5px;font-weight:700;letter-spacing:.6px;direction:ltr}
+.sec{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink2);border-radius:9px;padding:2px 10px;font-size:12.5px}
+h1{margin:0;font-size:21px;font-weight:700;line-height:1.4}
+.price{display:flex;align-items:baseline;gap:8px;color:var(--goldb);font-weight:700;font-size:19px;padding-top:2px}
+.price small{color:var(--ink2);font-weight:400;font-size:12.5px}
+.acts{display:flex;gap:8px;padding:12px 14px 14px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;border:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);background:transparent;padding:0 14px}
+.btn.gold{background:var(--goldb);color:#241c05;border-color:var(--goldb)}
+.btn:active{transform:scale(.99)}
+.empty{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:26px 18px;text-align:center}
+.empty b{display:block;font-size:19px;margin-bottom:4px}
+.empty span{color:var(--ink2);font-size:13.5px}
+.empty .q{color:var(--gold);font-weight:700;direction:ltr;display:inline-block}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:start;font-family:inherit;color:inherit;cursor:pointer;width:100%}
+.row img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:#101012}
+.row .t{min-width:0;flex:1}
+.row .t b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t i{font-style:normal;color:var(--ink2);font-size:12.5px}
+.toast{position:fixed;inset-inline:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .18s}
+.toast.on{opacity:1}
+.toast span{background:#f5d34a;color:#241c05;font-weight:700;font-size:14px;border-radius:12px;padding:10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:no-preference){.card{animation:pop .16s ease-out}}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">موبيليات المصطفى</div>
+    <div class="sub">ابحث بكود المنتج</div>
+  </div>
+  <div class="field">
+    <input id="q" type="search" inputmode="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="اكتب الكود… MOS210" aria-label="كود المنتج" />
+    <button id="clear" class="clear" type="button" aria-label="مسح" hidden>&#10005;</button>
+  </div>
+  <div class="count" id="count"></div>
+  <main id="out"></main>
+</div>
+<script id="lookup-data" type="application/json">{"cats":{"720":"مطبخ","721":"سفره","722":"نوم","723":"نوم اطفال","724":"ركنه","725":"انتريه","727":"وحدات تخزين","728":"مكتب"},"items":[{"i":"mos-100","n":"مطبخ MOS100","c":"720","img":"/photos/kitchen/k01.jpg","ph":["/photos/kitchen/k01.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-101","n":"مطبخ MOS101","c":"720","img":"/photos/kitchen/k02.jpg","ph":["/photos/kitchen/k02.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-102","n":"مطبخ MOS102","c":"720","img":"/photos/kitchen/k03.jpg","ph":["/photos/kitchen/k03.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-103","n":"مطبخ MOS103","c":"720","img":"/photos/kitchen/k04.jpg","ph":["/photos/kitchen/k04.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-104","n":"مطبخ MOS104","c":"720","img":"/photos/kitchen/k05.jpg","ph":["/photos/kitchen/k05.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-105","n":"مطبخ MOS105","c":"720","img":"/photos/kitchen/k06.jpg","ph":["/photos/kitchen/k06.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-106","n":"مطبخ MOS106","c":"720","img":"/photos/kitchen/k07.jpg","ph":["/photos/kitchen/k07.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-107","n":"مطبخ MOS107","c":"720","img":"/photos/kitchen/k08.jpg","ph":["/photos/kitchen/k08.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-108","n":"مطبخ MOS108","c":"720","img":"/photos/kitchen/k09.jpg","ph":["/photos/kitchen/k09.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-109","n":"مطبخ MOS109","c":"720","img":"/photos/kitchen/k10.jpg","ph":["/photos/kitchen/k10.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-110","n":"مطبخ MOS110","c":"720","img":"/photos/kitchen/k11.jpg","ph":["/photos/kitchen/k11.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-111","n":"مطبخ MOS111","c":"720","img":"/photos/kitchen/k12.jpg","ph":["/photos/kitchen/k12.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-112","n":"مطبخ MOS112","c":"720","img":"/photos/kitchen/k13.jpg","ph":["/photos/kitchen/k13.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-113","n":"مطبخ MOS113","c":"720","img":"/photos/kitchen/k14.jpg","ph":["/photos/kitchen/k14.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-114","n":"مطبخ MOS114","c":"720","img":"/photos/kitchen/k15.jpg","ph":["/photos/kitchen/k15.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-115","n":"مطبخ MOS115","c":"720","img":"/photos/kitchen/k16.jpg","ph":["/photos/kitchen/k16.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-116","n":"مطبخ MOS116","c":"720","img":"/photos/kitchen/k17.jpg","ph":["/photos/kitchen/k17.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-117","n":"مطبخ MOS117","c":"720","img":"/photos/kitchen/k18.jpg","ph":["/photos/kitchen/k18.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-118","n":"مطبخ MOS118","c":"720","img":"/photos/kitchen/k19.jpg","ph":["/photos/kitchen/k19.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-119","n":"مطبخ MOS119","c":"720","img":"/photos/kitchen/k20.jpg","ph":["/photos/kitchen/k20.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-120","n":"مطبخ MOS120","c":"720","img":"/photos/kitchen/k21.jpg","ph":["/photos/kitchen/k21.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-121","n":"مطبخ MOS121","c":"720","img":"/photos/kitchen/k22.jpg","ph":["/photos/kitchen/k22.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-122","n":"مطبخ MOS122","c":"720","img":"/photos/kitchen/k23.jpg","ph":["/photos/kitchen/k23.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-123","n":"مطبخ MOS123","c":"720","img":"/photos/kitchen/k24.jpg","ph":["/photos/kitchen/k24.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-124","n":"مطبخ MOS124","c":"720","img":"/photos/kitchen/k25.jpg","ph":["/photos/kitchen/k25.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-125","n":"مطبخ MOS125","c":"720","img":"/photos/kitchen/k26.jpg","ph":["/photos/kitchen/k26.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-126","n":"مطبخ MOS126","c":"720","img":"/photos/kitchen/k27.jpg","ph":["/photos/kitchen/k27.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-127","n":"مطبخ MOS127","c":"720","img":"/photos/kitchen/k28.jpg","ph":["/photos/kitchen/k28.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-128","n":"مطبخ MOS128","c":"720","img":"/photos/kitchen/k29.jpg","ph":["/photos/kitchen/k29.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-129","n":"مطبخ MOS129","c":"720","img":"/photos/kitchen/k30.jpg","ph":["/photos/kitchen/k30.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-130","n":"مطبخ MOS130","c":"720","img":"/photos/kitchen/k31.jpg","ph":["/photos/kitchen/k31.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-131","n":"مطبخ MOS131","c":"720","img":"/photos/kitchen/k32.jpg","ph":["/photos/kitchen/k32.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-132","n":"مطبخ MOS132","c":"720","img":"/photos/kitchen/k33.jpg","ph":["/photos/kitchen/k33.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-133","n":"مطبخ MOS133","c":"720","img":"/photos/kitchen/k34.jpg","ph":["/photos/kitchen/k34.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-200","n":"سفرة MOS200","c":"721","img":"/photos/dining/d01.jpg","ph":["/photos/dining/d01.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-201","n":"سفرة MOS201","c":"721","img":"/photos/dining/d02.jpg","ph":["/photos/dining/d02.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-202","n":"سفرة MOS202","c":"721","img":"/photos/dining/d03.jpg","ph":["/photos/dining/d03.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-203","n":"سفرة MOS203","c":"721","img":"/photos/dining/d04.jpg","ph":["/photos/dining/d04.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-204","n":"سفرة MOS204","c":"721","img":"/photos/dining/d05.jpg","ph":["/photos/dining/d05.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-205","n":"سفرة MOS205","c":"721","img":"/photos/dining/d06.jpg","ph":["/photos/dining/d06.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-206","n":"سفرة MOS206","c":"721","img":"/photos/dining/d07.jpg","ph":["/photos/dining/d07.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-207","n":"سفرة MOS207","c":"721","img":"/photos/dining/d08.jpg","ph":["/photos/dining/d08.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-208","n":"سفرة MOS208","c":"721","img":"/photos/dining/d09.jpg","ph":["/photos/dining/d09.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-209","n":"سفرة MOS209","c":"721","img":"/photos/dining/d10.jpg","ph":["/photos/dining/d10.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-300","n":"انتريه MOS300","c":"725","img":"/photos/salon/a01.jpg","ph":["/photos/salon/a01.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-301","n":"انتريه MOS301","c":"725","img":"/photos/salon/a02.jpg","ph":["/photos/salon/a02.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-302","n":"انتريه MOS302","c":"725","img":"/photos/salon/a03.jpg","ph":["/photos/salon/a03.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-303","n":"انتريه MOS303","c":"725","img":"/photos/salon/a04.jpg","ph":["/photos/salon/a04.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-304","n":"انتريه MOS304","c":"725","img":"/photos/salon/a05.jpg","ph":["/photos/salon/a05.jpg"],"p":"","ps":"","pn":"","fit":"contain"},{"i":"mos-305","n":"انتريه MOS305","c":"725","img":"/photos/salon/a06.jpg","ph":["/photos/salon/a06.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-306","n":"انتريه MOS306","c":"725","img":"/photos/salon/a07.jpg","ph":["/photos/salon/a07.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-400","n":"وحدة تخزين MOS400","c":"727","img":"/photos/storage/u01.jpg","ph":["/photos/storage/u01.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-401","n":"وحدة تخزين MOS401","c":"727","img":"/photos/storage/u02.jpg","ph":["/photos/storage/u02.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-500","n":"نوم اطفال MOS500","c":"723","img":"/photos/kids/n01.jpg","ph":["/photos/kids/n01.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-600","n":"ركنة MOS600","c":"724","img":"/photos/corner/r01.jpg","ph":["/photos/corner/r01.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-601","n":"ركنة MOS601","c":"724","img":"/photos/corner/r02.jpg","ph":["/photos/corner/r02.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-602","n":"ركنة MOS602","c":"724","img":"/photos/corner/r03.jpg","ph":["/photos/corner/r03.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-603","n":"ركنة MOS603","c":"724","img":"/photos/corner/r04.jpg","ph":["/photos/corner/r04.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-604","n":"ركنة MOS604","c":"724","img":"/photos/corner/r05.jpg","ph":["/photos/corner/r05.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-605","n":"ركنة MOS605","c":"724","img":"/photos/corner/r06.jpg","ph":["/photos/corner/r06.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-606","n":"ركنة MOS606","c":"724","img":"/photos/corner/r07.jpg","ph":["/photos/corner/r07.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-607","n":"ركنة MOS607","c":"724","img":"/photos/corner/r08.jpg","ph":["/photos/corner/r08.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-608","n":"ركنة MOS608","c":"724","img":"/photos/corner/r09.jpg","ph":["/photos/corner/r09.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-609","n":"ركنة MOS609","c":"724","img":"/photos/corner/r10.jpg","ph":["/photos/corner/r10.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-700","n":"غرفة نوم MOS700","c":"722","img":"/photos/bedroom/b01.jpg","ph":["/photos/bedroom/b01.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-701","n":"غرفة نوم MOS701","c":"722","img":"/photos/bedroom/b02.jpg","ph":["/photos/bedroom/b02.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-702","n":"غرفة نوم MOS702","c":"722","img":"/photos/bedroom/b03.jpg","ph":["/photos/bedroom/b03.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-703","n":"غرفة نوم MOS703","c":"722","img":"/photos/bedroom/b04.jpg","ph":["/photos/bedroom/b04.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-704","n":"غرفة نوم MOS704","c":"722","img":"/photos/bedroom/b05.jpg","ph":["/photos/bedroom/b05.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-705","n":"غرفة نوم MOS705","c":"722","img":"/photos/bedroom/b06.jpg","ph":["/photos/bedroom/b06.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-706","n":"غرفة نوم MOS706","c":"722","img":"/photos/bedroom/b07.jpg","ph":["/photos/bedroom/b07.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-800","n":"مكتب MOS800","c":"728","img":"/photos/desk/m01.jpg","ph":["/photos/desk/m01.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-801","n":"مكتب MOS801","c":"728","img":"/photos/desk/m02.jpg","ph":["/photos/desk/m02.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-802","n":"مكتب MOS802","c":"728","img":"/photos/desk/m03.jpg","ph":["/photos/desk/m03.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-803","n":"مكتب MOS803","c":"728","img":"/photos/desk/m04.jpg","ph":["/photos/desk/m04.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-804","n":"مكتب MOS804","c":"728","img":"/photos/desk/m05.jpg","ph":["/photos/desk/m05.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-805","n":"مكتب MOS805","c":"728","img":"/photos/desk/m06.jpg","ph":["/photos/desk/m06.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-806","n":"مكتب MOS806","c":"728","img":"/photos/desk/m07.jpg","ph":["/photos/desk/m07.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-807","n":"مكتب MOS807","c":"728","img":"/photos/desk/m08.jpg","ph":["/photos/desk/m08.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-134","n":"مطبخ MOS134","c":"720","img":"/photos/kitchen/k35.jpg","ph":["/photos/kitchen/k35.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-135","n":"مطبخ MOS135","c":"720","img":"/photos/kitchen/k36.jpg","ph":["/photos/kitchen/k36.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-136","n":"مطبخ MOS136","c":"720","img":"/photos/kitchen/k37.jpg","ph":["/photos/kitchen/k37.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-137","n":"مطبخ MOS137","c":"720","img":"/photos/kitchen/k38.jpg","ph":["/photos/kitchen/k38.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-138","n":"مطبخ MOS138","c":"720","img":"/photos/kitchen/k39.jpg","ph":["/photos/kitchen/k39.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-139","n":"مطبخ MOS139","c":"720","img":"/photos/kitchen/k40.jpg","ph":["/photos/kitchen/k40.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-210","n":"سفرة MOS210","c":"721","img":"/photos/dining/d11.jpg","ph":["/photos/dining/d11.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-211","n":"سفرة MOS211","c":"721","img":"/photos/dining/d12.jpg","ph":["/photos/dining/d12.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-212","n":"سفرة MOS212","c":"721","img":"/photos/dining/d13.jpg","ph":["/photos/dining/d13.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-213","n":"سفرة MOS213","c":"721","img":"/photos/dining/d14.jpg","ph":["/photos/dining/d14.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-214","n":"سفرة MOS214","c":"721","img":"/photos/dining/d15.jpg","ph":["/photos/dining/d15.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-215","n":"سفرة MOS215","c":"721","img":"/photos/dining/d16.jpg","ph":["/photos/dining/d16.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-216","n":"سفرة MOS216","c":"721","img":"/photos/dining/d17.jpg","ph":["/photos/dining/d17.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-217","n":"سفرة MOS217","c":"721","img":"/photos/dining/d18.jpg","ph":["/photos/dining/d18.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-218","n":"سفرة MOS218","c":"721","img":"/photos/dining/d19.jpg","ph":["/photos/dining/d19.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-219","n":"سفرة MOS219","c":"721","img":"/photos/dining/d20.jpg","ph":["/photos/dining/d20.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-220","n":"سفرة MOS220","c":"721","img":"/photos/dining/d21.jpg","ph":["/photos/dining/d21.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-221","n":"سفرة MOS221","c":"721","img":"/photos/dining/d22.jpg","ph":["/photos/dining/d22.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-222","n":"سفرة MOS222","c":"721","img":"/photos/dining/d23.jpg","ph":["/photos/dining/d23.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-223","n":"سفرة MOS223","c":"721","img":"/photos/dining/d24.jpg","ph":["/photos/dining/d24.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-224","n":"سفرة MOS224","c":"721","img":"/photos/dining/d25.jpg","ph":["/photos/dining/d25.jpg"],"p":"","ps":"","pn":"","fit":""},{"i":"mos-225","n":"سفرة MOS225","c":"721","img":"/photos/dining/d26.jpg","ph":["/photos/dining/d26.jpg"],"p":"","ps":"","pn":"","fit":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('lookup-data').textContent);
+  var ITEMS = DATA.items, CATS = DATA.cats;
+  var q = document.getElementById('q');
+  var out = document.getElementById('out');
+  var clearBtn = document.getElementById('clear');
+  var count = document.getElementById('count');
+  var toastEl = null, toastTimer = null;
+
+  var byKey = {};
+  function addKey(k, it) { if (!k) return; (byKey[k] || (byKey[k] = [])).push(it); }
+  ITEMS.forEach(function (it) {
+    var idKey = it.i.replace(/[^a-z0-9]/g, '');
+    addKey(idKey, it);
+    var num = idKey.replace(/^[a-z]+/, '');
+    addKey(num, it);
+  });
+
+  function norm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06f0-\u06f9]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); })
+      .replace(/[^a-z0-9]/g, '');
+  }
+  function noZeros(s) { return s.replace(/^0+(?=\d)/, ''); }
+  function codeOf(it) { return it.i.replace(/[^0-9a-z]/gi, '').toUpperCase(); }
+  function secName(id) { return CATS[id] || ''; }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function toast(msg) {
+    if (!toastEl) { toastEl = el('div', 'toast'); toastEl.appendChild(el('span')); document.body.appendChild(toastEl); }
+    toastEl.firstChild.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 1600);
+  }
+  function linkFor(it) { return location.origin + '/product/' + it.i; }
+
+  function copyLink(it) {
+    var url = linkFor(it);
+    var done = function () { toast('اتنسخ اللينك'); };
+    var fail = function () {
+      var ta = el('textarea'); ta.value = url;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('مقدرتش أنسخ — اللينك: ' + url); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fail);
+    } else { fail(); }
+  }
+
+  function card(it) {
+    var c = el('article', 'card');
+    var shot = el('div', 'shot' + (it.fit === 'contain' ? ' contain' : ''));
+    var img = el('img'); img.src = it.img; img.alt = it.n; img.decoding = 'async';
+    shot.appendChild(img);
+    c.appendChild(shot);
+
+    var photos = (it.ph && it.ph.length ? it.ph : [it.img]).filter(function (p, i, a) { return a.indexOf(p) === i; });
+    if (photos.length > 1) {
+      var strip = el('div', 'thumbs');
+      photos.forEach(function (p, idx) {
+        var b = el('button'); b.type = 'button';
+        if (idx === 0) b.className = 'on';
+        var t = el('img'); t.src = p; t.alt = ''; t.loading = 'lazy';
+        b.appendChild(t);
+        b.addEventListener('click', function () {
+          img.src = p;
+          Array.prototype.forEach.call(strip.children, function (x) { x.className = ''; });
+          b.className = 'on';
+        });
+        strip.appendChild(b);
+      });
+      c.appendChild(strip);
+    }
+
+    var meta = el('div', 'meta');
+    var coderow = el('div', 'coderow');
+    coderow.appendChild(el('span', 'code', codeOf(it)));
+    if (secName(it.c)) coderow.appendChild(el('span', 'sec', secName(it.c)));
+    meta.appendChild(coderow);
+    meta.appendChild(el('h1', null, it.n));
+    var price = it.p || it.ps || '';
+    if (price) {
+      var pr = el('div', 'price');
+      pr.appendChild(el('span', null, price));
+      if (it.ps && it.ps !== price) pr.appendChild(el('small', null, it.ps));
+      meta.appendChild(pr);
+    }
+    c.appendChild(meta);
+
+    var acts = el('div', 'acts');
+    var copy = el('button', 'btn gold', 'انسخ لينك المنتج'); copy.type = 'button';
+    copy.addEventListener('click', function () { copyLink(it); });
+    acts.appendChild(copy);
+    var open = el('a', 'btn', 'افتح صفحة المنتج');
+    open.href = '/product/' + it.i;
+    acts.appendChild(open);
+    c.appendChild(acts);
+    return c;
+  }
+
+  function rows(list) {
+    var box = el('div', 'list');
+    list.slice(0, 12).forEach(function (it) {
+      var b = el('button', 'row'); b.type = 'button';
+      var im = el('img'); im.src = it.img; im.alt = ''; im.loading = 'lazy';
+      b.appendChild(im);
+      var t = el('div', 't');
+      t.appendChild(el('b', null, it.n));
+      t.appendChild(el('i', null, codeOf(it) + (secName(it.c) ? ' — ' + secName(it.c) : '')));
+      b.appendChild(t);
+      b.addEventListener('click', function () { q.value = codeOf(it); render(); q.focus(); });
+      box.appendChild(b);
+    });
+    return box;
+  }
+
+  function notFound(typed) {
+    var e = el('div', 'empty');
+    e.appendChild(el('b', null, 'مش موجود'));
+    var s = el('span');
+    s.appendChild(document.createTextNode('مفيش موديل بالكود '));
+    s.appendChild(el('span', 'q', typed));
+    s.appendChild(document.createTextNode('. راجع الكود أو جرّب الرقم لوحده.'));
+    e.appendChild(s);
+    return e;
+  }
+
+  function render() {
+    var typed = q.value.trim();
+    var k = norm(typed);
+    clearBtn.hidden = !typed;
+    out.textContent = '';
+    if (!k) { count.textContent = ITEMS.length + ' موديل في المتجر'; return; }
+
+    var hits = byKey[k] || byKey[noZeros(k)] || [];
+    if (!hits.length) {
+      // لو بعتت رسالة فيها الكود جوّه كلام، بندوّر على أول رقم فيها.
+      var m = k.match(/(?:mos)?(\d{2,4})/);
+      if (m) hits = byKey[m[1]] || byKey[noZeros(m[1])] || [];
+    }
+    if (!hits.length) {
+      var sub = ITEMS.filter(function (it) {
+        var idKey = it.i.replace(/[^a-z0-9]/g, '');
+        return k.length >= 2 && (idKey.indexOf(k) >= 0 || idKey.replace(/^[a-z]+/, '').indexOf(k) === 0);
+      });
+      if (sub.length) {
+        count.textContent = sub.length + ' نتيجة';
+        out.appendChild(rows(sub));
+        return;
+      }
+      count.textContent = 'الكود: ' + typed;
+      out.appendChild(notFound(typed));
+      return;
+    }
+    count.textContent = hits.length === 1 ? (secName(hits[0].c) || 'موديل') : hits.length + ' نتيجة';
+    if (hits.length === 1) out.appendChild(card(hits[0]));
+    else out.appendChild(rows(hits));
+  }
+
+  q.addEventListener('input', render);
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); q.blur(); }
+    if (e.key === 'Escape') { q.value = ''; render(); }
+  });
+  clearBtn.addEventListener('click', function () { q.value = ''; render(); q.focus(); });
+  render();
+  q.focus();
+})();
+</script>
+</body>
+</html>

@@ -3,10 +3,19 @@
 // ومن غير 200.html (ده بتاع Surge) وملفات إعداد الاستضافات التانية.
 import fs from 'node:fs';
 import path from 'node:path';
+import { genLookup } from './gen-lookup.mjs';
 
 const SRC = 'docs';
 const OUT = 'dist';
 const SKIP = new Set(['404.html', '200.html', '.nojekyll', '.surge', 'CNAME']);
+
+// صفحة البحث بالكود بتتولّد من docs/products.json في كل نشر، فأي إضافة من
+// لوحة التحكم بتوصلها مع نفس النشرة.
+try {
+    genLookup(process.cwd());
+} catch (err) {
+    console.warn('cf-build: gen-lookup اتخطّت —', err.message);
+}
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(SRC, OUT, {

@@ -4,9 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "vite build && node scripts/postbuild.mjs",
+    "build": "vite build && node scripts/postbuild.mjs && node scripts/gen-lookup.mjs",
     "dev": "vite",
     "gen-data": "node scripts/gen-data.mjs",
+    "gen-lookup": "node scripts/gen-lookup.mjs",
     "build:cf": "node scripts/cf-build.mjs"
   },
   "dependencies": {
