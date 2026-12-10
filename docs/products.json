@@ -6933,6 +6933,57 @@
    "clipAspect": "2 / 3",
    "colors": [],
    "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر."
+  },
+  {
+   "id": "mos-935",
+   "name": "ركنه استقبال بيج واخضر MOS935",
+   "categoryId": "724",
+   "short": "ركنه من مجموعة موبيليات المصطفى.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/corner/r67.jpg",
+   "photos": [
+    "/photos/corner/r67.jpg"
+   ],
+   "clip": "",
+   "colors": [],
+   "long": "ركنه من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر."
+  },
+  {
+   "id": "mos-936",
+   "name": "سفرة بيضاوي بني مع 6 كراسي MOS936",
+   "categoryId": "721",
+   "short": "سفرة من مجموعة موبيليات المصطفى.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/dining/d30.jpg",
+   "photos": [
+    "/photos/dining/d30.jpg"
+   ],
+   "clip": "",
+   "colors": [],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر."
+  },
+  {
+   "id": "mos-937",
+   "name": "سفرة كاملة مع 6 كراسي ونيش MOS937",
+   "categoryId": "721",
+   "short": "سفرة من مجموعة موبيليات المصطفى.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/dining/d31.jpg",
+   "photos": [
+    "/photos/dining/d31.jpg"
+   ],
+   "clip": "",
+   "colors": [],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من المتجر."
   }
  ]
 }
