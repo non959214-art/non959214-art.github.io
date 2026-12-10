@@ -47,3 +47,20 @@ The Surge copy (`https://elmostafa-furniture.surge.sh`) is a snapshot from befor
 ```
 npm run build && npx surge ./docs <domain>.surge.sh
 ```
+
+## Deploy
+
+Pushing to `main` publishes. Two hosts serve the same `docs/` folder, and both must stay in sync:
+
+- **Cloudflare Pages** — `https://elmostafa-furniture.pages.dev/` (the address the store is shared with). Connected to this repo, builds on every push to `main`, live about 20-30s after the push.
+- **GitHub Pages** — the same `docs/` folder on `main`. Keep it on; the Pages CMS editor in `.pages.yml` writes to this repo.
+- **Surge** — `https://elmostafa-furniture.surge.sh` is a static snapshot, not a mirror. Do not redirect it. Refresh it only if the owner asks.
+
+`npm run build` then commit `docs/` and push. A fresh clone builds byte-identical output, so a rebuild never breaks the published site. Delete `docs/CNAME` before committing if a Surge deploy wrote one, or GitHub Pages picks it up as a custom domain.
+
+## The two games
+
+- `/game` (old `/quiz` links open it too) — «ذوقك إيه؟» house game: name, four picks (ركنه، غرفه نوم، سفره، مطبخ), house exterior with a gate, camera enters, seven balloons, share card. Its 10-second timer, tears screen, cry sound and the «حاول تاني» / «اغير الاسم» buttons are approved by the owner: do not change them.
+- `/?game=road` — «لعبة الطريق»: a furniture truck the visitor drags with a finger along a winding road in 10 seconds, kerb = lose, reaching the house = balloons. Opened from the lamp section at the bottom of the home page, and from the line under «مبروك المنزل» in the house game's win screen.
+
+Both live in `src/App.tsx` (`GamePage` and `RoadGame`) with their styles at the end of `src/style.css`. All sound is generated with the Web Audio API, no audio files. `scripts/postbuild.mjs` gives `/game` and `/quiz` their own title and description for WhatsApp and Facebook previews.
