@@ -1150,7 +1150,7 @@ function GamePage() {
         setEntering(false);
     };
 
-    const shareText = `مبروك المنزل يا ${cleanName}! بنيت بيتي في لعبة موبيليات المصطفى — اختار إنت كمان وابني بيتك: ${gameUrl}`;
+    const shareText = `مبروك المنزل يا ${cleanName}! بنيت بيتي في لعبة موبيليات المصطفى — وتابعنا على الفيسبوك عشان كل يوم ألعاب جديدة: ${gameUrl}`;
     const waShare = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
     const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(gameUrl)}`;
     const nativeShare = async () => {
@@ -1691,7 +1691,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
         } catch { /* المتصفح منع النسخ */ }
     };
 
-    const shareText = `مبروك الأثاث يا ${cleanName}! وصل الأثاث لبيتك في لعبة موبيليات المصطفى — العب إنت كمان: ${gameUrl}`;
+    const shareText = `مبروك الأثاث يا ${cleanName}! وصل الأثاث لبيتك في لعبة موبيليات المصطفى — وتابعنا على الفيسبوك عشان كل يوم ألعاب جديدة: ${gameUrl}`;
     const waShare = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
     const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(gameUrl)}`;
     const nativeShare = async () => {
