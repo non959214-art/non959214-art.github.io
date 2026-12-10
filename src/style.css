@@ -919,3 +919,13 @@ body { background: #0d0d0f; }
 @keyframes gatePulse { 50% { opacity: 0.5; } }
 .store-inside { animation: insideIn 0.6s ease-out; }
 @keyframes insideIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* جوّه البيت: الحيطة والسقف بدل سقف البيت من بره */
+.store-inside .store-house-roof { display: none; }
+.store-inside .store-house-body {
+    border-radius: 20px; border-top: 1px solid rgba(212, 184, 127, 0.4);
+    background:
+        radial-gradient(120px 60px at 50% 0, rgba(246, 227, 176, 0.16), rgba(246, 227, 176, 0) 70%),
+        linear-gradient(180deg, rgba(212, 184, 127, 0.14), rgba(212, 184, 127, 0.02));
+    box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.25);
+}
