@@ -646,3 +646,59 @@ body { background: #0d0d0f; }
     .store-codeband-title { font-size: 17px; }
     .store-codeband-sub { font-size: 13.5px; }
 }
+
+/* ---------- لعبة ذوقك إيه؟ ---------- */
+.store-gameband {
+    display: flex; align-items: center; gap: 12px; margin-top: 14px;
+    padding: 12px 14px; border-radius: 18px; border: 1px solid rgba(212, 184, 127, 0.38);
+    background: linear-gradient(135deg, rgba(212, 184, 127, 0.15), rgba(212, 184, 127, 0.03) 62%), var(--card);
+}
+.store-gameband-ico {
+    flex: 0 0 auto; width: 42px; height: 42px; border-radius: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(212, 184, 127, 0.18); color: var(--gold-bright);
+}
+.store-gameband-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.store-gameband-title { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+.store-gameband-sub { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+.store-gameband-go {
+    flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: #14140f;
+    background: var(--gold); border-radius: 999px; padding: 7px 14px; white-space: nowrap;
+}
+
+.store-quiz { padding-top: 4px; }
+.store-quiz-top { display: flex; flex-direction: column; gap: 7px; }
+.store-quiz-step { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+.store-quiz-bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+.store-quiz-bar span { display: block; height: 100%; background: var(--gold); border-radius: 999px; transition: width 0.25s ease; }
+.store-quiz-q { font-size: 21px; font-weight: 800; line-height: 1.5; margin: 16px 0 14px; color: var(--ink); }
+.store-quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.store-quiz-opt {
+    display: flex; flex-direction: column; padding: 0; overflow: hidden; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 18px; background: var(--card);
+    color: var(--ink); font-family: inherit; text-align: start;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.store-quiz-opt:active { transform: scale(0.98); border-color: rgba(212, 184, 127, 0.6); }
+.store-quiz-opt img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.store-quiz-opt-label { display: block; padding: 10px 12px 12px; font-size: 13.5px; font-weight: 700; line-height: 1.5; }
+.store-quiz-back {
+    margin-top: 16px; padding: 6px 0; background: none; border: 0;
+    color: var(--ink-2); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+
+.store-quiz-result { padding-top: 4px; }
+.store-quiz-style { font-size: 30px; font-weight: 800; line-height: 1.25; color: var(--gold-bright); margin: 2px 0 6px; }
+.store-quiz-line { color: var(--ink-2); font-size: 14px; }
+.store-quiz-card { width: 100%; border-radius: 18px; margin-top: 16px; border: 1px solid var(--line); }
+.store-quiz-share { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.store-quiz-share .store-btn { width: 100%; justify-content: center; }
+.store-quiz-text { margin-top: 16px; color: var(--ink-2); font-size: 13.5px; line-height: 1.85; }
+.store-quiz-picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.store-quiz-pick {
+    display: flex; flex-direction: column; gap: 6px; padding-bottom: 8px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+}
+.store-quiz-pick img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.store-quiz-pick span { padding: 0 8px; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.store-quiz-all { display: inline-block; margin-top: 14px; color: var(--gold); font-size: 13.5px; font-weight: 700; }

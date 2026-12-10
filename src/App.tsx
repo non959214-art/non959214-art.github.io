@@ -23,6 +23,9 @@ const IconPin = ({ size }: { size?: number }) => svg(<><path d="M12 21s6.5-5.4 6
 const IconClock = ({ size }: { size?: number }) => svg(<><circle cx="12" cy="12" r="8" /><path d="M12 8v4.2l2.6 1.6" /></>, size);
 const IconBolt = ({ size }: { size?: number }) => svg(<path d="M13.5 3 5.5 13.2h5l-1 7.8 8-10.2h-5z" />, size);
 const IconBag = ({ size }: { size?: number }) => svg(<><path d="M5 8h14l-1 12H6z" /><path d="M9 8V6.2a3 3 0 0 1 6 0V8" /></>, size);
+const IconGame = ({ size }: { size?: number }) => svg(<><path d="M7 8.5h10a4.5 4.5 0 0 1 4.4 5.4l-.6 3a3 3 0 0 1-5.2 1.4l-1-1.1a2 2 0 0 0-3 0l-1 1.1a3 3 0 0 1-5.2-1.4l-.6-3A4.5 4.5 0 0 1 7 8.5z" /><path d="M9 12v2.4M7.8 13.2h2.4" /><circle cx="15.6" cy="12.6" r="0.9" /><circle cx="17.6" cy="14.4" r="0.9" /></>, size);
+const IconDownload = ({ size }: { size?: number }) => svg(<><path d="M12 4v10.4" /><path d="m8.2 10.8 3.8 3.8 3.8-3.8" /><path d="M5.5 19.5h13" /></>, size);
+
 const IconFacebook = ({ size = 18 }: { size?: number }) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.2-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2H7.5v3h2.7V21z" /></svg>
 );
@@ -72,6 +75,7 @@ function MenuDrawer({ onClose }: { onClose: () => void }) {
                 </div>
                 <Link className="store-drawer-link" to="/search" onClick={onClose}>الأكثر مبيعاً</Link>
                 <Link className="store-drawer-link" to="/search" onClick={onClose}>العروض</Link>
+                <Link className="store-drawer-link" to="/quiz" onClick={onClose}>العب: ذوقك إيه؟</Link>
                 <a className="store-drawer-link" href="/lookup/">بحث بالكود</a>
                 <Link className="store-drawer-link" to="/about" onClick={onClose}>عن المتجر</Link>
                 <Link className="store-drawer-link" to="/contact" onClick={onClose}>تواصل معنا</Link>
@@ -333,6 +337,17 @@ function Home() {
                         />
                     ))}
                 </div>
+            </section>
+
+            <section className="store-sec">
+                <Link to="/quiz" className="store-gameband">
+                    <span className="store-gameband-ico" aria-hidden="true"><IconGame size={22} /></span>
+                    <span className="store-gameband-txt">
+                        <span className="store-gameband-title">العب معانا: ذوقك إيه؟</span>
+                        <span className="store-gameband-sub">٥ أسئلة بصور من شغلنا، واعرف ستايلك و٣ موديلات على ذوقك</span>
+                    </span>
+                    <span className="store-gameband-go">يلا نلعب</span>
+                </Link>
             </section>
 
             <section className="store-sec store-sec-focus">
@@ -706,6 +721,266 @@ function AboutPage() {
     );
 }
 
+/* ---------- لعبة «ذوقك إيه؟» ---------- */
+// اللعبة كلها على المتجر نفسه: ٥ أسئلة بصور موديلات حقيقية من products.json،
+// وفي الآخر نتيجة (كلاسيك / مودرن / نيو كلاسيك) + ٣ موديلات على نفس الستايل،
+// وكارت صورة ينفع يتنزّل ويتنشر على فيسبوك، وزرار مشاركة مباشر.
+
+type StyleKey = 'classic' | 'modern' | 'neo';
+
+const styleCards: Record<StyleKey, { name: string; line: string; text: string; picks: string[] }> = {
+    classic: {
+        name: 'كلاسيك دافي',
+        line: 'خشب تقيل ومخمل وألوان غامقة',
+        text: 'بيتك بيدفي: خشب غامق، كنب مخمل، وستاير مبطنة. الستايل اللي بيكبر حلو مع السنين وبيفضل مقبول مهما الدنيا اتغيرت.',
+        picks: ['mos-884', 'mos-899', 'mos-922'],
+    },
+    modern: {
+        name: 'مودرن هادي',
+        line: 'خطوط نضيفة ومساحات فاضية',
+        text: 'بتحب البساطة اللي بترتاح لها العين: رمادي وأبيض، خطوط مستقيمة، ومساحة تتنفس من غير زحمة.',
+        picks: ['mos-883', 'mos-880', 'mos-927'],
+    },
+    neo: {
+        name: 'نيو كلاسيك',
+        line: 'كريمي ولمعة دهبي خفيفة',
+        text: 'كلاسيك بنَفَس جديد: كريمي وبوكليه ورخام، ولمعة دهبي خفيفة على الحواف. فخم من غير ما يبقى تقيل.',
+        picks: ['mos-895', 'mos-890', 'mos-894'],
+    },
+};
+
+type QuizOption = { style: StyleKey; label: string; id: string };
+const quizQuestions: { q: string; options: QuizOption[] }[] = [
+    {
+        q: 'أول ما تفتح باب الصالة، إيه اللي بيفرّحك؟',
+        options: [
+            { style: 'classic', label: 'كنب مخمل وخشب غامق', id: 'mos-884' },
+            { style: 'modern', label: 'خطوط نضيفة ومساحة فاضية', id: 'mos-883' },
+        ],
+    },
+    {
+        q: 'لون الحيطة اللي بتحس إنه إنت؟',
+        options: [
+            { style: 'neo', label: 'كريمي بلمعة دهبي خفيفة', id: 'mos-894' },
+            { style: 'modern', label: 'رمادي أو أبيض سادة', id: 'mos-880' },
+        ],
+    },
+    {
+        q: 'السفرة اللي بتحبها؟',
+        options: [
+            { style: 'classic', label: 'خشب تقيل وكراسي منجدة', id: 'mos-899' },
+            { style: 'neo', label: 'سطح رخام وأرجل رفيعة', id: 'mos-895' },
+        ],
+    },
+    {
+        q: 'الإضاءة اللي بترتاح لها؟',
+        options: [
+            { style: 'modern', label: 'إضاءة مخفية وخطوط نضيفة', id: 'mos-927' },
+            { style: 'classic', label: 'نجف وأبليك كلاسيك', id: 'mos-922' },
+        ],
+    },
+    {
+        q: 'الستاير عندك بتبقى؟',
+        options: [
+            { style: 'neo', label: 'شيفون مبطّن بلون الأوضة', id: 'mos-890' },
+            { style: 'modern', label: 'ستارة سادة بسيطة', id: 'mos-926' },
+        ],
+    },
+];
+
+const arabicNum = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+
+const loadPhoto = (src: string) => new Promise<HTMLImageElement | null>((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+});
+
+const roundRect = (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+};
+
+async function buildResultCard(style: StyleKey, photoSrc: string): Promise<string> {
+    const info = styleCards[style];
+    try { await (document as Document & { fonts?: FontFaceSet }).fonts?.ready; } catch { /* الخط مش جاهز، بنكمل بخط النظام */ }
+    const W = 1080;
+    const H = 1350;
+    const cv = document.createElement('canvas');
+    cv.width = W;
+    cv.height = H;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return '';
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#0d0d0f';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(212,184,127,.5)';
+    ctx.lineWidth = 6;
+    roundRect(ctx, 40, 40, W - 80, H - 80, 34);
+    ctx.stroke();
+
+    ctx.fillStyle = '#d4b87f';
+    ctx.font = '700 46px Cairo, system-ui, sans-serif';
+    ctx.fillText(store.name, W / 2, 150);
+    ctx.fillStyle = 'rgba(236,236,238,.58)';
+    ctx.font = '400 30px Cairo, system-ui, sans-serif';
+    ctx.fillText(store.tagline, W / 2, 202);
+
+    ctx.fillStyle = 'rgba(212,184,127,.85)';
+    ctx.font = '600 32px Cairo, system-ui, sans-serif';
+    ctx.fillText('ذوقك إيه؟', W / 2, 322);
+    ctx.fillStyle = '#f6efe4';
+    ctx.font = '800 92px Cairo, system-ui, sans-serif';
+    ctx.fillText(info.name, W / 2, 438);
+    ctx.fillStyle = 'rgba(236,236,238,.72)';
+    ctx.font = '400 34px Cairo, system-ui, sans-serif';
+    ctx.fillText(info.line, W / 2, 500);
+
+    const img = await loadPhoto(photoSrc);
+    const bx = 90;
+    const by = 560;
+    const bw = W - 180;
+    const bh = 570;
+    ctx.save();
+    roundRect(ctx, bx, by, bw, bh, 34);
+    ctx.clip();
+    if (img) {
+        const scale = Math.max(bw / img.width, bh / img.height);
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        ctx.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+    } else {
+        ctx.fillStyle = '#1c1c1e';
+        ctx.fillRect(bx, by, bw, bh);
+    }
+    ctx.restore();
+
+    ctx.fillStyle = 'rgba(236,236,238,.86)';
+    ctx.font = '600 30px Cairo, system-ui, sans-serif';
+    ctx.fillText(info.picks.map((id) => 'MOS' + id.split('-')[1]).join('   ·   '), W / 2, 1210);
+    ctx.fillStyle = '#d4b87f';
+    ctx.font = '700 34px Cairo, system-ui, sans-serif';
+    ctx.fillText(location.host + '/quiz', W / 2, 1282);
+    return cv.toDataURL('image/png');
+}
+
+function QuizPage() {
+    const [step, setStep] = useState(0);
+    const [picked, setPicked] = useState<StyleKey[]>([]);
+    const [card, setCard] = useState('');
+    const total = quizQuestions.length;
+    const done = step >= total;
+
+    const resultKey = useMemo<StyleKey>(() => {
+        const score: Record<StyleKey, number> = { classic: 0, modern: 0, neo: 0 };
+        picked.forEach((k) => { score[k] += 1; });
+        const keys: StyleKey[] = ['classic', 'modern', 'neo'];
+        const lastIdx = (k: StyleKey) => picked.lastIndexOf(k);
+        const sorted = [...keys].sort((a, b) => (score[b] - score[a]) || (lastIdx(b) - lastIdx(a)));
+        return sorted[0];
+    }, [picked]);
+
+    const info = styleCards[resultKey];
+    const heroImage = products.find((p) => p.id === info.picks[0])?.image ?? '/photos/hero-living-room.jpg';
+
+    useEffect(() => {
+        if (!done) { setCard(''); return; }
+        let cancelled = false;
+        buildResultCard(resultKey, heroImage)
+            .then((url) => { if (!cancelled) setCard(url); })
+            .catch(() => { if (!cancelled) setCard(''); });
+        return () => { cancelled = true; };
+    }, [done, resultKey, heroImage]);
+
+    const answer = (style: StyleKey) => {
+        setPicked((prev) => [...prev, style]);
+        setStep((s) => s + 1);
+    };
+    const back = () => {
+        setPicked((prev) => prev.slice(0, -1));
+        setStep((s) => Math.max(0, s - 1));
+    };
+    const restart = () => {
+        setPicked([]);
+        setStep(0);
+        setCard('');
+    };
+
+    const quizUrl = `${window.location.origin}/quiz`;
+    const shareText = `ذوقي في الأثاث طلع «${info.name}» — جرب إنت كمان: ${quizUrl}`;
+    const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(quizUrl)}`;
+    const waShare = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+    return (
+        <Shell>
+            <nav className="store-crumb" aria-label="مسار"><Link to="/">الصفحة الرئيسية</Link><span>‹</span><span>ذوقك إيه؟</span></nav>
+            {!done ? (
+                <section className="store-quiz">
+                    <div className="store-quiz-top">
+                        <p className="store-quiz-step">{`سؤال ${arabicNum(step + 1)} من ${arabicNum(total)}`}</p>
+                        <div className="store-quiz-bar"><span style={{ width: `${(step / total) * 100}%` }} /></div>
+                    </div>
+                    <h1 className="store-quiz-q">{quizQuestions[step].q}</h1>
+                    <div className="store-quiz-opts">
+                        {quizQuestions[step].options.map((opt) => {
+                            const p = products.find((x) => x.id === opt.id);
+                            return (
+                                <button key={opt.id} type="button" className="store-quiz-opt" onClick={() => answer(opt.style)}>
+                                    {p && <img src={p.image} alt="" />}
+                                    <span className="store-quiz-opt-label">{opt.label}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                    {step > 0 && <button type="button" className="store-quiz-back" onClick={back}>رجوع للسؤال اللي فات</button>}
+                </section>
+            ) : (
+                <section className="store-quiz-result">
+                    <p className="store-eyebrow">نتيجتك</p>
+                    <h1 className="store-quiz-style">{info.name}</h1>
+                    <p className="store-quiz-line">{info.line}</p>
+                    {card && <img className="store-quiz-card" src={card} alt="كارت النتيجة" />}
+                    <div className="store-quiz-share">
+                        <a className="store-btn store-btn-gold" href={fbShare} target="_blank" rel="noopener noreferrer">
+                            <IconFacebook size={17} /> شارك على فيسبوك
+                        </a>
+                        <a className="store-btn" href={waShare} target="_blank" rel="noopener noreferrer">
+                            <IconWhatsApp size={17} /> ابعت النتيجة على واتساب
+                        </a>
+                        {card && (
+                            <a className="store-btn" href={card} download="ذوقي-في-الأثاث.png">
+                                <IconDownload size={17} /> نزّل كارت النتيجة
+                            </a>
+                        )}
+                        <button type="button" className="store-btn" onClick={restart}>العب تاني</button>
+                    </div>
+                    <p className="store-quiz-text">{info.text}</p>
+                    <div className="store-quiz-picks">
+                        {info.picks.map((id) => {
+                            const p = products.find((x) => x.id === id);
+                            if (!p) return null;
+                            return (
+                                <Link key={id} to={`/product/${p.id}`} className="store-quiz-pick">
+                                    <img src={p.image} alt="" loading="lazy" />
+                                    <span>{p.name}</span>
+                                </Link>
+                            );
+                        })}
+                    </div>
+                    <Link className="store-quiz-all" to="/category/724">شوف كل الركنات في المتجر ←</Link>
+                </section>
+            )}
+        </Shell>
+    );
+}
+
 /* ---------- app ---------- */
 
 // التنقّل جوّه الموقع بيفضل واقف عند نفس مكان السكرول، فلما تدوس على صورة موديل بتفتح الصفحة
@@ -742,6 +1017,7 @@ export function App() {
                 <Route path="/wishlist" element={<WishlistPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
+                <Route path="/quiz" element={<QuizPage />} />
             </Routes>
             </CartProvider>
         </div>
