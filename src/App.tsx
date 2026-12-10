@@ -727,24 +727,27 @@ function AboutPage() {
 
 type StyleKey = 'classic' | 'modern' | 'neo';
 
-const styleCards: Record<StyleKey, { name: string; line: string; text: string; picks: string[] }> = {
+const styleCards: Record<StyleKey, { name: string; line: string; text: string; picks: string[]; photos: string[] }> = {
     classic: {
         name: 'كلاسيك دافي',
         line: 'خشب تقيل ومخمل وألوان غامقة',
         text: 'بيتك بيدفي: خشب غامق، كنب مخمل، وستاير مبطنة. الستايل اللي بيكبر حلو مع السنين وبيفضل مقبول مهما الدنيا اتغيرت.',
         picks: ['mos-884', 'mos-899', 'mos-922'],
+        photos: ['mos-872', 'mos-875', 'mos-877', 'mos-884', 'mos-899', 'mos-908', 'mos-922'],
     },
     modern: {
         name: 'مودرن هادي',
         line: 'خطوط نضيفة ومساحات فاضية',
         text: 'بتحب البساطة اللي بترتاح لها العين: رمادي وأبيض، خطوط مستقيمة، ومساحة تتنفس من غير زحمة.',
         picks: ['mos-883', 'mos-880', 'mos-927'],
+        photos: ['mos-880', 'mos-881', 'mos-883', 'mos-901', 'mos-910', 'mos-914', 'mos-926', 'mos-927'],
     },
     neo: {
         name: 'نيو كلاسيك',
         line: 'كريمي ولمعة دهبي خفيفة',
         text: 'كلاسيك بنَفَس جديد: كريمي وبوكليه ورخام، ولمعة دهبي خفيفة على الحواف. فخم من غير ما يبقى تقيل.',
         picks: ['mos-895', 'mos-890', 'mos-894'],
+        photos: ['mos-874', 'mos-889', 'mos-890', 'mos-893', 'mos-894', 'mos-895', 'mos-896', 'mos-912', 'mos-923', 'mos-925'],
     },
 };
 
@@ -887,16 +890,26 @@ function QuizPage() {
     }, [picked]);
 
     const info = styleCards[resultKey];
-    const heroImage = products.find((p) => p.id === info.picks[0])?.image ?? '/photos/hero-living-room.jpg';
+    // كل مرة حد يخلص اللعبة بنختار صورة مختلفة من نفس الستايل، والكارت بياخد نفس الصورة.
+    const [resultPhoto, setResultPhoto] = useState('');
+    useEffect(() => {
+        if (!done) { setResultPhoto(''); return; }
+        const pool = info.photos.filter((id) => products.some((p) => p.id === id));
+        const usable = pool.length > 0 ? pool : info.picks;
+        setResultPhoto(usable[Math.floor(Math.random() * usable.length)]);
+    }, [done, resultKey, info]);
+
+    const heroImage = products.find((p) => p.id === resultPhoto)?.image ?? '/photos/hero-living-room.jpg';
 
     useEffect(() => {
         if (!done) { setCard(''); return; }
+        if (!resultPhoto) return;
         let cancelled = false;
         buildResultCard(resultKey, heroImage)
             .then((url) => { if (!cancelled) setCard(url); })
             .catch(() => { if (!cancelled) setCard(''); });
         return () => { cancelled = true; };
-    }, [done, resultKey, heroImage]);
+    }, [done, resultKey, resultPhoto, heroImage]);
 
     const answer = (style: StyleKey) => {
         setPicked((prev) => [...prev, style]);
@@ -945,7 +958,7 @@ function QuizPage() {
                     <p className="store-eyebrow">نتيجتك</p>
                     <h1 className="store-quiz-style">{info.name}</h1>
                     <p className="store-quiz-line">{info.line}</p>
-                    {card && <img className="store-quiz-card" src={card} alt="كارت النتيجة" />}
+                    {card && <img className="store-quiz-card" src={card} alt="كارت النتيجة" data-photo={resultPhoto} />}
                     <div className="store-quiz-share">
                         <a className="store-btn store-btn-gold" href={fbShare} target="_blank" rel="noopener noreferrer">
                             <IconFacebook size={17} /> شارك على فيسبوك
