@@ -826,3 +826,14 @@ body { background: #0d0d0f; }
     border-radius: 60% 60% 55% 55%; animation-name: tearDrop; animation-timing-function: linear; animation-iteration-count: infinite;
 }
 @keyframes tearDrop { from { transform: translateY(-10px) scaleY(0.9); opacity: 0.2; } 40% { opacity: 0.95; } to { transform: translateY(100vh) scaleY(1.5); opacity: 0; } }
+
+.store-balloon {
+    background-image: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0) 46%),
+        radial-gradient(circle at 68% 82%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0) 55%);
+}
+.store-balloon::before {
+    content: ''; position: absolute; left: 50%; bottom: -5px; width: 0; height: 0;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent; border-right: 5px solid transparent;
+    border-bottom: 7px solid rgba(255, 255, 255, 0.5);
+}

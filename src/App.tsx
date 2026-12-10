@@ -1071,7 +1071,7 @@ function GamePage() {
                                 key={i}
                                 type="button"
                                 className="store-balloon"
-                                style={{ background: color, left: `${4 + i * 13.6}%`, animationDelay: `${i * 0.26}s` }}
+                                style={{ backgroundColor: color, left: `${4 + i * 13.6}%`, bottom: `${(i % 3) * 26}px`, animationDelay: `${i * 0.26}s` }}
                                 onClick={() => setPopped((prev) => (prev.includes(i) ? prev : [...prev, i]))}
                                 aria-label="فرقع البالون"
                             />
