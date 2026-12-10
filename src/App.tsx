@@ -286,8 +286,11 @@ function Home() {
     const bestToday = rows.best;
     return (
         <Shell>
-            <section className="store-playbtn-sec">
-                <Link to="/game" className="store-playbtn"><IconGame size={16} /> العب</Link>
+            <section className="store-lamp-sec">
+                <Link to="/game" className="store-lamp" aria-label="العب معانا">
+                    <span className="store-lamp-cord" aria-hidden="true" />
+                    <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
+                </Link>
             </section>
             <section className="store-hero">
                 <img className="store-hero-img" src={phHero} alt="" aria-hidden="true" />
