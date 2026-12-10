@@ -288,7 +288,7 @@ function Home() {
                 </div>
             </section>
 
-            <section className="store-sec">
+            <section className="store-sec store-sec-focus">
                 <div className="store-sec-head">
                     <div>
                         <p className="store-eyebrow">مختارات</p>
@@ -304,7 +304,7 @@ function Home() {
                 </div>
             </section>
 
-            <section className="store-sec">
+            <section className="store-sec store-sec-focus">
                 <div className="store-sec-head">
                     <div>
                         <p className="store-eyebrow">اليوم فقط</p>
@@ -318,7 +318,7 @@ function Home() {
             </section>
 
             {bestToday.length > 0 && (
-                <section className="store-sec">
+                <section className="store-sec store-sec-focus">
                     <div className="store-sec-head">
                         <div>
                             <p className="store-eyebrow">مختارات العملاء</p>
