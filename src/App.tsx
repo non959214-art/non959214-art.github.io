@@ -1224,7 +1224,7 @@ function GamePage() {
                 <section className="store-game store-game-result">
                     <p className="store-eyebrow">بيت {cleanName}</p>
                     <h1 className="store-game-h store-game-congrats">مبروك المنزل يا {cleanName}</h1>
-                    <Link to="/?to=road" className="store-game-xlink">ماتنساش اللعبة التانية في نهاية الصفحة الرئيسية</Link>
+                    <p className="store-game-xnote">ماتنساش اللعبة التانية في نهاية الصفحة الرئيسية</p>
                     {!inside ? (
                         <div className={`store-scene${entering ? ' store-scene-in' : ''}`}>
                             <div className="store-sky" aria-hidden="true">
