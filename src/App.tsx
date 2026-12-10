@@ -307,7 +307,7 @@ function Home() {
                     <span className="store-codeband-icon" aria-hidden="true"><IconSearch size={20} /></span>
                     <span className="store-codeband-txt">
                         <span className="store-codeband-title">بحث بالكود</span>
-                        <span className="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه وسعره على طول</span>
+                        <span className="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه على طول</span>
                     </span>
                     <span className="store-codeband-go" aria-hidden="true">←</span>
                 </a>

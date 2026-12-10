@@ -197,9 +197,8 @@ const CLIENT_JS = `
       pr.appendChild(el('span', null, price));
       if (it.ps && it.ps !== price) pr.appendChild(el('small', null, it.ps));
       meta.appendChild(pr);
-    } else {
-      meta.appendChild(el('div', 'noprice', 'السعر مش محدد'));
     }
+    // مفيش أي سطر عن السعر: المتجر مابيعرضش أسعار، فالكارت بيقف على الكود والقسم والاسم.
     c.appendChild(meta);
 
     var acts = el('div', 'acts');
@@ -321,10 +320,10 @@ function renderPage(data) {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0d0d0f" />
-<meta name="description" content="اكتب كود الموديل تشوف صورته وقسمه وسعره على طول. موبيليات المصطفى." />
+<meta name="description" content="اكتب كود الموديل تشوف صورته وقسمه على طول. موبيليات المصطفى." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="بحث بالكود | موبيليات المصطفى" />
-<meta property="og:description" content="اكتب كود الموديل تشوف صورته وقسمه وسعره على طول." />
+<meta property="og:description" content="اكتب كود الموديل تشوف صورته وقسمه على طول." />
 <meta property="og:locale" content="ar_EG" />
 <meta property="og:image" content="/photos/hero-living-room.jpg" />
 <link rel="manifest" href="/manifest.webmanifest" />
