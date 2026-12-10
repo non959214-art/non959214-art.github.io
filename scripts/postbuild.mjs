@@ -1,16 +1,21 @@
 // بعد البناء: صفحات بديلة للاستضافة الساكنة + ملف .nojekyll.
 import fs from 'node:fs';
 const idx = fs.readFileSync('docs/index.html');
-// صفحة اللعبة: نفس الصفحة بس بعنوان ووصف مخصصين لمشاركة الفيسبوك.
-const quizHtml = idx
+// صفحة اللعبة: نفس الصفحة بس بعنوان ووصف مخصصين لمشاركة الواتساب والفيسبوك.
+const gameTitle = 'العب معانا: ذوقك إيه؟ | لعبة بيت موبيليات المصطفى';
+const gameDesc = 'اكتب اسمك، واختار ركنه وغرفه نوم وسفره ومطبخ من شغلنا، والكاميرا تدخل بيتك والبالونات تفرقع. العب وابعت اللعبه لصحابك.';
+const gameHtml = idx
     .toString('utf8')
-    .replace('<title>موبيليات المصطفى | أثاث ومطابخ وانتريهات</title>', '<title>ذوقك إيه؟ اعرف ستايلك في ٥ أسئلة | موبيليات المصطفى</title>')
-    .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="خمس أسئلة بصور من شغلنا، وفي الآخر تعرف ستايلك في الأثاث و٣ موديلات على ذوقك. من موبيليات المصطفى." />')
-    .replace(/<meta property="og:title"[^>]*>/, '<meta property="og:title" content="ذوقك إيه؟ اعرف ستايلك في ٥ أسئلة" />')
-    .replace(/<meta property="og:description"[^>]*>/, '<meta property="og:description" content="العب ٥ أسئلة سريعة واعرف ستايلك في الأثاث، وشوف ٣ موديلات على ذوقك من موبيليات المصطفى." />')
-    .replace('</head>', '<meta property="og:image" content="https://elmostafa-furniture.pages.dev/photos/hero-living-room.jpg" />\n<meta property="og:url" content="https://elmostafa-furniture.pages.dev/quiz" />\n</head>');
+    .replace(/<title>[^<]*<\/title>/, `<title>${gameTitle}</title>`)
+    .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${gameDesc}" />`)
+    .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${gameTitle}" />`)
+    .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${gameDesc}" />`)
+    .replace('</head>', '<meta property="og:image" content="https://elmostafa-furniture.pages.dev/photos/hero-living-room.jpg" />\n<meta property="og:url" content="https://elmostafa-furniture.pages.dev/game" />\n<link rel="canonical" href="https://elmostafa-furniture.pages.dev/game" />\n</head>');
+fs.mkdirSync('docs/game', { recursive: true });
+fs.writeFileSync('docs/game/index.html', gameHtml);
+// /quiz بقى نفس اللعبة، فالصفحة القديمة بتاعته بتتشال وبتتحول لنفس صفحة اللعبة.
 fs.mkdirSync('docs/quiz', { recursive: true });
-fs.writeFileSync('docs/quiz/index.html', quizHtml);
+fs.writeFileSync('docs/quiz/index.html', gameHtml);
 
 fs.writeFileSync('docs/200.html', idx);   // Surge: fallback للروابط العميقة
 fs.writeFileSync('docs/404.html', idx);   // GitHub Pages: fallback للروابط العميقة
