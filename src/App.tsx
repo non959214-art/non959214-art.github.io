@@ -65,6 +65,11 @@ function MenuDrawer({ onClose }: { onClose: () => void }) {
                 </div>
                 <Link className="store-drawer-link" to="/" onClick={onClose}>الرئيسية</Link>
                 <Link className="store-drawer-link" to="/categories" onClick={onClose}>الفئات</Link>
+                <div className="store-drawer-cats">
+                    {orderedCategories.map((cat) => (
+                        <Link key={cat.id} className="store-drawer-catlink" to={`/category/${cat.id}`} onClick={onClose}>{cat.name}</Link>
+                    ))}
+                </div>
                 <Link className="store-drawer-link" to="/search" onClick={onClose}>الأكثر مبيعاً</Link>
                 <Link className="store-drawer-link" to="/search" onClick={onClose}>العروض</Link>
                 <a className="store-drawer-link" href="/lookup/">بحث بالكود</a>

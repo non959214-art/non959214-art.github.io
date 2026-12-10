@@ -67,11 +67,17 @@ body { background: #0d0d0f; }
 .store-drawer {
     position: absolute; inset-block: 0; inset-inline-start: 0;
     width: min(80vw, 320px); background: #121214; border-inline-end: 1px solid var(--line);
-    padding: 14px 18px; display: flex; flex-direction: column; gap: 2px;
+    padding: 14px 18px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto;
 }
 .store-drawer-head { display: flex; align-items: center; justify-content: space-between; color: var(--ink-2); margin-bottom: 8px; }
 .store-drawer-link { padding: 13px 4px; border-bottom: 1px solid var(--line); font-weight: 600; }
 .store-drawer-link:last-child { border-bottom: 0; }
+/* أقسام المتجر داخل القائمة: حبايب صغيرة، بنفس ترتيبها في الرئيسية */
+.store-drawer-cats { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 4px 12px; border-bottom: 1px solid var(--line); }
+.store-drawer-catlink {
+    padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.05); color: var(--ink-2); font-size: 12.5px; font-weight: 600;
+}
 
 /* ---------- section heads ---------- */
 .store-sec { margin-top: 26px; }

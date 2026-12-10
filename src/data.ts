@@ -282,6 +282,8 @@ const defaultCategories: Category[] = [
     { id: '725', name: 'انتريه', count: 0, image: a03 },
     { id: '727', name: 'وحدات تخزين', count: 0, image: u01 },
     { id: '728', name: 'مكتب', count: 0, image: m01 },
+    // ديكورات خشبية: قسم جديد لسه من غير موديلات، فله غلاف خشب محايد لحد ما موديلاتها توصل.
+    { id: '729', name: 'ديكورات خشبية', count: 0, image: '/photos/decor/cover.jpg' },
 ];
 
 export const categories: Category[] = LIVE && Array.isArray(LIVE.categories) && LIVE.categories.length > 0 ? LIVE.categories : defaultCategories;
