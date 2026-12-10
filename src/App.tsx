@@ -75,7 +75,7 @@ function MenuDrawer({ onClose }: { onClose: () => void }) {
                 </div>
                 <Link className="store-drawer-link" to="/search" onClick={onClose}>الأكثر مبيعاً</Link>
                 <Link className="store-drawer-link" to="/search" onClick={onClose}>العروض</Link>
-                <Link className="store-drawer-link" to="/quiz" onClick={onClose}>العب: ذوقك إيه؟</Link>
+                <Link className="store-drawer-link" to="/game" onClick={onClose}>العب معانا</Link>
                 <a className="store-drawer-link" href="/lookup/">بحث بالكود</a>
                 <Link className="store-drawer-link" to="/about" onClick={onClose}>عن المتجر</Link>
                 <Link className="store-drawer-link" to="/contact" onClick={onClose}>تواصل معنا</Link>
@@ -286,15 +286,8 @@ function Home() {
     const bestToday = rows.best;
     return (
         <Shell>
-            <section className="store-sec store-gameband-sec">
-                <Link to="/quiz" className="store-gameband">
-                    <span className="store-gameband-ico" aria-hidden="true"><IconGame size={22} /></span>
-                    <span className="store-gameband-txt">
-                        <span className="store-gameband-title">العب معانا: ذوقك إيه؟</span>
-                        <span className="store-gameband-sub">٥ أسئلة بصور من شغلنا، واعرف ستايلك و٣ موديلات على ذوقك</span>
-                    </span>
-                    <span className="store-gameband-go">يلا نلعب</span>
-                </Link>
+            <section className="store-playbtn-sec">
+                <Link to="/game" className="store-playbtn"><IconGame size={16} /> العب</Link>
             </section>
             <section className="store-hero">
                 <img className="store-hero-img" src={phHero} alt="" aria-hidden="true" />
@@ -745,70 +738,7 @@ function AboutPage() {
 // وفي الآخر نتيجة (كلاسيك / مودرن / نيو كلاسيك) + ٣ موديلات على نفس الستايل،
 // وكارت صورة ينفع يتنزّل ويتنشر على فيسبوك، وزرار مشاركة مباشر.
 
-type StyleKey = 'classic' | 'modern' | 'neo';
-
-const styleCards: Record<StyleKey, { name: string; line: string; text: string; picks: string[]; photos: string[] }> = {
-    classic: {
-        name: 'كلاسيك دافي',
-        line: 'خشب تقيل ومخمل وألوان غامقة',
-        text: 'بيتك بيدفي: خشب غامق، كنب مخمل، وستاير مبطنة. الستايل اللي بيكبر حلو مع السنين وبيفضل مقبول مهما الدنيا اتغيرت.',
-        picks: ['mos-884', 'mos-899', 'mos-922'],
-        photos: ['mos-872', 'mos-875', 'mos-877', 'mos-884', 'mos-899', 'mos-908', 'mos-922'],
-    },
-    modern: {
-        name: 'مودرن هادي',
-        line: 'خطوط نضيفة ومساحات فاضية',
-        text: 'بتحب البساطة اللي بترتاح لها العين: رمادي وأبيض، خطوط مستقيمة، ومساحة تتنفس من غير زحمة.',
-        picks: ['mos-883', 'mos-880', 'mos-927'],
-        photos: ['mos-880', 'mos-881', 'mos-883', 'mos-901', 'mos-910', 'mos-914', 'mos-926', 'mos-927'],
-    },
-    neo: {
-        name: 'نيو كلاسيك',
-        line: 'كريمي ولمعة دهبي خفيفة',
-        text: 'كلاسيك بنَفَس جديد: كريمي وبوكليه ورخام، ولمعة دهبي خفيفة على الحواف. فخم من غير ما يبقى تقيل.',
-        picks: ['mos-895', 'mos-890', 'mos-894'],
-        photos: ['mos-874', 'mos-889', 'mos-890', 'mos-893', 'mos-894', 'mos-895', 'mos-896', 'mos-912', 'mos-923', 'mos-925'],
-    },
-};
-
-type QuizOption = { style: StyleKey; label: string; id: string };
-const quizQuestions: { q: string; options: QuizOption[] }[] = [
-    {
-        q: 'أول ما تفتح باب الصالة، إيه اللي بيفرّحك؟',
-        options: [
-            { style: 'classic', label: 'كنب مخمل وخشب غامق', id: 'mos-884' },
-            { style: 'modern', label: 'خطوط نضيفة ومساحة فاضية', id: 'mos-883' },
-        ],
-    },
-    {
-        q: 'لون الحيطة اللي بتحس إنه إنت؟',
-        options: [
-            { style: 'neo', label: 'كريمي بلمعة دهبي خفيفة', id: 'mos-894' },
-            { style: 'modern', label: 'رمادي أو أبيض سادة', id: 'mos-880' },
-        ],
-    },
-    {
-        q: 'السفرة اللي بتحبها؟',
-        options: [
-            { style: 'classic', label: 'خشب تقيل وكراسي منجدة', id: 'mos-899' },
-            { style: 'neo', label: 'سطح رخام وأرجل رفيعة', id: 'mos-895' },
-        ],
-    },
-    {
-        q: 'الإضاءة اللي بترتاح لها؟',
-        options: [
-            { style: 'modern', label: 'إضاءة مخفية وخطوط نضيفة', id: 'mos-927' },
-            { style: 'classic', label: 'نجف وأبليك كلاسيك', id: 'mos-922' },
-        ],
-    },
-    {
-        q: 'الستاير عندك بتبقى؟',
-        options: [
-            { style: 'neo', label: 'شيفون مبطّن بلون الأوضة', id: 'mos-890' },
-            { style: 'modern', label: 'ستارة سادة بسيطة', id: 'mos-926' },
-        ],
-    },
-];
+/* ---------- لعبة المنزل ---------- */
 
 const arabicNum = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
 
@@ -829,8 +759,30 @@ const roundRect = (ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
     ctx.closePath();
 };
 
-async function buildResultCard(style: StyleKey, photoSrc: string): Promise<string> {
-    const info = styleCards[style];
+type GameStep = { key: 'corner' | 'bedroom' | 'dining' | 'kitchen'; cat: string; title: string; room: string };
+const gameSteps: GameStep[] = [
+    { key: 'corner', cat: '724', title: 'اختار ركنه', room: 'الركنه' },
+    { key: 'bedroom', cat: '722', title: 'اختار غرفه نوم', room: 'غرفه النوم' },
+    { key: 'dining', cat: '721', title: 'اختار سفره', room: 'السفره' },
+    { key: 'kitchen', cat: '720', title: 'اختار مطبخ', room: 'المطبخ' },
+];
+type GameKey = GameStep['key'];
+type GamePicks = Partial<Record<GameKey, Product>>;
+
+const balloonColors = ['#d4b87f', '#e0918f', '#8fbfa5', '#8fa3d4', '#e0b070', '#c69ac6', '#7fc0cc'];
+
+const shuffled = <T,>(list: T[]): T[] => {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+    }
+    return a;
+};
+
+async function buildHouseCard(playerName: string, picks: GamePicks): Promise<string> {
     try { await (document as Document & { fonts?: FontFaceSet }).fonts?.ready; } catch { /* الخط مش جاهز، بنكمل بخط النظام */ }
     const W = 1080;
     const H = 1350;
@@ -841,7 +793,10 @@ async function buildResultCard(style: StyleKey, photoSrc: string): Promise<strin
     if (!ctx) return '';
     ctx.direction = 'rtl';
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#0d0d0f';
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#17170f');
+    bg.addColorStop(1, '#0c0c0e');
+    ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = 'rgba(212,184,127,.5)';
     ctx.lineWidth = 6;
@@ -849,164 +804,246 @@ async function buildResultCard(style: StyleKey, photoSrc: string): Promise<strin
     ctx.stroke();
 
     ctx.fillStyle = '#d4b87f';
-    ctx.font = '700 46px Cairo, system-ui, sans-serif';
-    ctx.fillText(store.name, W / 2, 150);
-    ctx.fillStyle = 'rgba(236,236,238,.58)';
-    ctx.font = '400 30px Cairo, system-ui, sans-serif';
-    ctx.fillText(store.tagline, W / 2, 202);
+    ctx.font = '700 44px Cairo, system-ui, sans-serif';
+    ctx.fillText(store.name, W / 2, 148);
+    ctx.fillStyle = 'rgba(236,236,238,.6)';
+    ctx.font = '400 28px Cairo, system-ui, sans-serif';
+    ctx.fillText(store.tagline, W / 2, 196);
 
-    ctx.fillStyle = 'rgba(212,184,127,.85)';
-    ctx.font = '600 32px Cairo, system-ui, sans-serif';
-    ctx.fillText('ذوقك إيه؟', W / 2, 322);
     ctx.fillStyle = '#f6efe4';
-    ctx.font = '800 92px Cairo, system-ui, sans-serif';
-    ctx.fillText(info.name, W / 2, 438);
-    ctx.fillStyle = 'rgba(236,236,238,.72)';
-    ctx.font = '400 34px Cairo, system-ui, sans-serif';
-    ctx.fillText(info.line, W / 2, 500);
+    ctx.font = '800 62px Cairo, system-ui, sans-serif';
+    ctx.fillText(`مبروك المنزل يا ${playerName}`, W / 2, 296);
 
-    const img = await loadPhoto(photoSrc);
-    const bx = 90;
-    const by = 560;
-    const bw = W - 180;
-    const bh = 570;
-    ctx.save();
-    roundRect(ctx, bx, by, bw, bh, 34);
-    ctx.clip();
-    if (img) {
-        const scale = Math.max(bw / img.width, bh / img.height);
-        const dw = img.width * scale;
-        const dh = img.height * scale;
-        ctx.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
-    } else {
-        ctx.fillStyle = '#1c1c1e';
-        ctx.fillRect(bx, by, bw, bh);
-    }
-    ctx.restore();
+    const imgs = await Promise.all(gameSteps.map((s) => {
+        const p = picks[s.key];
+        return p ? loadPhoto(p.image) : Promise.resolve(null);
+    }));
+    const gw = 400;
+    const gh = 300;
+    const gap = 32;
+    const x0 = (W - (gw * 2 + gap)) / 2;
+    const y0 = 380;
+    gameSteps.forEach((s, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const bx = x0 + col * (gw + gap);
+        const by = y0 + row * (gh + gap + 56);
+        ctx.save();
+        roundRect(ctx, bx, by, gw, gh, 22);
+        ctx.clip();
+        const img = imgs[i];
+        if (img) {
+            const sc = Math.max(gw / img.width, gh / img.height);
+            const dw = img.width * sc;
+            const dh = img.height * sc;
+            ctx.drawImage(img, bx + (gw - dw) / 2, by + (gh - dh) / 2, dw, dh);
+        } else {
+            ctx.fillStyle = '#1c1c1e';
+            ctx.fillRect(bx, by, gw, gh);
+        }
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(212,184,127,.35)';
+        ctx.lineWidth = 3;
+        roundRect(ctx, bx, by, gw, gh, 22);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(236,236,238,.88)';
+        ctx.font = '600 24px Cairo, system-ui, sans-serif';
+        ctx.fillText(picks[s.key]?.name ?? s.room, bx + gw / 2, by + gh + 34);
+    });
 
-    ctx.fillStyle = 'rgba(236,236,238,.86)';
-    ctx.font = '600 30px Cairo, system-ui, sans-serif';
-    ctx.fillText(info.picks.map((id) => 'MOS' + id.split('-')[1]).join('   ·   '), W / 2, 1210);
     ctx.fillStyle = '#d4b87f';
-    ctx.font = '700 34px Cairo, system-ui, sans-serif';
-    ctx.fillText(location.host + '/quiz', W / 2, 1282);
+    ctx.font = '700 32px Cairo, system-ui, sans-serif';
+    ctx.fillText(`${location.host}/game`, W / 2, 1244);
+    ctx.fillStyle = 'rgba(236,236,238,.72)';
+    ctx.font = '400 26px Cairo, system-ui, sans-serif';
+    ctx.fillText('ابني بيتك إنت كمان وابعت اللعبه لصحابك', W / 2, 1296);
     return cv.toDataURL('image/png');
 }
 
-function QuizPage() {
+function GamePage() {
+    const [stage, setStage] = useState<'name' | 'pick' | 'result'>('name');
+    const [playerName, setPlayerName] = useState('');
     const [step, setStep] = useState(0);
-    const [picked, setPicked] = useState<StyleKey[]>([]);
+    const [picks, setPicks] = useState<GamePicks>({});
+    const [popped, setPopped] = useState<number[]>([]);
     const [card, setCard] = useState('');
-    const total = quizQuestions.length;
-    const done = step >= total;
+    const [copied, setCopied] = useState(false);
+    const inputRef = useRef<HTMLInputElement | null>(null);
 
-    const resultKey = useMemo<StyleKey>(() => {
-        const score: Record<StyleKey, number> = { classic: 0, modern: 0, neo: 0 };
-        picked.forEach((k) => { score[k] += 1; });
-        const keys: StyleKey[] = ['classic', 'modern', 'neo'];
-        const lastIdx = (k: StyleKey) => picked.lastIndexOf(k);
-        const sorted = [...keys].sort((a, b) => (score[b] - score[a]) || (lastIdx(b) - lastIdx(a)));
-        return sorted[0];
-    }, [picked]);
+    // كل لاعب بيشوف ٦ موديلات عشوائية من كل قسم، مرة واحدة في كل جلسة لعب.
+    const pools = useMemo(() => {
+        const out: Record<string, Product[]> = {};
+        gameSteps.forEach((s) => {
+            out[s.key] = shuffled(products.filter((p) => p.categoryId === s.cat)).slice(0, 6);
+        });
+        return out;
+    }, []);
 
-    const info = styleCards[resultKey];
-    // كل مرة حد يخلص اللعبة بنختار صورة مختلفة من نفس الستايل، والكارت بياخد نفس الصورة.
-    const [resultPhoto, setResultPhoto] = useState('');
-    useEffect(() => {
-        if (!done) { setResultPhoto(''); return; }
-        const pool = info.photos.filter((id) => products.some((p) => p.id === id));
-        const usable = pool.length > 0 ? pool : info.picks;
-        setResultPhoto(usable[Math.floor(Math.random() * usable.length)]);
-    }, [done, resultKey, info]);
-
-    const heroImage = products.find((p) => p.id === resultPhoto)?.image ?? '/photos/hero-living-room.jpg';
+    const total = gameSteps.length;
+    const cleanName = playerName.trim();
+    const allPopped = popped.length >= balloonColors.length;
+    const gameUrl = `${window.location.origin}/game`;
 
     useEffect(() => {
-        if (!done) { setCard(''); return; }
-        if (!resultPhoto) return;
+        if (stage === 'name') inputRef.current?.focus();
+    }, [stage]);
+
+    useEffect(() => {
+        if (stage !== 'result') return;
         let cancelled = false;
-        buildResultCard(resultKey, heroImage)
+        buildHouseCard(cleanName, picks)
             .then((url) => { if (!cancelled) setCard(url); })
             .catch(() => { if (!cancelled) setCard(''); });
         return () => { cancelled = true; };
-    }, [done, resultKey, resultPhoto, heroImage]);
+    }, [stage, cleanName, picks]);
 
-    const answer = (style: StyleKey) => {
-        setPicked((prev) => [...prev, style]);
-        setStep((s) => s + 1);
+    const copyLink = async () => {
+        try {
+            await navigator.clipboard.writeText(gameUrl);
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 2200);
+        } catch { /* المتصفح منع النسخ */ }
     };
-    const back = () => {
-        setPicked((prev) => prev.slice(0, -1));
-        setStep((s) => Math.max(0, s - 1));
+
+    const choose = (key: GameKey, p: Product) => {
+        setPicks((prev) => ({ ...prev, [key]: p }));
+        if (step + 1 >= total) setStage('result');
+        else setStep(step + 1);
     };
     const restart = () => {
-        setPicked([]);
+        setStage('name');
         setStep(0);
+        setPicks({});
+        setPopped([]);
         setCard('');
+        setPlayerName('');
     };
 
-    const quizUrl = `${window.location.origin}/quiz`;
-    const shareText = `ذوقي في الأثاث طلع «${info.name}» — جرب إنت كمان: ${quizUrl}`;
-    const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(quizUrl)}`;
+    const shareText = `مبروك المنزل يا ${cleanName}! بنيت بيتي في لعبة موبيليات المصطفى — اختار إنت كمان وابني بيتك: ${gameUrl}`;
     const waShare = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+    const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(gameUrl)}`;
+    const nativeShare = async () => {
+        const nav = navigator as Navigator & { share?: (data: { title?: string; text?: string; url?: string }) => Promise<void> };
+        if (!nav.share) { await copyLink(); return; }
+        try {
+            await nav.share({ title: 'لعبة موبيليات المصطفى', text: shareText, url: gameUrl });
+        } catch { /* اللاعب قفل نافذة المشاركة */ }
+    };
 
     return (
         <Shell>
-            <nav className="store-crumb" aria-label="مسار"><Link to="/">الصفحة الرئيسية</Link><span>‹</span><span>ذوقك إيه؟</span></nav>
-            {!done ? (
-                <section className="store-quiz">
+            <nav className="store-crumb" aria-label="مسار"><Link to="/">الصفحة الرئيسية</Link><span>‹</span><span>العب معانا</span></nav>
+            {stage === 'name' && (
+                <section className="store-game">
+                    <p className="store-eyebrow">لعبة موبيليات المصطفى</p>
+                    <h1 className="store-game-h">العب معانا: ذوقك إيه؟</h1>
+                    <p className="store-game-sub">اكتب اسمك، واختار ركنه وغرفه نوم وسفره ومطبخ من شغلنا، وهنبني بيتك ونحتفل بيك.</p>
+                    <form
+                        className="store-game-form"
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            if (cleanName.length >= 2) setStage('pick');
+                        }}
+                    >
+                        <label className="store-game-lbl" htmlFor="player-name">اسمك</label>
+                        <input
+                            id="player-name"
+                            ref={inputRef}
+                            className="store-game-input"
+                            value={playerName}
+                            onChange={(e) => setPlayerName(e.target.value)}
+                            placeholder="اكتب اسمك هنا"
+                            maxLength={20}
+                            autoComplete="off"
+                            enterKeyHint="go"
+                        />
+                        <button className="store-btn store-btn-gold store-game-go" type="submit" disabled={cleanName.length < 2}>يلا بينا</button>
+                    </form>
+                    <p className="store-game-stepsline">ركنه · غرفه نوم · سفره · مطبخ</p>
+                </section>
+            )}
+            {stage === 'pick' && (
+                <section className="store-game">
                     <div className="store-quiz-top">
-                        <p className="store-quiz-step">{`سؤال ${arabicNum(step + 1)} من ${arabicNum(total)}`}</p>
+                        <p className="store-quiz-step">{`خطوه ${arabicNum(step + 1)} من ${arabicNum(total)}`}</p>
                         <div className="store-quiz-bar"><span style={{ width: `${(step / total) * 100}%` }} /></div>
                     </div>
-                    <h1 className="store-quiz-q">{quizQuestions[step].q}</h1>
-                    <div className="store-quiz-opts">
-                        {quizQuestions[step].options.map((opt) => {
-                            const p = products.find((x) => x.id === opt.id);
-                            return (
-                                <button key={opt.id} type="button" className="store-quiz-opt" onClick={() => answer(opt.style)}>
-                                    {p && <img src={p.image} alt="" />}
-                                    <span className="store-quiz-opt-label">{opt.label}</span>
-                                </button>
-                            );
-                        })}
+                    <h1 className="store-game-h">{gameSteps[step].title}</h1>
+                    <p className="store-game-sub">دوس على اللي على ذوقك</p>
+                    <div className="store-game-grid">
+                        {(pools[gameSteps[step].key] ?? []).map((p) => (
+                            <button key={p.id} type="button" className="store-game-opt" onClick={() => choose(gameSteps[step].key, p)}>
+                                <img src={p.image} alt={p.name} loading="lazy" />
+                                <span>{p.name}</span>
+                            </button>
+                        ))}
                     </div>
-                    {step > 0 && <button type="button" className="store-quiz-back" onClick={back}>رجوع للسؤال اللي فات</button>}
+                    <div className="store-game-nav">
+                        {step > 0 && <button type="button" className="store-quiz-back" onClick={() => setStep(step - 1)}>رجوع للي فات</button>}
+                        <button type="button" className="store-quiz-back" onClick={restart}>ابدأ من الأول</button>
+                    </div>
                 </section>
-            ) : (
-                <section className="store-quiz-result">
-                    <p className="store-eyebrow">نتيجتك</p>
-                    <h1 className="store-quiz-style">{info.name}</h1>
-                    <p className="store-quiz-line">{info.line}</p>
-                    {card && <img className="store-quiz-card" src={card} alt="كارت النتيجة" data-photo={resultPhoto} />}
+            )}
+            {stage === 'result' && (
+                <section className="store-game store-game-result">
+                    <p className="store-eyebrow">بيت {cleanName}</p>
+                    <h1 className="store-game-h store-game-congrats">مبروك المنزل يا {cleanName}</h1>
+                    <div className="store-balloons">
+                        {balloonColors.map((color, i) => (popped.includes(i) ? null : (
+                            <button
+                                key={i}
+                                type="button"
+                                className="store-balloon"
+                                style={{ background: color, left: `${4 + i * 13.6}%`, animationDelay: `${i * 0.26}s` }}
+                                onClick={() => setPopped((prev) => (prev.includes(i) ? prev : [...prev, i]))}
+                                aria-label="فرقع البالون"
+                            />
+                        )))}
+                        {allPopped && (
+                            <div className="store-confetti" aria-hidden="true">
+                                {Array.from({ length: 14 }).map((_, i) => (
+                                    <span key={i} style={{ background: balloonColors[i % balloonColors.length], left: `${4 + i * 6.6}%`, animationDelay: `${i * 0.05}s` }} />
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                    <p className="store-game-popline">
+                        {allPopped ? 'مبروك عليك بيتك 🎉' : `فرقع البالونات (${arabicNum(popped.length)} من ${arabicNum(balloonColors.length)})`}
+                    </p>
+                    <div className="store-house">
+                        <div className="store-house-roof" aria-hidden="true" />
+                        <div className="store-house-body">
+                            {gameSteps.map((s) => {
+                                const p = picks[s.key];
+                                if (!p) return null;
+                                return (
+                                    <Link key={s.key} to={`/product/${p.id}`} className="store-house-room">
+                                        <img src={p.image} alt={p.name} loading="lazy" />
+                                        <span className="store-house-room-tag">{s.room}</span>
+                                        <span className="store-house-room-name">{p.name}</span>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    </div>
                     <div className="store-quiz-share">
-                        <a className="store-btn store-btn-gold" href={fbShare} target="_blank" rel="noopener noreferrer">
+                        <a className="store-btn store-btn-gold" href={waShare} target="_blank" rel="noopener noreferrer">
+                            <IconWhatsApp size={17} /> ابعت اللعبه على واتساب
+                        </a>
+                        <button type="button" className="store-btn" onClick={nativeShare}>شارك من موبايلك</button>
+                        <a className="store-btn" href={fbShare} target="_blank" rel="noopener noreferrer">
                             <IconFacebook size={17} /> شارك على فيسبوك
                         </a>
-                        <a className="store-btn" href={waShare} target="_blank" rel="noopener noreferrer">
-                            <IconWhatsApp size={17} /> ابعت النتيجة على واتساب
-                        </a>
+                        <button type="button" className="store-btn" onClick={copyLink}>{copied ? 'اتنسخ اللينك ✓' : 'انسخ لينك اللعبه'}</button>
                         {card && (
-                            <a className="store-btn" href={card} download="ذوقي-في-الأثاث.png">
-                                <IconDownload size={17} /> نزّل كارت النتيجة
+                            <a className="store-btn" href={card} download="بيتك-في-موبيليات-المصطفى.png">
+                                <IconDownload size={17} /> نزّل كارت بيتك
                             </a>
                         )}
                         <button type="button" className="store-btn" onClick={restart}>العب تاني</button>
                     </div>
-                    <p className="store-quiz-text">{info.text}</p>
-                    <div className="store-quiz-picks">
-                        {info.picks.map((id) => {
-                            const p = products.find((x) => x.id === id);
-                            if (!p) return null;
-                            return (
-                                <Link key={id} to={`/product/${p.id}`} className="store-quiz-pick">
-                                    <img src={p.image} alt="" loading="lazy" />
-                                    <span>{p.name}</span>
-                                </Link>
-                            );
-                        })}
-                    </div>
-                    <Link className="store-quiz-all" to="/category/724">شوف كل الركنات في المتجر ←</Link>
+                    {card && <img className="store-quiz-card" src={card} alt="كارت بيتك" />}
+                    <p className="store-quiz-text">كل مره تلعب فيها بتشوف موديلات مختلفه من شغلنا. اختار على ذوقك، وابعت اللعبه لصحابك يشوفوا هيبنوا بيتهم إزاي.</p>
                 </section>
             )}
         </Shell>
@@ -1049,7 +1086,8 @@ export function App() {
                 <Route path="/wishlist" element={<WishlistPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
-                <Route path="/quiz" element={<QuizPage />} />
+                <Route path="/game" element={<GamePage />} />
+                <Route path="/quiz" element={<GamePage />} />
             </Routes>
             </CartProvider>
         </div>
