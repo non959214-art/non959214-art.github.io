@@ -281,6 +281,11 @@ function ProductCard({ product, action = 'اختر الخيارات', badgeSlot 
 function Home() {
     // كل صفوف اليوم بتتحسب مرة واحدة، وبعضها ما بيتكررش فيها موديل.
     const rows = useMemo(() => homeRowsForDay(storeDayNumber()), []);
+    // لعبة الطريق: قسم في آخر الصفحة الرئيسية، وبتتفتح كمان من لينك المشاركه ?game=road
+    const [roadOpen, setRoadOpen] = useState(false);
+    useEffect(() => {
+        if (new URLSearchParams(window.location.search).get('game') === 'road') setRoadOpen(true);
+    }, []);
     const featuredToday = rows.featured;
     const offerToday = rows.offer;
     const bestToday = rows.best;
@@ -387,6 +392,16 @@ function Home() {
                     </div>
                 </section>
             )}
+
+            <section className="store-road-sec">
+                <p className="store-road-eyebrow">لعبة جديدة</p>
+                <button type="button" className="store-lamp store-lamp-road" onClick={() => setRoadOpen(true)} aria-label="العب لعبة الطريق">
+                    <span className="store-lamp-cord" aria-hidden="true" />
+                    <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
+                </button>
+                <p className="store-road-cap">وصّل عربية الأثاث من المعرض للبيت في ١٠ ثواني</p>
+            </section>
+            {roadOpen && <RoadGame onClose={() => setRoadOpen(false)} />}
         </Shell>
     );
 }
@@ -1316,6 +1331,551 @@ function GamePage() {
                 </div>
             )}
         </Shell>
+    );
+}
+
+/* ---------- لعبة الطريق: عربية الأثاث ---------- */
+
+const ROAD_SECONDS = 10;
+
+let roadAudioCtx: AudioContext | null = null;
+
+const roadCtx = () => {
+    try {
+        const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (!Ctx) return null;
+        if (!roadAudioCtx) roadAudioCtx = new Ctx();
+        void roadAudioCtx.resume();
+        return roadAudioCtx;
+    } catch { return null; }
+};
+
+const roadNoise = (ctx: AudioContext, dur: number) => {
+    const buf = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * dur)), ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
+    return buf;
+};
+
+// فرقعة البالون في شاشة الفوز.
+const roadPop = () => {
+    const ctx = roadCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = roadNoise(ctx, 0.09);
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(2200, t);
+    bp.frequency.exponentialRampToValueAtTime(700, t + 0.08);
+    bp.Q.value = 1.4;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.4, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(ctx.destination);
+    src.start(t);
+};
+
+const roadClap = (ctx: AudioContext, at: number) => {
+    const src = ctx.createBufferSource();
+    src.buffer = roadNoise(ctx, 0.06);
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 1400;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.18, at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.07);
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(ctx.destination);
+    src.start(at);
+};
+
+const roadZaghroota = (ctx: AudioContext, at: number) => {
+    [0, 0.06].forEach((offset, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const lfo = ctx.createOscillator();
+        const lg = ctx.createGain();
+        osc.type = 'triangle';
+        const base = 760 + i * 210;
+        osc.frequency.setValueAtTime(base, at);
+        osc.frequency.linearRampToValueAtTime(base * 1.28, at + 0.22);
+        osc.frequency.linearRampToValueAtTime(base * 0.92, at + 1);
+        lfo.frequency.value = 21;
+        lg.gain.value = 85;
+        lfo.connect(lg);
+        lg.connect(osc.frequency);
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(0.075, at + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + 1.15);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(at + offset);
+        lfo.start(at + offset);
+        osc.stop(at + 1.2);
+        lfo.stop(at + 1.2);
+    });
+};
+
+const roadFanfare = (at?: number) => {
+    const ctx = roadCtx();
+    if (!ctx) return;
+    const t0 = at ?? ctx.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        const start = t0 + i * 0.11;
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + 0.28);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.3);
+    });
+};
+
+// نفس دخلة الفرح بتاعة لعبة البيت: مزيكا وتصفيق وزغرودة.
+const roadCheer = () => {
+    const ctx = roadCtx();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + 0.05;
+    roadFanfare(t0);
+    for (let i = 0; i < 14; i += 1) roadClap(ctx, t0 + 0.15 + i * 0.06 + Math.random() * 0.03);
+    roadZaghroota(ctx, t0 + 0.2);
+};
+
+// صوت الخبطة في الرصيف: نويز غليظ مع طقة واطية.
+const roadCrash = () => {
+    const ctx = roadCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = roadNoise(ctx, 0.34);
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(1800, t);
+    lp.frequency.exponentialRampToValueAtTime(220, t + 0.3);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.42, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+    src.connect(lp);
+    lp.connect(g);
+    g.connect(ctx.destination);
+    src.start(t);
+    const osc = ctx.createOscillator();
+    const og = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(150, t);
+    osc.frequency.exponentialRampToValueAtTime(48, t + 0.28);
+    og.gain.setValueAtTime(0.3, t);
+    og.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    osc.connect(og);
+    og.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.32);
+};
+
+type RoadPoint = { x: number; y: number; len: number };
+type RoadShape = { pts: RoadPoint[]; total: number; roadW: number; truck: number };
+
+// الطريق المتعرّج: بيتولد على مقاس الشاشة، من قدام المعرض (تحت) لحد البيت (فوق).
+function buildRoad(w: number, h: number): RoadShape {
+    const roadW = Math.max(96, Math.min(w * 0.36, 150));
+    const truck = Math.max(34, Math.min(w * 0.13, 50));
+    const amp = Math.max(16, (w - roadW) / 2 - 12);
+    const top = 66;
+    const bottom = h - 62;
+    const n = 120;
+    const pts: RoadPoint[] = [];
+    let len = 0;
+    for (let i = 0; i <= n; i += 1) {
+        const t = i / n;
+        const y = bottom - (bottom - top) * t;
+        const x = w / 2 + amp * Math.sin(t * Math.PI * 3);
+        if (i > 0) {
+            const prev = pts[i - 1];
+            len += Math.hypot(x - prev.x, y - prev.y);
+        }
+        pts.push({ x, y, len });
+    }
+    return { pts, total: len, roadW, truck };
+}
+
+function nearestOnRoad(road: RoadShape, x: number, y: number) {
+    let best = Infinity;
+    let bi = 0;
+    for (let i = 0; i < road.pts.length; i += 1) {
+        const dx = road.pts[i].x - x;
+        const dy = road.pts[i].y - y;
+        const d = dx * dx + dy * dy;
+        if (d < best) { best = d; bi = i; }
+    }
+    return { dist: Math.sqrt(best), i: bi, t: road.pts[bi].len / road.total };
+}
+
+function RoadTruck({ u }: { u: number }) {
+    return (
+        <>
+            <rect x={-u * 0.5 + 2} y={-u * 0.78 + 3} width={u} height={u * 1.56} rx={u * 0.14} fill="rgba(0,0,0,.2)" />
+            <rect x={-u * 0.58} y={-u * 0.62} width={u * 0.1} height={u * 0.26} rx={u * 0.04} fill="#22262a" />
+            <rect x={-u * 0.58} y={u * 0.3} width={u * 0.1} height={u * 0.26} rx={u * 0.04} fill="#22262a" />
+            <rect x={u * 0.48} y={-u * 0.62} width={u * 0.1} height={u * 0.26} rx={u * 0.04} fill="#22262a" />
+            <rect x={u * 0.48} y={u * 0.3} width={u * 0.1} height={u * 0.26} rx={u * 0.04} fill="#22262a" />
+            <rect x={-u * 0.5} y={-u * 0.8} width={u} height={u * 1.6} rx={u * 0.14} fill="#3f7d59" />
+            <rect x={-u * 0.46} y={-u * 0.76} width={u * 0.92} height={u * 0.44} rx={u * 0.1} fill="#2f6247" />
+            <rect x={-u * 0.34} y={-u * 0.72} width={u * 0.68} height={u * 0.16} rx={u * 0.05} fill="#9cc4dd" />
+            <rect x={-u * 0.4} y={-u * 0.26} width={u * 0.8} height={u * 0.94} rx={u * 0.06} fill="#efe6d2" />
+            <rect x={-u * 0.34} y={-u * 0.2} width={u * 0.32} height={u * 0.66} rx={u * 0.06} fill="#b07a4a" />
+            <rect x={-u * 0.34} y={-u * 0.2} width={u * 0.32} height={u * 0.16} rx={u * 0.05} fill="#c68f5c" />
+            <rect x={u * 0.04} y={-u * 0.2} width={u * 0.34} height={u * 0.5} rx={u * 0.04} fill="#8a5f3b" />
+            <line x1={u * 0.21} y1={-u * 0.18} x2={u * 0.21} y2={u * 0.28} stroke="#efe6d2" strokeWidth={u * 0.03} />
+            <circle cx={u * 0.2} cy={u * 0.48} r={u * 0.12} fill="#c9a96a" />
+            <rect x={-u * 0.44} y={-u * 0.84} width={u * 0.16} height={u * 0.07} rx={u * 0.03} fill="#ffe9a8" />
+            <rect x={u * 0.28} y={-u * 0.84} width={u * 0.16} height={u * 0.07} rx={u * 0.03} fill="#ffe9a8" />
+        </>
+    );
+}
+
+function RoadGame({ onClose }: { onClose: () => void }) {
+    const [stage, setStage] = useState<'name' | 'play' | 'win' | 'lose'>('name');
+    const [round, setRound] = useState(0);
+    const [name, setName] = useState('');
+    const [reason, setReason] = useState<'hit' | 'time'>('hit');
+    const [popped, setPopped] = useState<number[]>([]);
+    const [copied, setCopied] = useState(false);
+    const [timeLeft, setTimeLeft] = useState(ROAD_SECONDS);
+    const [dims, setDims] = useState({ w: 0, h: 0 });
+    const wrapRef = useRef<HTMLDivElement | null>(null);
+    const truckRef = useRef<SVGGElement | null>(null);
+    const barRef = useRef<HTMLSpanElement | null>(null);
+    const inputRef = useRef<HTMLInputElement | null>(null);
+    const grabRef = useRef<{ px: number; py: number; tx: number; ty: number } | null>(null);
+    const posRef = useRef({ x: 0, y: 0 });
+    const roadRef = useRef<RoadShape | null>(null);
+    const [road, setRoad] = useState<RoadShape | null>(null);
+    const doneRef = useRef(false);
+    const builtRef = useRef('');
+
+    const cleanName = name.trim();
+    const gameUrl = `${window.location.origin}/?game=road`;
+    const allPopped = popped.length >= balloonColors.length;
+
+    useEffect(() => {
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => { document.body.style.overflow = prev; };
+    }, []);
+
+    useEffect(() => {
+        if (stage === 'name') inputRef.current?.focus();
+    }, [stage]);
+
+    const paint = (deg: number) => {
+        const g = truckRef.current;
+        if (!g) return;
+        const { x, y } = posRef.current;
+        g.setAttribute('transform', `translate(${x} ${y}) rotate(${deg})`);
+    };
+
+    const lose = (why: 'hit' | 'time') => {
+        if (doneRef.current) return;
+        doneRef.current = true;
+        grabRef.current = null;
+        setReason(why);
+        setStage('lose');
+        roadCrash();
+    };
+
+    const winRound = () => {
+        if (doneRef.current) return;
+        doneRef.current = true;
+        grabRef.current = null;
+        setStage('win');
+        roadCheer();
+    };
+
+    // مقاس مساحة اللعب، عشان الطريق يتولد على مقاس شاشة اللاعب.
+    useEffect(() => {
+        if (stage !== 'play') return undefined;
+        const el = wrapRef.current;
+        if (!el) return undefined;
+        const measure = () => {
+            const r = el.getBoundingClientRect();
+            setDims({ w: Math.round(r.width), h: Math.round(r.height) });
+        };
+        measure();
+        const ro = new ResizeObserver(measure);
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, [stage]);
+
+    // بناء الطريق ووضع العربية في أول الطريق مع كل دور جديد.
+    useEffect(() => {
+        if (stage !== 'play' || !dims.w || !dims.h) return;
+        const key = `${dims.w}x${dims.h}#${round}`;
+        if (builtRef.current === key) return;
+        builtRef.current = key;
+        const shape = buildRoad(dims.w, dims.h);
+        roadRef.current = shape;
+        doneRef.current = false;
+        setPopped([]);
+        setTimeLeft(ROAD_SECONDS);
+        if (barRef.current) barRef.current.style.width = '0%';
+        setRoad(shape);
+    }, [stage, dims, round]);
+
+    // بعد ما الطريق يترسم: العربية تتحط في أول الطريق.
+    useEffect(() => {
+        if (!road) return;
+        const start = road.pts[0];
+        posRef.current = { x: start.x, y: start.y };
+        const a = road.pts[0];
+        const b = road.pts[3];
+        paint((Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 90);
+    }, [road]);
+
+    useEffect(() => {
+        if (stage !== 'play') return undefined;
+        const started = Date.now();
+        const id = window.setInterval(() => {
+            const left = ROAD_SECONDS - (Date.now() - started) / 1000;
+            setTimeLeft(Math.max(0, left));
+            if (left <= 0) {
+                window.clearInterval(id);
+                lose('time');
+            }
+        }, 100);
+        return () => window.clearInterval(id);
+    }, [stage, round]);
+
+    const popBalloon = (i: number) => {
+        if (popped.includes(i)) return;
+        roadPop();
+        const next = [...popped, i];
+        setPopped(next);
+        if (next.length >= balloonColors.length) window.setTimeout(roadCheer, 140);
+    };
+
+    const retry = () => {
+        setPopped([]);
+        setReason('hit');
+        setTimeLeft(ROAD_SECONDS);
+        setRound((r) => r + 1);
+        setStage('play');
+    };
+
+    const copyLink = async () => {
+        try {
+            await navigator.clipboard.writeText(gameUrl);
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 2200);
+        } catch { /* المتصفح منع النسخ */ }
+    };
+
+    const shareText = `مبروك الأثاث يا ${cleanName}! وصّلت عربية الأثاث للبيت في لعبة موبيليات المصطفى — العب إنت كمان: ${gameUrl}`;
+    const waShare = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+    const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(gameUrl)}`;
+    const nativeShare = async () => {
+        const nav = navigator as Navigator & { share?: (data: { title?: string; text?: string; url?: string }) => Promise<void> };
+        if (!nav.share) { await copyLink(); return; }
+        try {
+            await nav.share({ title: 'لعبة الطريق: وصّل الأثاث', text: shareText, url: gameUrl });
+        } catch { /* اللاعب قفل نافذة المشاركة */ }
+    };
+
+    const roadD = road ? road.pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ') : '';
+    const signSize = Math.min(20, dims.w * 0.05);
+
+    return (
+        <div className="road-modal" role="dialog" aria-label="لعبة الطريق">
+            <div className="road-top">
+                <button type="button" className="road-close" onClick={onClose} aria-label="اقفل اللعبه"><IconClose size={18} /></button>
+                <p className="road-brand">لعبة الطريق · موبيليات المصطفى</p>
+            </div>
+            <div className="road-body">
+                {stage === 'name' && (
+                    <section className="road-name">
+                        <p className="store-eyebrow">لعبة جديدة</p>
+                        <h2 className="road-h">وصّل عربية الأثاث</h2>
+                        <p className="road-sub">عربية محمّلة بأثاث من المعرض، وطريق متعرّج فيه رصيف على الجانبين. امسك العربية بإصبعك واسحبها لحد البيت قبل ما الـ ١٠ ثواني تخلص.</p>
+                        <form
+                            className="store-game-form"
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                if (cleanName.length >= 2) { setRound((r) => r + 1); setStage('play'); }
+                            }}
+                        >
+                            <label className="store-game-lbl" htmlFor="road-name">اسمك</label>
+                            <input
+                                id="road-name"
+                                ref={inputRef}
+                                className="store-game-input"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                placeholder="اكتب اسمك هنا"
+                                maxLength={20}
+                                autoComplete="off"
+                                enterKeyHint="go"
+                            />
+                            <button className="store-btn store-btn-gold store-game-go" type="submit" disabled={cleanName.length < 2}>يلا بينا</button>
+                        </form>
+                        <p className="road-note">لو لمست الرصيف، الأثاث بيقع والخسارة بتحصل. خليك في نص الطريق.</p>
+                    </section>
+                )}
+
+                {stage === 'play' && (
+                    <div className="road-stage">
+                        <div className="road-hud">
+                            <div className={`store-timer${timeLeft <= 3 ? ' store-timer-hot' : ''}`}>
+                                <span className="store-timer-num">{arabicNum(Math.ceil(timeLeft))}</span>
+                                <span className="store-timer-lbl">ثانيه باقيه</span>
+                                <span className="store-timer-bar"><span style={{ width: `${Math.max(0, (timeLeft / ROAD_SECONDS) * 100)}%` }} /></span>
+                            </div>
+                            <p className="road-hint">امسك العربية بإصبعك واسحبها في الطريق</p>
+                            <div className="road-progress"><span ref={barRef} /></div>
+                        </div>
+                        <div
+                            className="road-wrap"
+                            ref={wrapRef}
+                            onPointerDown={(e) => {
+                                if (stage !== 'play' || doneRef.current) return;
+                                try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* مش كل المتصفحات بتسمح */ }
+                                grabRef.current = { px: e.clientX, py: e.clientY, tx: posRef.current.x, ty: posRef.current.y };
+                            }}
+                            onPointerMove={(e) => {
+                                const g = grabRef.current;
+                                const r = roadRef.current;
+                                if (!g || !r || doneRef.current) return;
+                                const half = r.truck / 2;
+                                const x = Math.max(half, Math.min(dims.w - half, g.tx + (e.clientX - g.px)));
+                                const y = Math.max(half, Math.min(dims.h - half, g.ty + (e.clientY - g.py)));
+                                posRef.current = { x, y };
+                                const near = nearestOnRoad(r, x, y);
+                                const a = r.pts[Math.max(0, near.i - 2)];
+                                const b = r.pts[Math.min(r.pts.length - 1, near.i + 2)];
+                                paint((Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 90);
+                                if (barRef.current) barRef.current.style.width = `${Math.min(100, near.t * 100).toFixed(1)}%`;
+                                if (near.dist > r.roadW / 2 - r.truck * 0.45) { lose('hit'); return; }
+                                if (near.t >= 0.97) winRound();
+                            }}
+                            onPointerUp={() => { grabRef.current = null; }}
+                            onPointerCancel={() => { grabRef.current = null; }}
+                            onPointerLeave={() => { grabRef.current = null; }}
+                        >
+                            {dims.w > 0 && (
+                                <svg className="road-svg" viewBox={`0 0 ${dims.w} ${dims.h}`} width="100%" height="100%" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="roadBg" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stopColor="#f6eddc" />
+                                            <stop offset="100%" stopColor="#e6dac4" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x={0} y={0} width={dims.w} height={dims.h} fill="url(#roadBg)" />
+
+                                    {/* البيت في آخر الطريق */}
+                                    <g>
+                                        <rect x={0} y={0} width={dims.w} height={66} fill="#e3d7c2" />
+                                        <polygon
+                                            points={`${dims.w / 2 - 44},30 ${dims.w / 2},10 ${dims.w / 2 + 44},30`}
+                                            fill="#8c5a3c"
+                                        />
+                                        <rect x={dims.w / 2 - 34} y={30} width={68} height={30} rx={3} fill="#f2e7d2" />
+                                        <rect x={dims.w / 2 - 7} y={42} width={14} height={18} rx={2} fill="#8c5a3c" />
+                                        <rect x={dims.w / 2 - 26} y={38} width={12} height={11} rx={2} fill="#9cc4dd" />
+                                        <rect x={dims.w / 2 + 14} y={38} width={12} height={11} rx={2} fill="#9cc4dd" />
+                                        <text x={dims.w / 2} y={62} textAnchor="middle" fill="#6b4a30" fontSize={10} fontWeight={800} fontFamily="Cairo, system-ui, sans-serif">البيت</text>
+                                    </g>
+
+                                    {/* الرصيف */}
+                                    <path d={roadD} fill="none" stroke="#cfc7b7" strokeWidth={road ? road.roadW + road.truck * 0.9 : 0} strokeLinejoin="round" strokeLinecap="round" />
+                                    {/* الطريق */}
+                                    <path d={roadD} fill="none" stroke="#43474d" strokeWidth={road ? road.roadW : 0} strokeLinejoin="round" strokeLinecap="round" />
+                                    {/* الخط الأصفر في النص */}
+                                    <path d={roadD} fill="none" stroke="#f0d48a" strokeWidth={2.4} strokeDasharray="10 12" strokeLinecap="round" opacity={0.85} />
+
+                                    {/* المعرض تحت */}
+                                    <g>
+                                        <rect x={0} y={dims.h - 58} width={dims.w} height={58} fill="#2f3a33" />
+                                        <rect x={0} y={dims.h - 58} width={dims.w} height={4} fill="#c9a96a" />
+                                        <text x={dims.w / 2} y={dims.h - 26} textAnchor="middle" fill="#f2dfae" fontSize={signSize} fontWeight={800} fontFamily="Cairo, system-ui, sans-serif">موبيليات المصطفى</text>
+                                        <text x={dims.w / 2} y={dims.h - 10} textAnchor="middle" fill="rgba(242,223,174,.65)" fontSize={Math.max(8, signSize * 0.55)} fontWeight={700} fontFamily="Cairo, system-ui, sans-serif">المعرض</text>
+                                    </g>
+
+                                    {road && (
+                                        <g ref={truckRef}>
+                                            <RoadTruck u={road.truck} />
+                                        </g>
+                                    )}
+                                </svg>
+                            )}
+                        </div>
+                    </div>
+                )}
+
+                {stage === 'lose' && (
+                    <section className="road-lose">
+                        <div className="road-lose-face" aria-hidden="true">{reason === 'hit' ? '💥' : '⏰'}</div>
+                        <h2 className="road-h">{reason === 'hit' ? `خبطت في الرصيف يا ${cleanName}` : `خلص الوقت يا ${cleanName}`}</h2>
+                        <p className="road-sub">
+                            {reason === 'hit'
+                                ? 'العربية لمست الرصيف والأثاث كان هيقع. خليك في نص الطريق وجرب تاني.'
+                                : 'كان عندك ١٠ ثواني بس توصل بيها للبيت. جرب تاني وأسرع شويه.'}
+                        </p>
+                        <div className="road-actions">
+                            <button type="button" className="store-btn store-btn-gold" onClick={retry}>حاول تاني</button>
+                            <button type="button" className="store-btn" onClick={() => { setStage('name'); setName(''); }}>اغير الاسم</button>
+                        </div>
+                    </section>
+                )}
+
+                {stage === 'win' && (
+                    <section className="road-win">
+                        <p className="store-eyebrow">وصلت يا {cleanName}</p>
+                        <h2 className="road-h road-win-h">مبروك الأثاث يا {cleanName}</h2>
+                        <p className="road-sub">وصلت العربية للبيت في الوقت. فرقع البالونات واحتفل.</p>
+                        <div className="store-balloons">
+                            {balloonColors.map((color, i) => (popped.includes(i) ? null : (
+                                <button
+                                    key={i}
+                                    type="button"
+                                    className="store-balloon"
+                                    style={{ backgroundColor: color, left: `${4 + i * 13.6}%`, bottom: `${(i % 3) * 26}px`, animationDelay: `${i * 0.26}s` }}
+                                    onClick={() => popBalloon(i)}
+                                    aria-label="فرقع البالون"
+                                />
+                            )))}
+                            {allPopped && (
+                                <div className="store-confetti" aria-hidden="true">
+                                    {Array.from({ length: 14 }).map((_, i) => (
+                                        <span key={i} style={{ background: balloonColors[i % balloonColors.length], left: `${4 + i * 6.6}%`, animationDelay: `${i * 0.05}s` }} />
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                        <p className="store-game-popline">
+                            {allPopped ? 'مبروك عليك أثاثك 🎉' : `فرقع البالونات (${arabicNum(popped.length)} من ${arabicNum(balloonColors.length)})`}
+                        </p>
+                        <div className="store-quiz-share">
+                            <a className="store-btn store-btn-gold" href={waShare} target="_blank" rel="noopener noreferrer">
+                                <IconWhatsApp size={17} /> ابعت اللعبه على واتساب
+                            </a>
+                            <button type="button" className="store-btn" onClick={nativeShare}>شارك من موبايلك</button>
+                            <a className="store-btn" href={fbShare} target="_blank" rel="noopener noreferrer">
+                                <IconFacebook size={17} /> شارك على فيسبوك
+                            </a>
+                            <button type="button" className="store-btn" onClick={copyLink}>{copied ? 'اتنسخ اللينك ✓' : 'انسخ لينك اللعبه'}</button>
+                            <button type="button" className="store-btn" onClick={retry}>العب تاني</button>
+                        </div>
+                    </section>
+                )}
+            </div>
+        </div>
     );
 }
 
