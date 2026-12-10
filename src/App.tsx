@@ -457,6 +457,10 @@ function ProductPage({ product }: { product: Product }) {
     const [notice, setNotice] = useState('');
     const navigate = useNavigate();
     const { add } = useCart();
+    // الموديل ممكن يكون ليه أكتر من صورة (نفس الموديل من زوايا مختلفة): بنعرضهم كمعرض
+    const shots = product.photos && product.photos.length > 1 ? product.photos : [product.image];
+    const [shot, setShot] = useState(product.image);
+    useEffect(() => { setShot(product.image); }, [product.id, product.image]);
     const sameCat = products.filter((p) => p.id !== product.id && p.categoryId === product.categoryId);
     const others = [...sameCat, ...products.filter((p) => p.id !== product.id && p.categoryId !== product.categoryId)].slice(0, 6);
     return (
@@ -464,9 +468,24 @@ function ProductPage({ product }: { product: Product }) {
             <div className="pdp">
                 <div className="pdp-hero">
                     <div className={`pdp-circle${product.fit === 'contain' ? ' pdp-circle-fit' : ''}`}>
-                        <img src={product.image} alt={product.name} />
+                        <img src={shot} alt={product.name} />
                     </div>
                 </div>
+
+                {shots.length > 1 && <div className="pdp-thumbs" role="tablist" aria-label="صور الموديل">
+                    {shots.map((s) => (
+                        <button
+                            key={s}
+                            type="button"
+                            role="tab"
+                            aria-selected={s === shot}
+                            className={`pdp-thumb${s === shot ? ' is-on' : ''}`}
+                            onClick={() => setShot(s)}
+                        >
+                            <img src={s} alt="" loading="lazy" decoding="async" />
+                        </button>
+                    ))}
+                </div>}
 
                 {product.clip ? <section className={`pdp-clip${product.videoItem ? ' pdp-clip-tall' : ''}`}>
                     <p className="pdp-clip-cap">فيديو قصير للموديل</p>
