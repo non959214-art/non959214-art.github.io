@@ -610,3 +610,27 @@ body { background: #0d0d0f; }
     .store-sec-focus .store-card-price { font-size: 14.5px; }
     .store-sec-focus .store-price-note { font-size: 12.5px; }
 }
+
+/* ---------- شريط "بحث بالكود" في الرئيسية ---------- */
+.store-codeband-sec { margin-top: 18px; }
+.store-codeband {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 14px; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(212, 184, 127, 0.10), rgba(212, 184, 127, 0.03));
+    border: 1px solid rgba(212, 184, 127, 0.34);
+}
+.store-codeband:active { transform: scale(0.995); }
+.store-codeband-icon {
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(212, 184, 127, 0.16); color: var(--gold);
+}
+.store-codeband-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.store-codeband-title { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+.store-codeband-sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+.store-codeband-go { flex: 0 0 auto; color: var(--gold); font-size: 18px; }
+@media (min-width: 768px) {
+    .store-codeband { padding: 16px 20px; gap: 16px; }
+    .store-codeband-title { font-size: 17px; }
+    .store-codeband-sub { font-size: 13.5px; }
+}

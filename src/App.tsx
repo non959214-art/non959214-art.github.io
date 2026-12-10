@@ -67,6 +67,7 @@ function MenuDrawer({ onClose }: { onClose: () => void }) {
                 <Link className="store-drawer-link" to="/categories" onClick={onClose}>الفئات</Link>
                 <Link className="store-drawer-link" to="/search" onClick={onClose}>الأكثر مبيعاً</Link>
                 <Link className="store-drawer-link" to="/search" onClick={onClose}>العروض</Link>
+                <a className="store-drawer-link" href="/lookup/">بحث بالكود</a>
                 <Link className="store-drawer-link" to="/about" onClick={onClose}>عن المتجر</Link>
                 <Link className="store-drawer-link" to="/contact" onClick={onClose}>تواصل معنا</Link>
             </nav>
@@ -266,6 +267,17 @@ function Home() {
                     </div>
                 </div>
             </section>
+            <section className="store-sec store-codeband-sec">
+                <a className="store-codeband" href="/lookup/">
+                    <span className="store-codeband-icon" aria-hidden="true"><IconSearch size={20} /></span>
+                    <span className="store-codeband-txt">
+                        <span className="store-codeband-title">بحث بالكود</span>
+                        <span className="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه وسعره على طول</span>
+                    </span>
+                    <span className="store-codeband-go" aria-hidden="true">←</span>
+                </a>
+            </section>
+
             <section className="store-sec">
                 <div className="store-sec-head">
                     <div>

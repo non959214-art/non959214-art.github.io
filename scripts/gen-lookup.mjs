@@ -51,9 +51,11 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 img{display:block;max-width:100%}
 .wrap{max-width:520px;margin:0 auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 2px 10px}
-.brand{font-weight:700;font-size:15px}
-.sub{color:var(--gold);font-size:12.5px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 12px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;min-width:0}
+.brand img{height:34px;width:auto}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{color:var(--gold);font-size:12.5px;border:1px solid rgba(212,184,127,.4);border-radius:9px;padding:2px 10px;white-space:nowrap}
 .field{position:relative}
 #q{width:100%;height:62px;padding:0 46px 0 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card2);color:var(--ink);font-family:inherit;font-size:22px;font-weight:700;letter-spacing:.5px;outline:none;transition:border-color .15s,background .15s;-webkit-appearance:none;appearance:none}
 #q::placeholder{color:rgba(236,236,238,.34);font-weight:400;font-size:16px;letter-spacing:0}
@@ -78,6 +80,7 @@ main{padding-top:12px}
 h1{margin:0;font-size:21px;font-weight:700;line-height:1.4}
 .price{display:flex;align-items:baseline;gap:8px;color:var(--goldb);font-weight:700;font-size:19px;padding-top:2px}
 .price small{color:var(--ink2);font-weight:400;font-size:12.5px}
+.noprice{color:var(--ink2);font-size:13.5px}
 .acts{display:flex;gap:8px;padding:12px 14px 14px;flex-wrap:wrap}
 .btn{flex:1 1 auto;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;border:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);background:transparent;padding:0 14px}
 .btn.gold{background:var(--goldb);color:#241c05;border-color:var(--goldb)}
@@ -194,6 +197,8 @@ const CLIENT_JS = `
       pr.appendChild(el('span', null, price));
       if (it.ps && it.ps !== price) pr.appendChild(el('small', null, it.ps));
       meta.appendChild(pr);
+    } else {
+      meta.appendChild(el('div', 'noprice', 'السعر مش محدد'));
     }
     c.appendChild(meta);
 
@@ -315,17 +320,26 @@ function renderPage(data) {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="robots" content="noindex, nofollow, noarchive" />
 <meta name="theme-color" content="#0d0d0f" />
+<meta name="description" content="اكتب كود الموديل تشوف صورته وقسمه وسعره على طول. موبيليات المصطفى." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="بحث بالكود | موبيليات المصطفى" />
+<meta property="og:description" content="اكتب كود الموديل تشوف صورته وقسمه وسعره على طول." />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:image" content="/photos/hero-living-room.jpg" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="بحث بالكود" />
-<title>بحث بكود المنتج | موبيليات المصطفى</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>بحث بالكود | موبيليات المصطفى</title>
 <style>${CSS}</style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <div class="brand">موبيليات المصطفى</div>
-    <div class="sub">ابحث بكود المنتج</div>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/photos/logo.webp" alt="" /><span>موبيليات المصطفى</span></a>
+    <span class="tag">بحث بالكود</span>
   </div>
   <div class="field">
     <input id="q" type="search" inputmode="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="اكتب الكود… MOS210" aria-label="كود المنتج" />
@@ -355,6 +369,30 @@ export function genLookup(root = process.cwd()) {
     const outDir = path.join(root, 'docs/lookup');
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, 'index.html'), renderPage(data));
+
+    // مانيفست بسيط عشان "إضافة للشاشة الرئيسية" تفتح الصفحة لوحدها بشكل نضيف.
+    fs.writeFileSync(
+        path.join(root, 'docs/manifest.webmanifest'),
+        JSON.stringify(
+            {
+                name: 'بحث بالكود — موبيليات المصطفى',
+                short_name: 'بحث بالكود',
+                lang: 'ar',
+                dir: 'rtl',
+                start_url: '/lookup/',
+                scope: '/',
+                display: 'standalone',
+                background_color: '#0d0d0f',
+                theme_color: '#0d0d0f',
+                icons: [
+                    { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+                    { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+                ],
+            },
+            null,
+            1,
+        ) + '\n',
+    );
     console.log('gen-lookup: docs/lookup/index.html —', data.items.length, 'موديل');
     return data.items.length;
 }
