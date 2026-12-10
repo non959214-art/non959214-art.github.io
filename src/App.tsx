@@ -1493,8 +1493,8 @@ function buildRoad(w: number, h: number): RoadShape {
     const roadW = Math.max(88, Math.min(w * 0.3, 130));
     const truck = Math.max(36, Math.min(w * 0.14, 54));
     const amp = Math.max(14, Math.min(84, (w - roadW) / 2 - truck * 0.6 - 12));
-    const top = 96;
-    const bottom = h - 104;
+    const top = 100;
+    const bottom = h - 122;
     const n = 120;
     const pts: RoadPoint[] = [];
     let len = 0;
@@ -1793,7 +1793,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                                     {/* البيت في آخر الطريق */}
                                     <g>
                                         <rect x={0} y={0} width={dims.w} height={94} fill="#e3d7c2" />
-                                        <text x={dims.w / 2} y={12} textAnchor="middle" fill="#6b4a30" fontSize={11} fontWeight={800} fontFamily="Cairo, system-ui, sans-serif">البيت</text>
+                                        <text x={dims.w / 2} y={16} textAnchor="middle" fill="#6b4a30" fontSize={11} fontWeight={800} fontFamily="Cairo, system-ui, sans-serif">البيت</text>
                                         <polygon points={`${dims.w / 2 - 52},48 ${dims.w / 2},18 ${dims.w / 2 + 52},48`} fill="#8c5a3c" />
                                         <rect x={dims.w / 2 - 42} y={48} width={84} height={44} rx={4} fill="#f2e7d2" />
                                         <rect x={dims.w / 2 - 9} y={66} width={18} height={26} rx={2} fill="#8c5a3c" />
