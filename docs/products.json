@@ -3137,6 +3137,630 @@
     }
    ],
    "long": "مطبخ عصري وأنيق تجربة طهي فريدة مع تصميمه المبتكر والمساحة الواسعة للتخزين. ✨ استمتع بتحضير أشهى المأكولات بوخزانات مغلقة تحمي أدوات المطبخ وتمنع تناثر الغبار والأوساخ. ✨ 🚀 أطلق إبداعك مع سطح الطهي الكبير والمستدام الذي يلبي احتياجاتك المختلفة. 🛡️ احمي مطبخك وعائلتك من درجات الحرارة المرتفعة بفضل نظام التبريد الفعال والممتاز. 💧 استفد من نظام التصريف السهل الذي يجعل تنظيف المكان مهمة ممتعة وسريعة. المطبخ المثالي لأسلوب حياة عصري، يشمل: ⚡ طاقة تخزين عالية في الأجهزة المنزلية لسهولة الحركة والتنظيم. ⚡ 📦 توصيل مجاني وضمان كامل للمنتج. ⚡ مستلزمات المطبخ عالية الجودة والمتانة لضمان تجربة استخدام ممتعة. ✨ تصميم عصري وأنيق يتناسب مع ديكورات المطابخ المتنوعة. 🎁 عرض خاص لفترة محدودة! احصل على جهاز مطبخ إضافي مجانا عند شرائك لهذا المطبخ. لا تدع فرصتك الذهبية تفوتك واحصل على مطبخ الأحلام اليوم!"
+  },
+  {
+   "id": "mos-730",
+   "name": "ديكورات خشبية MOS730",
+   "categoryId": "729",
+   "short": "ثلاث رفوف خشبية معلقة على شكل بيت صغير، بتشيل كتب وديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o01.jpg",
+   "photos": [
+    "/photos/decor/o01.jpg"
+   ],
+   "colors": [],
+   "long": "ثلاث رفوف خشبية معلقة على شكل بيت صغير، بتشيل كتب وديكور."
+  },
+  {
+   "id": "mos-731",
+   "name": "ديكورات خشبية MOS731",
+   "categoryId": "729",
+   "short": "رف حائط خشبي بسقف على شكل بيت وخانات مربعة، للديكور والكتب.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o02.jpg",
+   "photos": [
+    "/photos/decor/o02.jpg"
+   ],
+   "colors": [],
+   "long": "رف حائط خشبي بسقف على شكل بيت وخانات مربعة، للديكور والكتب."
+  },
+  {
+   "id": "mos-732",
+   "name": "ديكورات خشبية MOS732",
+   "categoryId": "729",
+   "short": "رف حائط وردي على شكل فراشة، بيتحط عليه زرع صغير وديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o03.jpg",
+   "photos": [
+    "/photos/decor/o03.jpg"
+   ],
+   "colors": [],
+   "long": "رف حائط وردي على شكل فراشة، بيتحط عليه زرع صغير وديكور."
+  },
+  {
+   "id": "mos-733",
+   "name": "ديكورات خشبية MOS733",
+   "categoryId": "729",
+   "short": "رف خشبي مائل بثلاث خانات وعلاقات مفاتيح، للزرع والمفاتيح.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o04.jpg",
+   "photos": [
+    "/photos/decor/o04.jpg"
+   ],
+   "colors": [],
+   "long": "رف خشبي مائل بثلاث خانات وعلاقات مفاتيح، للزرع والمفاتيح."
+  },
+  {
+   "id": "mos-734",
+   "name": "ديكورات خشبية MOS734",
+   "categoryId": "729",
+   "short": "مكتبة خشبية واقفة على الأرض على شكل شجرة، برفوف كتير للكتب.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o05.jpg",
+   "photos": [
+    "/photos/decor/o05.jpg"
+   ],
+   "colors": [],
+   "long": "مكتبة خشبية واقفة على الأرض على شكل شجرة، برفوف كتير للكتب."
+  },
+  {
+   "id": "mos-735",
+   "name": "ديكورات خشبية MOS735",
+   "categoryId": "729",
+   "short": "مكتبة حائط وردي على شكل فراشة كبيرة، رفوف جوه الأجنحة للكتب.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o06.jpg",
+   "photos": [
+    "/photos/decor/o06.jpg"
+   ],
+   "colors": [],
+   "long": "مكتبة حائط وردي على شكل فراشة كبيرة، رفوف جوه الأجنحة للكتب."
+  },
+  {
+   "id": "mos-736",
+   "name": "ديكورات خشبية MOS736",
+   "categoryId": "729",
+   "short": "طقم رفوف حائط وردي فيه خانات سداسية ورفوف مستقيمة، للديكور والزرع.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o07.jpg",
+   "photos": [
+    "/photos/decor/o07.jpg"
+   ],
+   "colors": [],
+   "long": "طقم رفوف حائط وردي فيه خانات سداسية ورفوف مستقيمة، للديكور والزرع."
+  },
+  {
+   "id": "mos-737",
+   "name": "ديكورات خشبية MOS737",
+   "categoryId": "729",
+   "short": "طقم رفوف حائط بلون الخشب بخانات سداسية ورفوف، للكتب والديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o08.jpg",
+   "photos": [
+    "/photos/decor/o08.jpg"
+   ],
+   "colors": [],
+   "long": "طقم رفوف حائط بلون الخشب بخانات سداسية ورفوف، للكتب والديكور."
+  },
+  {
+   "id": "mos-738",
+   "name": "ديكورات خشبية MOS738",
+   "categoryId": "729",
+   "short": "مكتبة حائط بشكل شجرة بفروع وأوراق، رفوفها للكتب والديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o09.jpg",
+   "photos": [
+    "/photos/decor/o09.jpg"
+   ],
+   "colors": [],
+   "long": "مكتبة حائط بشكل شجرة بفروع وأوراق، رفوفها للكتب والديكور."
+  },
+  {
+   "id": "mos-739",
+   "name": "ديكورات خشبية MOS739",
+   "categoryId": "729",
+   "short": "مكتبة خشب واقفة على الأرض على شكل شجرة، بإضاءة LED تحت الرفوف.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o10.jpg",
+   "photos": [
+    "/photos/decor/o10.jpg"
+   ],
+   "colors": [],
+   "long": "مكتبة خشب واقفة على الأرض على شكل شجرة، بإضاءة LED تحت الرفوف."
+  },
+  {
+   "id": "mos-740",
+   "name": "ديكورات خشبية MOS740",
+   "categoryId": "729",
+   "short": "رف حائط خشب فاتح على شكل شجرة بفروع، بيتحط عليه كتب وديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o11.jpg",
+   "photos": [
+    "/photos/decor/o11.jpg"
+   ],
+   "colors": [],
+   "long": "رف حائط خشب فاتح على شكل شجرة بفروع، بيتحط عليه كتب وديكور."
+  },
+  {
+   "id": "mos-741",
+   "name": "ديكورات خشبية MOS741",
+   "categoryId": "729",
+   "short": "مكتبة حائط بشكل كوب قهوة والبخار بيتحوّل لرفوف للكتب.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o12.jpg",
+   "photos": [
+    "/photos/decor/o12.jpg"
+   ],
+   "colors": [],
+   "long": "مكتبة حائط بشكل كوب قهوة والبخار بيتحوّل لرفوف للكتب."
+  },
+  {
+   "id": "mos-742",
+   "name": "ديكورات خشبية MOS742",
+   "categoryId": "729",
+   "short": "مكتبة خشبية بخطوط منحنية ورفوف متعددة، للكتب والديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o13.jpg",
+   "photos": [
+    "/photos/decor/o13.jpg"
+   ],
+   "colors": [],
+   "long": "مكتبة خشبية بخطوط منحنية ورفوف متعددة، للكتب والديكور."
+  },
+  {
+   "id": "mos-743",
+   "name": "ديكورات خشبية MOS743",
+   "categoryId": "729",
+   "short": "رفوف ركنة خشب فاتح بأربع دور، بتستغل ركنة الأوضة.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o14.jpg",
+   "photos": [
+    "/photos/decor/o14.jpg"
+   ],
+   "colors": [],
+   "long": "رفوف ركنة خشب فاتح بأربع دور، بتستغل ركنة الأوضة."
+  },
+  {
+   "id": "mos-744",
+   "name": "ديكورات خشبية MOS744",
+   "categoryId": "729",
+   "short": "مكتبة واقفة بشكل مكعبات مايلة (زجزاج) بلونين، للكتب.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o15.jpg",
+   "photos": [
+    "/photos/decor/o15.jpg"
+   ],
+   "colors": [],
+   "long": "مكتبة واقفة بشكل مكعبات مايلة (زجزاج) بلونين، للكتب."
+  },
+  {
+   "id": "mos-745",
+   "name": "ديكورات خشبية MOS745",
+   "categoryId": "729",
+   "short": "ترابيزة جانبية بشكل كاكتس أخضر، عليها رف صغير وإضاءة على شكل كرة.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o16.jpg",
+   "photos": [
+    "/photos/decor/o16.jpg"
+   ],
+   "colors": [],
+   "long": "ترابيزة جانبية بشكل كاكتس أخضر، عليها رف صغير وإضاءة على شكل كرة."
+  },
+  {
+   "id": "mos-746",
+   "name": "ديكورات خشبية MOS746",
+   "categoryId": "729",
+   "short": "رف حائط خشبي للأطفال على شكل أرنب، بثلاث رفوف للكتب والألعاب.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o17.jpg",
+   "photos": [
+    "/photos/decor/o17.jpg"
+   ],
+   "colors": [],
+   "long": "رف حائط خشبي للأطفال على شكل أرنب، بثلاث رفوف للكتب والألعاب."
+  },
+  {
+   "id": "mos-747",
+   "name": "ديكورات خشبية MOS747",
+   "categoryId": "729",
+   "short": "مكتب ركنة بشكل مثلث برفوف حائط وإضاءة مخفية، بيستغل الركنة.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o18.jpg",
+   "photos": [
+    "/photos/decor/o18.jpg"
+   ],
+   "colors": [],
+   "long": "مكتب ركنة بشكل مثلث برفوف حائط وإضاءة مخفية، بيستغل الركنة."
+  },
+  {
+   "id": "mos-748",
+   "name": "ديكورات خشبية MOS748",
+   "categoryId": "729",
+   "short": "وحدة تلفزيون بباب خشب بيتزحلق ويخفي رفوف التخزين ورا الشاشة.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o19.jpg",
+   "photos": [
+    "/photos/decor/o19.jpg"
+   ],
+   "colors": [],
+   "long": "وحدة تلفزيون بباب خشب بيتزحلق ويخفي رفوف التخزين ورا الشاشة."
+  },
+  {
+   "id": "mos-749",
+   "name": "ديكورات خشبية MOS749",
+   "categoryId": "729",
+   "short": "مرآة حمام دائرية بإضاءة LED وخزانة رفوف وراها.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o20.jpg",
+   "photos": [
+    "/photos/decor/o20.jpg"
+   ],
+   "colors": [],
+   "long": "مرآة حمام دائرية بإضاءة LED وخزانة رفوف وراها."
+  },
+  {
+   "id": "mos-750",
+   "name": "ديكورات خشبية MOS750",
+   "categoryId": "729",
+   "short": "كومودينو جانب السرير على شكل شجرة، برفوف وإضاءة ودرجين.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o21.jpg",
+   "photos": [
+    "/photos/decor/o21.jpg"
+   ],
+   "colors": [],
+   "long": "كومودينو جانب السرير على شكل شجرة، برفوف وإضاءة ودرجين."
+  },
+  {
+   "id": "mos-751",
+   "name": "ديكورات خشبية MOS751",
+   "categoryId": "729",
+   "short": "وحدة تلفزيون من الخشب الطبيعي بشكل شجرة، برفوف للديكور وقاعدة سفلية.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o22.jpg",
+   "photos": [
+    "/photos/decor/o22.jpg"
+   ],
+   "colors": [],
+   "long": "وحدة تلفزيون من الخشب الطبيعي بشكل شجرة، برفوف للديكور وقاعدة سفلية."
+  },
+  {
+   "id": "mos-752",
+   "name": "ديكورات خشبية MOS752",
+   "categoryId": "729",
+   "short": "وحدة ديكور حائط بشرائح خشب ولوح رخام وقوس رفوف بإضاءة مخفية.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o23.jpg",
+   "photos": [
+    "/photos/decor/o23.jpg"
+   ],
+   "colors": [],
+   "long": "وحدة ديكور حائط بشرائح خشب ولوح رخام وقوس رفوف بإضاءة مخفية."
+  },
+  {
+   "id": "mos-753",
+   "name": "ديكورات خشبية MOS753",
+   "categoryId": "729",
+   "short": "رف حائط بشكل نصف دائرة بشرائح خشب ورفين، للزرع والديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o24.jpg",
+   "photos": [
+    "/photos/decor/o24.jpg"
+   ],
+   "colors": [],
+   "long": "رف حائط بشكل نصف دائرة بشرائح خشب ورفين، للزرع والديكور."
+  },
+  {
+   "id": "mos-754",
+   "name": "ديكورات خشبية MOS754",
+   "categoryId": "729",
+   "short": "رفوف ركنة بخلفية شرائح خشب وخمس رفوف بإضاءة مخفية.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o25.jpg",
+   "photos": [
+    "/photos/decor/o25.jpg"
+   ],
+   "colors": [],
+   "long": "رفوف ركنة بخلفية شرائح خشب وخمس رفوف بإضاءة مخفية."
+  },
+  {
+   "id": "mos-755",
+   "name": "ديكورات خشبية MOS755",
+   "categoryId": "729",
+   "short": "وحدة رفوف حائط بخلفية شرائح خشب وإضاءة مخفية ودولاب صغير تحت.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o26.jpg",
+   "photos": [
+    "/photos/decor/o26.jpg"
+   ],
+   "colors": [],
+   "long": "وحدة رفوف حائط بخلفية شرائح خشب وإضاءة مخفية ودولاب صغير تحت."
+  },
+  {
+   "id": "mos-756",
+   "name": "ديكورات خشبية MOS756",
+   "categoryId": "729",
+   "short": "مكتبة ركنة خشب فاتح للأطفال بأربع رفوف، للكتب والألعاب.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o27.jpg",
+   "photos": [
+    "/photos/decor/o27.jpg"
+   ],
+   "colors": [],
+   "long": "مكتبة ركنة خشب فاتح للأطفال بأربع رفوف، للكتب والألعاب."
+  },
+  {
+   "id": "mos-757",
+   "name": "ديكورات خشبية MOS757",
+   "categoryId": "729",
+   "short": "طقم رفوف حائط للأطفال على شكل سحاب بإضاءة LED، مع رف للكتب.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o28.jpg",
+   "photos": [
+    "/photos/decor/o28.jpg"
+   ],
+   "colors": [],
+   "long": "طقم رفوف حائط للأطفال على شكل سحاب بإضاءة LED، مع رف للكتب."
+  },
+  {
+   "id": "mos-758",
+   "name": "ديكورات خشبية MOS758",
+   "categoryId": "729",
+   "short": "رف حائط للأطفال على شكل منطاد برفوف وإضاءة ودرج صغير تحت.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o29.jpg",
+   "photos": [
+    "/photos/decor/o29.jpg"
+   ],
+   "colors": [],
+   "long": "رف حائط للأطفال على شكل منطاد برفوف وإضاءة ودرج صغير تحت."
+  },
+  {
+   "id": "mos-759",
+   "name": "ديكورات خشبية MOS759",
+   "categoryId": "729",
+   "short": "مكتبة واقفة على الأرض على شكل زرافة، رفوفها للكتب والديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o30.jpg",
+   "photos": [
+    "/photos/decor/o30.jpg"
+   ],
+   "colors": [],
+   "long": "مكتبة واقفة على الأرض على شكل زرافة، رفوفها للكتب والديكور."
+  },
+  {
+   "id": "mos-760",
+   "name": "ديكورات خشبية MOS760",
+   "categoryId": "729",
+   "short": "ترابيزة جانبية برفين دائريين وقاعدة بشكل شجرة، مع فرع مزهر للديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o31.jpg",
+   "photos": [
+    "/photos/decor/o31.jpg"
+   ],
+   "colors": [],
+   "long": "ترابيزة جانبية برفين دائريين وقاعدة بشكل شجرة، مع فرع مزهر للديكور."
+  },
+  {
+   "id": "mos-761",
+   "name": "ديكورات خشبية MOS761",
+   "categoryId": "729",
+   "short": "لمبة أرضية بقوس خشبي وثلاث رفوف دائرية للزرع والديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o32.jpg",
+   "photos": [
+    "/photos/decor/o32.jpg"
+   ],
+   "colors": [],
+   "long": "لمبة أرضية بقوس خشبي وثلاث رفوف دائرية للزرع والديكور."
+  },
+  {
+   "id": "mos-762",
+   "name": "ديكورات خشبية MOS762",
+   "categoryId": "729",
+   "short": "لمبة أرضية بقوس خشبي ورف دائري صغير، بقاعدة رخام.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o33.jpg",
+   "photos": [
+    "/photos/decor/o33.jpg"
+   ],
+   "colors": [],
+   "long": "لمبة أرضية بقوس خشبي ورف دائري صغير، بقاعدة رخام."
+  },
+  {
+   "id": "mos-763",
+   "name": "ديكورات خشبية MOS763",
+   "categoryId": "729",
+   "short": "مرآة طولية بشكل موجي مع شماعة خشب بنفس التصميم ورف صغير.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o34.jpg",
+   "photos": [
+    "/photos/decor/o34.jpg"
+   ],
+   "colors": [],
+   "long": "مرآة طولية بشكل موجي مع شماعة خشب بنفس التصميم ورف صغير."
+  },
+  {
+   "id": "mos-764",
+   "name": "ديكورات خشبية MOS764",
+   "categoryId": "729",
+   "short": "شماعة واقفة على الأرض بتصميم كاكتس خشبي، بعلايات للشنط والهدوم.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o35.jpg",
+   "photos": [
+    "/photos/decor/o35.jpg"
+   ],
+   "colors": [],
+   "long": "شماعة واقفة على الأرض بتصميم كاكتس خشبي، بعلايات للشنط والهدوم."
+  },
+  {
+   "id": "mos-765",
+   "name": "ديكورات خشبية MOS765",
+   "categoryId": "729",
+   "short": "شماعة واقفة من الحديد بشكل شجرة بعلايات كتير وسلتين دائريين تحت.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o36.jpg",
+   "photos": [
+    "/photos/decor/o36.jpg"
+   ],
+   "colors": [],
+   "long": "شماعة واقفة من الحديد بشكل شجرة بعلايات كتير وسلتين دائريين تحت."
+  },
+  {
+   "id": "mos-766",
+   "name": "ديكورات خشبية MOS766",
+   "categoryId": "729",
+   "short": "شماعة واقفة من الخشب الفاتح بتصميم منحني وعلايات للهدوم والشنط.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o37.jpg",
+   "photos": [
+    "/photos/decor/o37.jpg"
+   ],
+   "colors": [],
+   "long": "شماعة واقفة من الخشب الفاتح بتصميم منحني وعلايات للهدوم والشنط."
+  },
+  {
+   "id": "mos-767",
+   "name": "ديكورات خشبية MOS767",
+   "categoryId": "729",
+   "short": "مرآة واقفة مع شماعة خشب بعلايات ورفوف صغيرة للشنط والديكور.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o38.jpg",
+   "photos": [
+    "/photos/decor/o38.jpg"
+   ],
+   "colors": [],
+   "long": "مرآة واقفة مع شماعة خشب بعلايات ورفوف صغيرة للشنط والديكور."
+  },
+  {
+   "id": "mos-768",
+   "name": "ديكورات خشبية MOS768",
+   "categoryId": "729",
+   "short": "مرآة طولية واقفة على الأرض بإطار خشب بشكل موجي، بقاعدة دائرية.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/decor/o39.jpg",
+   "photos": [
+    "/photos/decor/o39.jpg"
+   ],
+   "colors": [],
+   "long": "مرآة طولية واقفة على الأرض بإطار خشب بشكل موجي، بقاعدة دائرية."
   }
  ]
 }
