@@ -1215,6 +1215,10 @@ function GamePage() {
                 <section className="store-game store-game-result">
                     <p className="store-eyebrow">بيت {cleanName}</p>
                     <h1 className="store-game-h store-game-congrats">مبروك المنزل يا {cleanName}</h1>
+                    <Link to="/?game=road" className="store-game-xlink">
+                        <span>ماتنساش اللعبة التانية في نهاية الصفحة الرئيسية</span>
+                        <span aria-hidden="true">←</span>
+                    </Link>
                     {!inside ? (
                         <div className={`store-scene${entering ? ' store-scene-in' : ''}`}>
                             <div className="store-sky" aria-hidden="true">
@@ -1488,16 +1492,18 @@ type RoadShape = { pts: RoadPoint[]; total: number; roadW: number; truck: number
 function buildRoad(w: number, h: number): RoadShape {
     const roadW = Math.max(88, Math.min(w * 0.3, 130));
     const truck = Math.max(36, Math.min(w * 0.14, 54));
-    const amp = Math.max(14, Math.min(88, (w - roadW) / 2 - truck * 0.55 - 10));
+    const amp = Math.max(14, Math.min(84, (w - roadW) / 2 - truck * 0.6 - 12));
     const top = 96;
-    const bottom = h - 96;
+    const bottom = h - 104;
     const n = 120;
     const pts: RoadPoint[] = [];
     let len = 0;
     for (let i = 0; i <= n; i += 1) {
         const t = i / n;
         const y = bottom - (bottom - top) * t;
-        const x = w / 2 + amp * Math.sin(t * Math.PI * 3);
+        // الطرفين مستقيمين: العربية تطلع من المعرض وتدخل البيت من غير لفّة حادة.
+        const taper = Math.min(1, t / 0.14, (1 - t) / 0.14);
+        const x = w / 2 + amp * Math.sin(t * Math.PI * 3) * taper;
         if (i > 0) {
             const prev = pts[i - 1];
             len += Math.hypot(x - prev.x, y - prev.y);
