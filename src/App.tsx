@@ -286,6 +286,16 @@ function Home() {
     const bestToday = rows.best;
     return (
         <Shell>
+            <section className="store-sec store-gameband-sec">
+                <Link to="/quiz" className="store-gameband">
+                    <span className="store-gameband-ico" aria-hidden="true"><IconGame size={22} /></span>
+                    <span className="store-gameband-txt">
+                        <span className="store-gameband-title">العب معانا: ذوقك إيه؟</span>
+                        <span className="store-gameband-sub">٥ أسئلة بصور من شغلنا، واعرف ستايلك و٣ موديلات على ذوقك</span>
+                    </span>
+                    <span className="store-gameband-go">يلا نلعب</span>
+                </Link>
+            </section>
             <section className="store-hero">
                 <img className="store-hero-img" src={phHero} alt="" aria-hidden="true" />
                 <div className="store-hero-veil" />
@@ -337,17 +347,6 @@ function Home() {
                         />
                     ))}
                 </div>
-            </section>
-
-            <section className="store-sec">
-                <Link to="/quiz" className="store-gameband">
-                    <span className="store-gameband-ico" aria-hidden="true"><IconGame size={22} /></span>
-                    <span className="store-gameband-txt">
-                        <span className="store-gameband-title">العب معانا: ذوقك إيه؟</span>
-                        <span className="store-gameband-sub">٥ أسئلة بصور من شغلنا، واعرف ستايلك و٣ موديلات على ذوقك</span>
-                    </span>
-                    <span className="store-gameband-go">يلا نلعب</span>
-                </Link>
             </section>
 
             <section className="store-sec store-sec-focus">
