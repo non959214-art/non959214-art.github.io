@@ -872,6 +872,8 @@ function GamePage() {
     const [copied, setCopied] = useState(false);
     const [timeLeft, setTimeLeft] = useState(GAME_SECONDS);
     const [timeUp, setTimeUp] = useState(false);
+    const [inside, setInside] = useState(false);
+    const [entering, setEntering] = useState(false);
     const inputRef = useRef<HTMLInputElement | null>(null);
     const audioRef = useRef<AudioContext | null>(null);
 
@@ -941,6 +943,132 @@ function GamePage() {
         } catch { /* الصوت مش متاح، اللعبه بتكمل عادي */ }
     };
 
+    const audioCtx = () => {
+        try {
+            const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioRef.current) audioRef.current = new Ctx();
+            void audioRef.current.resume();
+            return audioRef.current;
+        } catch { return null; }
+    };
+
+    const noise = (ctx: AudioContext, dur: number) => {
+        const buf = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * dur)), ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
+        return buf;
+    };
+
+    // فرقعة البالون: نويز قصير بينزل في التردد.
+    const playPop = () => {
+        const ctx = audioCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = noise(ctx, 0.09);
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(2200, t);
+        bp.frequency.exponentialRampToValueAtTime(700, t + 0.08);
+        bp.Q.value = 1.4;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.4, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(ctx.destination);
+        src.start(t);
+    };
+
+    const playClap = (ctx: AudioContext, at: number) => {
+        const src = ctx.createBufferSource();
+        src.buffer = noise(ctx, 0.06);
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 1400;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.18, at);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + 0.07);
+        src.connect(hp);
+        hp.connect(g);
+        g.connect(ctx.destination);
+        src.start(at);
+    };
+
+    // زغرودة: نغمتين بفيبراتو سريع طالعين ونازلين.
+    const playZaghroota = (ctx: AudioContext, at: number) => {
+        [0, 0.06].forEach((offset, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            const lfo = ctx.createOscillator();
+            const lg = ctx.createGain();
+            osc.type = 'triangle';
+            const base = 760 + i * 210;
+            osc.frequency.setValueAtTime(base, at);
+            osc.frequency.linearRampToValueAtTime(base * 1.28, at + 0.22);
+            osc.frequency.linearRampToValueAtTime(base * 0.92, at + 1);
+            lfo.frequency.value = 21;
+            lg.gain.value = 85;
+            lfo.connect(lg);
+            lg.connect(osc.frequency);
+            g.gain.setValueAtTime(0.0001, at);
+            g.gain.exponentialRampToValueAtTime(0.075, at + 0.08);
+            g.gain.exponentialRampToValueAtTime(0.0001, at + 1.15);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(at + offset);
+            lfo.start(at + offset);
+            osc.stop(at + 1.2);
+            lfo.stop(at + 1.2);
+        });
+    };
+
+    // دخلة الفرح: أربع نغمات طالعه زي المزيكا.
+    const playFanfare = (at?: number) => {
+        const ctx = audioCtx();
+        if (!ctx) return;
+        const t0 = at ?? ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+            const start = t0 + i * 0.11;
+            g.gain.setValueAtTime(0.0001, start);
+            g.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, start + 0.28);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.3);
+        });
+    };
+
+    const playCheer = () => {
+        const ctx = audioCtx();
+        if (!ctx) return;
+        const t0 = ctx.currentTime + 0.05;
+        playFanfare(t0);
+        for (let i = 0; i < 14; i += 1) playClap(ctx, t0 + 0.15 + i * 0.06 + Math.random() * 0.03);
+        playZaghroota(ctx, t0 + 0.2);
+    };
+
+    const popBalloon = (i: number) => {
+        if (popped.includes(i)) return;
+        playPop();
+        const next = [...popped, i];
+        setPopped(next);
+        if (next.length >= balloonColors.length) window.setTimeout(playCheer, 140);
+    };
+
+    const enterHouse = () => {
+        if (entering) return;
+        setEntering(true);
+        playFanfare();
+        window.setTimeout(() => setInside(true), 1450);
+    };
+
     // التايمر بيبدأ مع أول خطوه اختيار، وبيمشي على كل خطوات اللعب.
     useEffect(() => {
         if (stage !== 'pick' || timeUp) return undefined;
@@ -965,6 +1093,8 @@ function GamePage() {
         setCard('');
         setTimeLeft(GAME_SECONDS);
         setTimeUp(false);
+        setInside(false);
+        setEntering(false);
     };
 
     const copyLink = async () => {
@@ -989,6 +1119,8 @@ function GamePage() {
         setPlayerName('');
         setTimeLeft(GAME_SECONDS);
         setTimeUp(false);
+        setInside(false);
+        setEntering(false);
     };
 
     const shareText = `مبروك المنزل يا ${cleanName}! بنيت بيتي في لعبة موبيليات المصطفى — اختار إنت كمان وابني بيتك: ${gameUrl}`;
@@ -1065,62 +1197,96 @@ function GamePage() {
                 <section className="store-game store-game-result">
                     <p className="store-eyebrow">بيت {cleanName}</p>
                     <h1 className="store-game-h store-game-congrats">مبروك المنزل يا {cleanName}</h1>
-                    <div className="store-balloons">
-                        {balloonColors.map((color, i) => (popped.includes(i) ? null : (
-                            <button
-                                key={i}
-                                type="button"
-                                className="store-balloon"
-                                style={{ backgroundColor: color, left: `${4 + i * 13.6}%`, bottom: `${(i % 3) * 26}px`, animationDelay: `${i * 0.26}s` }}
-                                onClick={() => setPopped((prev) => (prev.includes(i) ? prev : [...prev, i]))}
-                                aria-label="فرقع البالون"
-                            />
-                        )))}
-                        {allPopped && (
-                            <div className="store-confetti" aria-hidden="true">
-                                {Array.from({ length: 14 }).map((_, i) => (
-                                    <span key={i} style={{ background: balloonColors[i % balloonColors.length], left: `${4 + i * 6.6}%`, animationDelay: `${i * 0.05}s` }} />
-                                ))}
+                    {!inside ? (
+                        <div className={`store-scene${entering ? ' store-scene-in' : ''}`}>
+                            <div className="store-sky" aria-hidden="true">
+                                <span className="store-sun" />
+                                <span className="store-cloud c1" />
+                                <span className="store-cloud c2" />
                             </div>
-                        )}
-                    </div>
-                    <p className="store-game-popline">
-                        {allPopped ? 'مبروك عليك بيتك 🎉' : `فرقع البالونات (${arabicNum(popped.length)} من ${arabicNum(balloonColors.length)})`}
-                    </p>
-                    <div className="store-house">
-                        <div className="store-house-roof" aria-hidden="true" />
-                        <div className="store-house-body">
-                            {gameSteps.map((s) => {
-                                const p = picks[s.key];
-                                if (!p) return null;
-                                return (
-                                    <Link key={s.key} to={`/product/${p.id}`} className="store-house-room">
-                                        <img src={p.image} alt={p.name} loading="lazy" />
-                                        <span className="store-house-room-tag">{s.room}</span>
-                                        <span className="store-house-room-name">{p.name}</span>
-                                    </Link>
-                                );
-                            })}
+                            <div className="store-camera">
+                                <div className="store-facade" aria-hidden="true">
+                                    <div className="store-roof" />
+                                    <div className="store-wall">
+                                        <span className="store-plate">بيت {cleanName}</span>
+                                        <span className="store-win w1" />
+                                        <span className="store-win w2" />
+                                        <span className="store-door" />
+                                    </div>
+                                </div>
+                                <div className="store-yard" aria-hidden="true" />
+                                <button
+                                    type="button"
+                                    className={`store-gate${entering ? ' store-gate-open' : ''}`}
+                                    onClick={enterHouse}
+                                    aria-label="افتح البوابة وادخل البيت"
+                                >
+                                    <span className="store-gate-leaf left" aria-hidden="true" />
+                                    <span className="store-gate-leaf right" aria-hidden="true" />
+                                    <span className="store-gate-lbl">{entering ? 'أهلاً بيك' : 'دوس على البوابة وادخل بيتك'}</span>
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                    <div className="store-quiz-share">
-                        <a className="store-btn store-btn-gold" href={waShare} target="_blank" rel="noopener noreferrer">
-                            <IconWhatsApp size={17} /> ابعت اللعبه على واتساب
-                        </a>
-                        <button type="button" className="store-btn" onClick={nativeShare}>شارك من موبايلك</button>
-                        <a className="store-btn" href={fbShare} target="_blank" rel="noopener noreferrer">
-                            <IconFacebook size={17} /> شارك على فيسبوك
-                        </a>
-                        <button type="button" className="store-btn" onClick={copyLink}>{copied ? 'اتنسخ اللينك ✓' : 'انسخ لينك اللعبه'}</button>
-                        {card && (
-                            <a className="store-btn" href={card} download="بيتك-في-موبيليات-المصطفى.png">
-                                <IconDownload size={17} /> نزّل كارت بيتك
-                            </a>
-                        )}
-                        <button type="button" className="store-btn" onClick={restart}>العب تاني</button>
-                    </div>
-                    {card && <img className="store-quiz-card" src={card} alt="كارت بيتك" />}
-                    <p className="store-quiz-text">كل مره تلعب فيها بتشوف موديلات مختلفه من شغلنا. اختار على ذوقك، وابعت اللعبه لصحابك يشوفوا هيبنوا بيتهم إزاي.</p>
+                    ) : (
+                        <div className="store-inside">
+                            <div className="store-balloons">
+                                {balloonColors.map((color, i) => (popped.includes(i) ? null : (
+                                    <button
+                                        key={i}
+                                        type="button"
+                                        className="store-balloon"
+                                        style={{ backgroundColor: color, left: `${4 + i * 13.6}%`, bottom: `${(i % 3) * 26}px`, animationDelay: `${i * 0.26}s` }}
+                                        onClick={() => popBalloon(i)}
+                                        aria-label="فرقع البالون"
+                                    />
+                                )))}
+                                {allPopped && (
+                                    <div className="store-confetti" aria-hidden="true">
+                                        {Array.from({ length: 14 }).map((_, i) => (
+                                            <span key={i} style={{ background: balloonColors[i % balloonColors.length], left: `${4 + i * 6.6}%`, animationDelay: `${i * 0.05}s` }} />
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                            <p className="store-game-popline">
+                                {allPopped ? 'مبروك عليك بيتك 🎉' : `فرقع البالونات (${arabicNum(popped.length)} من ${arabicNum(balloonColors.length)})`}
+                            </p>
+                            <div className="store-house">
+                                <div className="store-house-roof" aria-hidden="true" />
+                                <div className="store-house-body">
+                                    {gameSteps.map((s) => {
+                                        const p = picks[s.key];
+                                        if (!p) return null;
+                                        return (
+                                            <Link key={s.key} to={`/product/${p.id}`} className="store-house-room">
+                                                <img src={p.image} alt={p.name} loading="lazy" />
+                                                <span className="store-house-room-tag">{s.room}</span>
+                                                <span className="store-house-room-name">{p.name}</span>
+                                            </Link>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                            <div className="store-quiz-share">
+                                <a className="store-btn store-btn-gold" href={waShare} target="_blank" rel="noopener noreferrer">
+                                    <IconWhatsApp size={17} /> ابعت اللعبه على واتساب
+                                </a>
+                                <button type="button" className="store-btn" onClick={nativeShare}>شارك من موبايلك</button>
+                                <a className="store-btn" href={fbShare} target="_blank" rel="noopener noreferrer">
+                                    <IconFacebook size={17} /> شارك على فيسبوك
+                                </a>
+                                <button type="button" className="store-btn" onClick={copyLink}>{copied ? 'اتنسخ اللينك ✓' : 'انسخ لينك اللعبه'}</button>
+                                {card && (
+                                    <a className="store-btn" href={card} download="بيتك-في-موبيليات-المصطفى.png">
+                                        <IconDownload size={17} /> نزّل كارت بيتك
+                                    </a>
+                                )}
+                                <button type="button" className="store-btn" onClick={restart}>العب تاني</button>
+                            </div>
+                            {card && <img className="store-quiz-card" src={card} alt="كارت بيتك" />}
+                            <p className="store-quiz-text">كل مره تلعب فيها بتشوف موديلات مختلفه من شغلنا. اختار على ذوقك، وابعت اللعبه لصحابك يشوفوا هيبنوا بيتهم إزاي.</p>
+                        </div>
+                    )}
                 </section>
             )}
             {timeUp && (

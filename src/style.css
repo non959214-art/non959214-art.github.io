@@ -837,3 +837,85 @@ body { background: #0d0d0f; }
     border-left: 5px solid transparent; border-right: 5px solid transparent;
     border-bottom: 7px solid rgba(255, 255, 255, 0.5);
 }
+
+/* ---------- بيت من بره + بوابة + دخول الكاميرا ---------- */
+.store-scene {
+    position: relative; height: 360px; margin-top: 10px; border-radius: 20px; overflow: hidden;
+    border: 1px solid rgba(212, 184, 127, 0.35);
+    background: linear-gradient(180deg, #141a28 0%, #1d2130 45%, #2a2432 100%);
+}
+.store-sky { position: absolute; inset: 0; }
+.store-sun {
+    position: absolute; top: 20px; inset-inline-end: 30px; width: 48px; height: 48px; border-radius: 50%;
+    background: radial-gradient(circle, #f7e6b6 0%, #e8c87a 55%, rgba(232, 200, 122, 0) 72%);
+    box-shadow: 0 0 44px rgba(246, 227, 176, 0.45);
+}
+.store-cloud { position: absolute; height: 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
+.store-cloud.c1 { top: 40px; inset-inline-start: -14px; width: 92px; }
+.store-cloud.c2 { top: 72px; inset-inline-end: 62px; width: 58px; }
+.store-camera {
+    position: absolute; inset: 0; transform-origin: 50% 66%;
+    transition: transform 1.45s cubic-bezier(0.62, 0.02, 0.3, 1), opacity 1.45s ease;
+}
+.store-scene-in .store-camera { transform: scale(3.1) translateY(5%); opacity: 0; }
+.store-facade { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); width: 244px; }
+.store-roof {
+    width: 100%; height: 58px; background: linear-gradient(180deg, #7d4a37, #5a3527);
+    clip-path: polygon(10% 100%, 22% 0, 78% 0, 90% 100%);
+}
+.store-wall {
+    position: relative; width: 100%; height: 146px; border-radius: 5px 5px 0 0;
+    background: linear-gradient(180deg, #ece0cb, #cbbc9f);
+    box-shadow: inset 0 -14px 22px rgba(0, 0, 0, 0.12);
+}
+.store-plate {
+    position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+    font-size: 10.5px; font-weight: 800; color: #4a3a28; background: rgba(212, 184, 127, 0.6);
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+}
+.store-win {
+    position: absolute; top: 44px; width: 42px; height: 50px; border-radius: 5px;
+    background: linear-gradient(180deg, #3d4f6a, #22303f); border: 3px solid #b79a6a;
+}
+.store-win.w1 { inset-inline-start: 15px; }
+.store-win.w2 { inset-inline-end: 15px; }
+.store-win::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+        linear-gradient(90deg, transparent 45%, #b79a6a 45%, #b79a6a 55%, transparent 55%),
+        linear-gradient(180deg, transparent 45%, #b79a6a 45%, #b79a6a 55%, transparent 55%);
+}
+.store-door {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 84px; border-radius: 30px 30px 0 0;
+    background: linear-gradient(180deg, #6d4527, #452a18);
+    box-shadow: inset 0 0 0 3px #b79a6a;
+}
+.store-yard {
+    position: absolute; inset-inline: 0; bottom: 0; height: 100px;
+    background: linear-gradient(180deg, #322c25, #201c18);
+}
+.store-gate {
+    position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%);
+    width: 252px; height: 62px; padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.store-gate-leaf {
+    position: absolute; bottom: 0; width: 50%; height: 100%;
+    background:
+        repeating-linear-gradient(90deg, rgba(201, 168, 107, 0.95) 0 3px, rgba(201, 168, 107, 0.12) 3px 13px),
+        linear-gradient(180deg, rgba(201, 168, 107, 0.2), rgba(201, 168, 107, 0.05));
+    border-top: 3px solid #c9a86b; border-bottom: 3px solid #c9a86b;
+    transition: transform 0.95s cubic-bezier(0.5, 0.05, 0.3, 1);
+}
+.store-gate-leaf.left { inset-inline-start: 0; transform-origin: left center; border-inline-start: 3px solid #c9a86b; }
+.store-gate-leaf.right { inset-inline-end: 0; transform-origin: right center; border-inline-end: 3px solid #c9a86b; }
+.store-gate-open .store-gate-leaf.left { transform: perspective(320px) rotateY(-76deg); }
+.store-gate-open .store-gate-leaf.right { transform: perspective(320px) rotateY(76deg); }
+.store-gate-lbl {
+    position: absolute; left: 50%; bottom: -25px; transform: translateX(-50%);
+    font-size: 11.5px; font-weight: 800; color: var(--gold-bright); white-space: nowrap;
+    animation: gatePulse 1.6s ease-in-out infinite;
+}
+@keyframes gatePulse { 50% { opacity: 0.5; } }
+.store-inside { animation: insideIn 0.6s ease-out; }
+@keyframes insideIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
