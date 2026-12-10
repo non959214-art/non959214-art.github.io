@@ -399,7 +399,7 @@ function Home() {
                     <span className="store-lamp-cord" aria-hidden="true" />
                     <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
                 </button>
-                <p className="store-road-cap">وصّل عربية الأثاث من المعرض للبيت في ١٠ ثواني</p>
+                <p className="store-road-cap">وصّل عربية الأثاث من المعرض لبيتك في ١٠ ثواني</p>
             </section>
             {roadOpen && <RoadGame onClose={() => setRoadOpen(false)} />}
         </Shell>
@@ -1681,7 +1681,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
         } catch { /* المتصفح منع النسخ */ }
     };
 
-    const shareText = `مبروك الأثاث يا ${cleanName}! وصّلت عربية الأثاث للبيت في لعبة موبيليات المصطفى — العب إنت كمان: ${gameUrl}`;
+    const shareText = `مبروك الأثاث يا ${cleanName}! وصل الأثاث لبيتك في لعبة موبيليات المصطفى — العب إنت كمان: ${gameUrl}`;
     const waShare = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
     const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(gameUrl)}`;
     const nativeShare = async () => {
@@ -1706,7 +1706,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                     <section className="road-name">
                         <p className="store-eyebrow">لعبة جديدة</p>
                         <h2 className="road-h">وصّل عربية الأثاث</h2>
-                        <p className="road-sub">عربية محمّلة بأثاث من المعرض، وطريق متعرّج فيه رصيف على الجانبين. امسك العربية بإصبعك واسحبها لحد البيت قبل ما الـ ١٠ ثواني تخلص.</p>
+                        <p className="road-sub">عربية محمّلة بأثاث من المعرض، وطريق متعرّج فيه رصيف على الجانبين. امسك العربية بإصبعك واسحبها لحد بيتك قبل ما الـ ١٠ ثواني تخلص.</p>
                         <form
                             className="store-game-form"
                             onSubmit={(e) => {
@@ -1824,7 +1824,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                         <p className="road-sub">
                             {reason === 'hit'
                                 ? 'العربية لمست الرصيف والأثاث كان هيقع. خليك في نص الطريق وجرب تاني.'
-                                : 'كان عندك ١٠ ثواني بس توصل بيها للبيت. جرب تاني وأسرع شويه.'}
+                                : 'كان عندك ١٠ ثواني بس توصل بيها لبيتك. جرب تاني وأسرع شويه.'}
                         </p>
                         <div className="road-actions">
                             <button type="button" className="store-btn store-btn-gold" onClick={retry}>حاول تاني</button>
@@ -1837,7 +1837,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                     <section className="road-win">
                         <p className="store-eyebrow">وصلت يا {cleanName}</p>
                         <h2 className="road-h road-win-h">مبروك الأثاث يا {cleanName}</h2>
-                        <p className="road-sub">وصلت العربية للبيت في الوقت. فرقع البالونات واحتفل.</p>
+                        <p className="road-sub">وصل الأثاث لبيتك في الوقت. فرقع البالونات واحتفل.</p>
                         <div className="store-balloons">
                             {balloonColors.map((color, i) => (popped.includes(i) ? null : (
                                 <button
