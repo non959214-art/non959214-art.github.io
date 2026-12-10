@@ -769,6 +769,8 @@ const gameSteps: GameStep[] = [
 type GameKey = GameStep['key'];
 type GamePicks = Partial<Record<GameKey, Product>>;
 
+const GAME_SECONDS = 10;
+
 const balloonColors = ['#d4b87f', '#e0918f', '#8fbfa5', '#8fa3d4', '#e0b070', '#c69ac6', '#7fc0cc'];
 
 const shuffled = <T,>(list: T[]): T[] => {
@@ -868,7 +870,10 @@ function GamePage() {
     const [popped, setPopped] = useState<number[]>([]);
     const [card, setCard] = useState('');
     const [copied, setCopied] = useState(false);
+    const [timeLeft, setTimeLeft] = useState(GAME_SECONDS);
+    const [timeUp, setTimeUp] = useState(false);
     const inputRef = useRef<HTMLInputElement | null>(null);
+    const audioRef = useRef<AudioContext | null>(null);
 
     // كل لاعب بيشوف ٦ موديلات عشوائية من كل قسم، مرة واحدة في كل جلسة لعب.
     const pools = useMemo(() => {
@@ -897,6 +902,71 @@ function GamePage() {
         return () => { cancelled = true; };
     }, [stage, cleanName, picks]);
 
+    // صوت بكاء مرح وقت ما الوقت يخلص: تلات نغمات هابطة بفيبراتو، من غير أي ملف صوتي.
+    const playCry = () => {
+        try {
+            const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+            if (!Ctx) return;
+            if (!audioRef.current) audioRef.current = new Ctx();
+            const ctx = audioRef.current;
+            void ctx.resume();
+            const t0 = ctx.currentTime + 0.03;
+            [0, 0.44, 0.88].forEach((offset, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                const lp = ctx.createBiquadFilter();
+                const lfo = ctx.createOscillator();
+                const lfoGain = ctx.createGain();
+                lp.type = 'lowpass';
+                lp.frequency.value = 1300;
+                osc.type = 'sawtooth';
+                const f0 = 430 - i * 55;
+                osc.frequency.setValueAtTime(f0, t0 + offset);
+                osc.frequency.linearRampToValueAtTime(f0 * 0.52, t0 + offset + 0.4);
+                lfo.frequency.value = 7;
+                lfoGain.gain.value = 20;
+                lfo.connect(lfoGain);
+                lfoGain.connect(osc.frequency);
+                gain.gain.setValueAtTime(0.0001, t0 + offset);
+                gain.gain.exponentialRampToValueAtTime(0.2, t0 + offset + 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t0 + offset + 0.42);
+                osc.connect(lp);
+                lp.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(t0 + offset);
+                lfo.start(t0 + offset);
+                osc.stop(t0 + offset + 0.44);
+                lfo.stop(t0 + offset + 0.44);
+            });
+        } catch { /* الصوت مش متاح، اللعبه بتكمل عادي */ }
+    };
+
+    // التايمر بيبدأ مع أول خطوه اختيار، وبيمشي على كل خطوات اللعب.
+    useEffect(() => {
+        if (stage !== 'pick' || timeUp) return undefined;
+        const started = Date.now();
+        const id = window.setInterval(() => {
+            const left = GAME_SECONDS - (Date.now() - started) / 1000;
+            setTimeLeft(Math.max(0, left));
+            if (left <= 0) {
+                window.clearInterval(id);
+                setTimeUp(true);
+                playCry();
+            }
+        }, 100);
+        return () => window.clearInterval(id);
+    }, [stage, timeUp]);
+
+    const retry = () => {
+        setStage('pick');
+        setStep(0);
+        setPicks({});
+        setPopped([]);
+        setCard('');
+        setTimeLeft(GAME_SECONDS);
+        setTimeUp(false);
+    };
+
     const copyLink = async () => {
         try {
             await navigator.clipboard.writeText(gameUrl);
@@ -917,6 +987,8 @@ function GamePage() {
         setPopped([]);
         setCard('');
         setPlayerName('');
+        setTimeLeft(GAME_SECONDS);
+        setTimeUp(false);
     };
 
     const shareText = `مبروك المنزل يا ${cleanName}! بنيت بيتي في لعبة موبيليات المصطفى — اختار إنت كمان وابني بيتك: ${gameUrl}`;
@@ -964,6 +1036,11 @@ function GamePage() {
             )}
             {stage === 'pick' && (
                 <section className="store-game">
+                    <div className={`store-timer${timeLeft <= 3 ? ' store-timer-hot' : ''}`} aria-live="polite">
+                        <span className="store-timer-num">{arabicNum(Math.ceil(timeLeft))}</span>
+                        <span className="store-timer-lbl">ثانيه باقيه</span>
+                        <span className="store-timer-bar"><span style={{ width: `${Math.max(0, (timeLeft / GAME_SECONDS) * 100)}%` }} /></span>
+                    </div>
                     <div className="store-quiz-top">
                         <p className="store-quiz-step">{`خطوه ${arabicNum(step + 1)} من ${arabicNum(total)}`}</p>
                         <div className="store-quiz-bar"><span style={{ width: `${(step / total) * 100}%` }} /></div>
@@ -1045,6 +1122,29 @@ function GamePage() {
                     {card && <img className="store-quiz-card" src={card} alt="كارت بيتك" />}
                     <p className="store-quiz-text">كل مره تلعب فيها بتشوف موديلات مختلفه من شغلنا. اختار على ذوقك، وابعت اللعبه لصحابك يشوفوا هيبنوا بيتهم إزاي.</p>
                 </section>
+            )}
+            {timeUp && (
+                <div className="store-tears" role="dialog" aria-label="خلص الوقت">
+                    <div className="store-tears-drops" aria-hidden="true">
+                        {Array.from({ length: 14 }).map((_, i) => (
+                            <span
+                                key={i}
+                                style={{
+                                    left: `${3 + i * 7}%`,
+                                    animationDelay: `${(i % 7) * 0.16}s`,
+                                    animationDuration: `${1.1 + (i % 4) * 0.22}s`,
+                                }}
+                            />
+                        ))}
+                    </div>
+                    <div className="store-tears-box">
+                        <div className="store-tears-face" aria-hidden="true">😭</div>
+                        <p className="store-tears-title">خلص الوقت يا {cleanName || 'صاحبي'}!</p>
+                        <p className="store-tears-sub">كان عندك ١٠ ثواني تخلص اللعبه كلها. البيت لسه مستنيك، جرب تاني بسرعه.</p>
+                        <button type="button" className="store-btn store-btn-gold store-tears-btn" onClick={retry}>حاول تاني</button>
+                        <button type="button" className="store-btn store-tears-btn2" onClick={restart}>اغير الاسم</button>
+                    </div>
+                </div>
             )}
         </Shell>
     );
