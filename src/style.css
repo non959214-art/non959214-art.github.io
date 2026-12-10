@@ -703,7 +703,7 @@ body { background: #0d0d0f; }
 .store-quiz-line { color: var(--ink-2); font-size: 14px; }
 .store-quiz-card { width: 100%; border-radius: 18px; margin-top: 16px; border: 1px solid var(--line); }
 .store-quiz-share { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-.store-quiz-share .store-btn { width: 100%; justify-content: center; }
+.store-quiz-share .store-btn, .store-quiz-share .store-follow { width: 100%; justify-content: center; }
 .store-quiz-text { margin-top: 16px; color: var(--ink-2); font-size: 13.5px; line-height: 1.85; }
 .store-quiz-picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
 .store-quiz-pick {
@@ -1032,8 +1032,8 @@ body { background: #0d0d0f; }
     font-size: 14px; font-weight: 800; line-height: 1.75; color: var(--gold-bright);
 }
 
-/* متابعة صفحة الفيسبوك بعد تفقيع البالونات في لعبة الطريق */
-.road-fb {
+/* زرار متابعة صفحة الفيسبوك في شاشة فوز اللعبتين */
+.store-follow {
     display: flex; align-items: center; justify-content: center; gap: 8px;
     margin: 10px auto 2px; max-width: 330px; padding: 11px 16px; border-radius: 14px;
     font-size: 13.5px; font-weight: 800; line-height: 1.5; text-align: center; text-decoration: none;
@@ -1046,4 +1046,4 @@ body { background: #0d0d0f; }
     from { opacity: 0; transform: translateY(8px) scale(0.96); }
     to { opacity: 1; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .road-fb { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .store-follow { animation: none; } }

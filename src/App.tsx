@@ -1303,7 +1303,9 @@ function GamePage() {
                                 <a className="store-btn" href={fbShare} target="_blank" rel="noopener noreferrer">
                                     <IconFacebook size={17} /> شارك على فيسبوك
                                 </a>
-                                <button type="button" className="store-btn" onClick={copyLink}>{copied ? 'اتنسخ اللينك ✓' : 'انسخ لينك صفحتنا على فيسبوك'}</button>
+                                <a className="store-follow" href={store.facebook} target="_blank" rel="noopener noreferrer">
+                                    <IconFacebook size={17} /> تابعنا على الفيس كل يوم لعبه جديده
+                                </a>
                                 {card && (
                                     <a className="store-btn" href={card} download="بيتك-في-موبيليات-المصطفى.png">
                                         <IconDownload size={17} /> نزّل كارت بيتك
@@ -1870,11 +1872,6 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                         <p className="store-game-popline">
                             {allPopped ? 'مبروك عليك أثاثك 🎉' : `فرقع البالونات (${arabicNum(popped.length)} من ${arabicNum(balloonColors.length)})`}
                         </p>
-                        {allPopped && (
-                            <a className="road-fb" href={store.facebook} target="_blank" rel="noopener noreferrer">
-                                <IconFacebook size={17} /> ماتنساش تتابعنا على الفيسبوك
-                            </a>
-                        )}
                         <div className="store-quiz-share">
                             <a className="store-btn store-btn-gold" href={waShare} target="_blank" rel="noopener noreferrer">
                                 <IconWhatsApp size={17} /> ابعت اللعبه على واتساب
@@ -1883,7 +1880,9 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                             <a className="store-btn" href={fbShare} target="_blank" rel="noopener noreferrer">
                                 <IconFacebook size={17} /> شارك على فيسبوك
                             </a>
-                            <button type="button" className="store-btn" onClick={copyLink}>{copied ? 'اتنسخ اللينك ✓' : 'انسخ لينك صفحتنا على فيسبوك'}</button>
+                            <a className="store-follow" href={store.facebook} target="_blank" rel="noopener noreferrer">
+                                    <IconFacebook size={17} /> تابعنا على الفيس كل يوم لعبه جديده
+                                </a>
                             <button type="button" className="store-btn" onClick={retry}>العب تاني</button>
                         </div>
                     </section>
