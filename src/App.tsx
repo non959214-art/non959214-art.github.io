@@ -881,7 +881,7 @@ async function buildHouseCard(playerName: string, picks: GamePicks): Promise<str
 
     ctx.fillStyle = '#d4b87f';
     ctx.font = '700 32px Cairo, system-ui, sans-serif';
-    ctx.fillText(location.host, W / 2, 1244);
+    ctx.fillText(store.facebook.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), W / 2, 1244);
     ctx.fillStyle = 'rgba(236,236,238,.72)';
     ctx.font = '400 26px Cairo, system-ui, sans-serif';
     ctx.fillText('ابني بيتك إنت كمان وابعت اللعبه لصحابك', W / 2, 1296);
@@ -915,8 +915,8 @@ function GamePage() {
     const total = gameSteps.length;
     const cleanName = playerName.trim();
     const allPopped = popped.length >= balloonColors.length;
-    // أي مشاركة بتروح للصفحة الرئيسية، عشان الزائر يدخل المتجر ويلعب اللعبتين
-    const gameUrl = `${window.location.origin}/`;
+    // كل مشاركة بتودّي على صفحة الفيسبوك بتاعة المتجر، عشان المتابعة
+    const gameUrl = store.facebook;
 
     useEffect(() => {
         if (stage === 'name') inputRef.current?.focus();
@@ -1303,7 +1303,7 @@ function GamePage() {
                                 <a className="store-btn" href={fbShare} target="_blank" rel="noopener noreferrer">
                                     <IconFacebook size={17} /> شارك على فيسبوك
                                 </a>
-                                <button type="button" className="store-btn" onClick={copyLink}>{copied ? 'اتنسخ اللينك ✓' : 'انسخ لينك اللعبه'}</button>
+                                <button type="button" className="store-btn" onClick={copyLink}>{copied ? 'اتنسخ اللينك ✓' : 'انسخ لينك صفحتنا على فيسبوك'}</button>
                                 {card && (
                                     <a className="store-btn" href={card} download="بيتك-في-موبيليات-المصطفى.png">
                                         <IconDownload size={17} /> نزّل كارت بيتك
@@ -1575,7 +1575,8 @@ function RoadGame({ onClose }: { onClose: () => void }) {
     const builtRef = useRef('');
 
     const cleanName = name.trim();
-    const gameUrl = `${window.location.origin}/`;
+    // كل مشاركة بتودّي على صفحة الفيسبوك بتاعة المتجر، عشان المتابعة
+    const gameUrl = store.facebook;
     const allPopped = popped.length >= balloonColors.length;
 
     useEffect(() => {
@@ -1882,7 +1883,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                             <a className="store-btn" href={fbShare} target="_blank" rel="noopener noreferrer">
                                 <IconFacebook size={17} /> شارك على فيسبوك
                             </a>
-                            <button type="button" className="store-btn" onClick={copyLink}>{copied ? 'اتنسخ اللينك ✓' : 'انسخ لينك اللعبه'}</button>
+                            <button type="button" className="store-btn" onClick={copyLink}>{copied ? 'اتنسخ اللينك ✓' : 'انسخ لينك صفحتنا على فيسبوك'}</button>
                             <button type="button" className="store-btn" onClick={retry}>العب تاني</button>
                         </div>
                     </section>
