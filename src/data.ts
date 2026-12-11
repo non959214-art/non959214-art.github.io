@@ -327,6 +327,10 @@ export type Product = {
     priceLabel: string;
     priceShort: string;
     priceNote: string;
+    // عرض اليوم: السعر قبل الخصم وبعده (أرقام). بيتعرض بس لما الاتنين يكونوا موجودين على نفس الموديل،
+    // وساعتها بلوك «عرض اليوم» في الرئيسية بياخد مكانه. عشان العرض يتشال: امسح الرقمين.
+    offerOldPrice?: number;
+    offerNewPrice?: number;
     badge: string;
     image: string;
     photos: string[];

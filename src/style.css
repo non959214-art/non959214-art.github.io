@@ -140,6 +140,28 @@ body { background: #0d0d0f; }
 .store-featured-grid { grid-template-columns: 1fr 1fr; }
 .store-offer-grid { grid-template-columns: 1fr 1fr; }
 .store-best-grid { grid-template-columns: 1fr 1fr; }
+/* بلوك عرض اليوم: موديل واحد بسعره قبل وبعد الخصم */
+.store-offer-card {
+    display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line);
+    border-radius: 22px; overflow: hidden; background: var(--card); color: var(--ink); text-decoration: none;
+}
+.store-offer-media { position: relative; aspect-ratio: 4 / 5; background: #26262a; }
+.store-offer-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.store-offer-flag {
+    position: absolute; inset-inline-start: 10px; top: 10px; padding: 4px 10px; border-radius: 999px;
+    background: var(--gold-bright); color: #1a1509; font-size: 13px; font-weight: 700;
+}
+.store-offer-body { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 16px; }
+.store-offer-name { margin: 0; font-size: 17px; }
+.store-offer-code { margin: 0; font-size: 12.5px; letter-spacing: 0.04em; color: var(--gold); }
+.store-offer-prices { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 0; flex-wrap: wrap; }
+.store-offer-old { font-size: 15px; color: #9a9a9a; text-decoration: line-through; }
+.store-offer-new { font-size: 22px; font-weight: 800; color: var(--gold-bright); }
+.store-offer-cta { margin-top: 6px; font-size: 13.5px; opacity: 0.85; }
+@media (max-width: 767px) {
+    .store-offer-card { grid-template-columns: 1fr; }
+    .store-offer-media { aspect-ratio: 16 / 10; }
+}
 .store-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
 .store-card-media { position: relative; aspect-ratio: 4 / 3; background: #26262a; overflow: hidden; }
 /* الصورة بتتقفل جوّه الكارت: من غير كده الصورة الطولية بتكبّر الكارت، وكروت الصف الواحد بتطلع بارتفاعات مختلفة */

@@ -3,7 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-ro
 const logo = '/photos/logo.webp';
 const mapImg = '/photos/map-minya.jpg';
 const phHero = '/photos/hero-living-room.jpg';
-import { categories, categoryCoverForDay, homeRowsForDay, mapDirectionsUrl, orderedCategories, products, store, storeDayNumber, type Category, type Product } from './data';
+import { categories, categoryCoverForDay, homeRowsForDay, mapDirectionsUrl, money, orderedCategories, products, store, storeDayNumber, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
 
 /* ---------- icons ---------- */
@@ -301,6 +301,48 @@ function useIsMobile() {
     return isMobile;
 }
 
+/* ---------- عرض اليوم ---------- */
+// بلوك الخصم في الرئيسية: بيظهر بس لما موديل واحد يكون عليه offerOldPrice و offerNewPrice في products.json.
+function OfferBanner({ product }: { product: Product }) {
+    const codeMatch = product.name.match(/MOS\s*\d+[A-Z]?/i);
+    const code = (codeMatch ? codeMatch[0] : product.id).replace(/\s+/g, '').toUpperCase();
+    const name = product.name
+        .replace(codeMatch ? codeMatch[0] : '\u0000', '')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/\s*—\s*$/, '')
+        .replace(/^—\s*/, '')
+        .trim() || product.name;
+    const before = product.offerOldPrice || 0;
+    const after = product.offerNewPrice || 0;
+    const pct = before > 0 && after > 0 ? Math.round((1 - after / before) * 100) : 0;
+    return (
+        <section className="store-sec store-sec-focus">
+            <div className="store-sec-head">
+                <div>
+                    <p className="store-eyebrow">اليوم فقط</p>
+                    <h2 className="store-sec-title">عرض اليوم · خصم {arabicNum(pct)}٪</h2>
+                    <p className="store-sec-sub">العرض لين آخر اليوم، وبعد كده السعر يرجع زي ما كان</p>
+                </div>
+            </div>
+            <Link to={`/product/${product.id}`} className="store-offer-card">
+                <div className="store-offer-media">
+                    <img src={product.image} alt={name} loading="lazy" />
+                    <span className="store-offer-flag">خصم {arabicNum(pct)}٪</span>
+                </div>
+                <div className="store-offer-body">
+                    <h3 className="store-offer-name">{name}</h3>
+                    <p className="store-offer-code" dir="ltr">{code}</p>
+                    <p className="store-offer-prices">
+                        <span className="store-offer-old">{arabicNum(money(before))}</span>
+                        <span className="store-offer-new">{arabicNum(money(after))}</span>
+                    </p>
+                    <span className="store-offer-cta">شوف الموديل ←</span>
+                </div>
+            </Link>
+        </section>
+    );
+}
+
 function Home() {
     // كل صفوف اليوم بتتحسب مرة واحدة، وبعضها ما بيتكررش فيها موديل.
     const rows = useMemo(() => homeRowsForDay(storeDayNumber()), []);
@@ -321,6 +363,11 @@ function Home() {
     // عدد كروت صف اليوم: ٣ على الموبايل (زي الشبكة ٣ في الصف) و٤ على الديسكتوب، عشان مايفضلش كارت لوحده في صف تاني.
     const featuredToday = isMobile ? rows.featured.slice(0, 3) : rows.featured;
     const offerToday = rows.offer;
+    // موديل عليه عرض اليوم (سعر قبل وبعد) — لو مفيش، بلوك العرض القديم بيفضل زي ما هو
+    const offerProduct = useMemo(
+        () => products.find((p) => typeof p.offerOldPrice === 'number' && typeof p.offerNewPrice === 'number'),
+        [],
+    );
     const bestToday = isMobile ? rows.best.slice(0, 3) : rows.best;
     return (
         <Shell>
@@ -397,18 +444,22 @@ function Home() {
                 </div>
             </section>
 
-            <section className="store-sec store-sec-focus">
-                <div className="store-sec-head">
-                    <div>
-                        <p className="store-eyebrow">اليوم فقط</p>
-                        <h2 className="store-sec-title">عرض اليوم</h2>
-                        <p className="store-sec-sub">موديلين مختارين لليوم، وبكرة غيرهم</p>
+            {offerProduct ? (
+                <OfferBanner product={offerProduct} />
+            ) : (
+                <section className="store-sec store-sec-focus">
+                    <div className="store-sec-head">
+                        <div>
+                            <p className="store-eyebrow">اليوم فقط</p>
+                            <h2 className="store-sec-title">عرض اليوم</h2>
+                            <p className="store-sec-sub">موديلين مختارين لليوم، وبكرة غيرهم</p>
+                        </div>
                     </div>
-                </div>
-                <div className="store-grid store-offer-grid">
-                    {offerToday.map((p) => <ProductCard key={p.id} product={p} badgeSlot />)}
-                </div>
-            </section>
+                    <div className="store-grid store-offer-grid">
+                        {offerToday.map((p) => <ProductCard key={p.id} product={p} badgeSlot />)}
+                    </div>
+                </section>
+            )}
 
             {bestToday.length > 0 && (
                 <section className="store-sec store-sec-focus">
