@@ -11519,6 +11519,219 @@
    "clip": "",
    "colors": [],
    "long": "غرفة اطفال من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+  },
+  {
+   "id": "mos-1150",
+   "name": "صالون كريمي بخشب بني MOS1150",
+   "categoryId": "730",
+   "short": "كنبتين كريمي بخشب بني وكراسي من نفس الطقم",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/salon/a82.jpg",
+   "photos": [
+    "/photos/salon/a82.jpg"
+   ],
+   "clip": "/photos/clips/a82.mp4",
+   "preview": "/photos/clips/a82.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [],
+   "long": "صالون من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "كنبتين كريمي بخشب بني وكراسي"
+  },
+  {
+   "id": "mos-1151",
+   "name": "صالون بيج بكراسي خشب MOS1151",
+   "categoryId": "730",
+   "short": "كنبتين بيج وكرسيين بخشب بني ومسند مريح",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/salon/a83.jpg",
+   "photos": [
+    "/photos/salon/a83.jpg"
+   ],
+   "clip": "",
+   "fit": "cover",
+   "colors": [],
+   "long": "صالون من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "كنبتين بيج وكرسيين بخشب بني"
+  },
+  {
+   "id": "mos-1152",
+   "name": "صالون رمادي بكرسي كريمي MOS1152",
+   "categoryId": "730",
+   "short": "كنبة رمادي وكرسي كريمي بخشب بني",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/salon/a84.jpg",
+   "photos": [
+    "/photos/salon/a84.jpg"
+   ],
+   "clip": "",
+   "fit": "cover",
+   "colors": [],
+   "long": "صالون من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "كنبة رمادي وكرسي كريمي بخشب بني"
+  },
+  {
+   "id": "mos-1153",
+   "name": "كرسي رمادي بخشب MOS1153",
+   "categoryId": "730",
+   "short": "كرسي رمادي قماش بخشب بني وظهر مريح",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/salon/a85.jpg",
+   "photos": [
+    "/photos/salon/a85.jpg"
+   ],
+   "clip": "",
+   "fit": "cover",
+   "colors": [],
+   "long": "صالون من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "كرسي رمادي قماش بخشب بني"
+  },
+  {
+   "id": "mos-1154",
+   "name": "صالون بيج بكنبتين MOS1154",
+   "categoryId": "730",
+   "short": "كنبتين بيج قماش وكراسي بخشب بني",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/salon/a86.jpg",
+   "photos": [
+    "/photos/salon/a86.jpg"
+   ],
+   "clip": "",
+   "fit": "cover",
+   "colors": [],
+   "long": "صالون من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "كنبتين بيج قماش وكراسي بخشب بني"
+  },
+  {
+   "id": "mos-1155",
+   "name": "سفرة بني غامق بكراسي كريمي MOS1155",
+   "categoryId": "721",
+   "short": "طرابيزة بني غامق بنهايات مدورة وكراسي كريمي بأرجل سودا",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d49.jpg",
+   "photos": [
+    "/photos/dining/d49.jpg"
+   ],
+   "clip": "/photos/clips/d49.mp4",
+   "preview": "/photos/clips/d49.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "طرابيزة بني غامق وكراسي كريمي بأرجل سودا"
+  },
+  {
+   "id": "mos-1156",
+   "name": "سفرة خشب بني بسطح طبيعي MOS1156",
+   "categoryId": "721",
+   "short": "طرابيزة خشب بني بسطح طبيعي وقاعدة منحنية وكراسي كريمي",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/dining/d50.jpg",
+   "photos": [
+    "/photos/dining/d50.jpg"
+   ],
+   "clip": "",
+   "fit": "cover",
+   "colors": [],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "طرابيزة خشب بني بسطح طبيعي وكراسي كريمي"
+  },
+  {
+   "id": "mos-1157",
+   "name": "سفرة خشب بني بكراسي أخضر MOS1157",
+   "categoryId": "721",
+   "short": "طرابيزة خشب بني بقاعدة متقاطعة وكراسي أخضر",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/dining/d51.jpg",
+   "photos": [
+    "/photos/dining/d51.jpg"
+   ],
+   "clip": "",
+   "fit": "cover",
+   "colors": [],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "طرابيزة خشب بني بقاعدة متقاطعة وكراسي أخضر"
+  },
+  {
+   "id": "mos-1158",
+   "name": "سفرة رخام بيج بكراسي أخضر MOS1158",
+   "categoryId": "721",
+   "short": "طرابيزة رخام بيج بشكل بيضاوي وكراسي أخضر بخشب",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/dining/d52.jpg",
+   "photos": [
+    "/photos/dining/d52.jpg"
+   ],
+   "clip": "",
+   "fit": "cover",
+   "colors": [],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "طرابيزة رخام بيج بيضاوية وكراسي أخضر"
+  },
+  {
+   "id": "mos-1159",
+   "name": "سفرة زجاج أسود بكراسي كريمي MOS1159",
+   "categoryId": "721",
+   "short": "طرابيزة زجاج أسود بشكل بيضاوي وكراسي كريمي قماش",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/dining/d53.jpg",
+   "photos": [
+    "/photos/dining/d53.jpg"
+   ],
+   "clip": "",
+   "fit": "cover",
+   "colors": [],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "طرابيزة زجاج أسود بيضاوية وكراسي كريمي"
+  },
+  {
+   "id": "mos-1160",
+   "name": "سفرة بني غامق بكراسي كريمي خشب MOS1160",
+   "categoryId": "721",
+   "short": "طرابيزة بني غامق وكراسي كريمي بأرجل خشب",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/dining/d54.jpg",
+   "photos": [
+    "/photos/dining/d54.jpg"
+   ],
+   "clip": "",
+   "fit": "cover",
+   "colors": [],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "طرابيزة بني غامق وكراسي كريمي بأرجل خشب"
   }
  ]
 }
