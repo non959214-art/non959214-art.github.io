@@ -663,6 +663,20 @@ export const firstOfCategoryForDay = (day: number): Set<string> => {
     return first;
 };
 
+// «منتجات مميزة»: بتتختار لوحدها كل يوم من الكتالوج كله بنفس بذرة التاريخ بتوقيت القاهرة،
+// فالأربعة بيفضلوا زي ما هم طول اليوم وبيتغيروا بعد نص الليل. بنستبعد أول موديل في كل قسم.
+export const featuredForDay = (day: number, avoid: Set<string> = new Set()): Product[] => {
+    const rand = mulberry32(hash32(`featured-${day}`));
+    const pool = products.filter((p) => !avoid.has(p.id));
+    for (let i = pool.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = pool[i];
+        pool[i] = pool[j];
+        pool[j] = tmp;
+    }
+    return pool;
+};
+
 // ترتيب تاني لنفس الكتالوج، مزحزح، فصفوف اليوم ما بتاخدش نفس الموديلات.
 const offerDeck: Product[] = (() => {
     const shift = Math.floor(featuredDeck.length / 3);
@@ -699,9 +713,9 @@ const BEST_ROW_SIZE = 4;
 
 export const homeRowsForDay = (day: number, pool: string[] = bestSellerPool, avoid: Set<string> = new Set()): HomeRows => {
     const taken = new Set<string>();
-    const featured = featuredDeck.length
-        ? takeRow(featuredDeck, 4, rowStart(day, featuredDeck.length, 4, 11), taken)
-        : [];
+    // الأربعة المميزين: اختيار يومي من الكتالوج كله، من غير أول موديل في أي قسم
+    const featured = featuredForDay(day, avoid).slice(0, 4);
+    featured.forEach((p) => taken.add(p.id));
     // عرض اليوم بيتجنّب أول موديل في كل قسم في ترتيب النهارده، عشان ما يبانش في مكانين
     const offerPool = offerDeck.filter((p) => !avoid.has(p.id));
     const offer = offerPool.length
