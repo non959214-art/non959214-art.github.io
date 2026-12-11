@@ -580,7 +580,6 @@ function ProductPage({ product }: { product: Product }) {
         '',
         'عدد الموديلات: 1 — إجمالي القطع: 1',
         'ممكن أعرف المتاح منه والتوصيل؟',
-        '(أي سؤال تاني هكتبه هنا قبل ما أبعت)',
     ].join('\n'))}`;
     const [copied, setCopied] = useState(false);
     useEffect(() => {
