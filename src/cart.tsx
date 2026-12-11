@@ -89,7 +89,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             ...rows,
             '',
             `عدد الموديلات: ${items.length} — إجمالي القطع: ${count}`,
-            'ممكن أعرف المتاح منها والتوصيل؟',
+            'ممكن أعرف المتاح منها وكام السعر وتكلفة التوصيل؟',
         ].join('\n');
     }, [items, count]);
 

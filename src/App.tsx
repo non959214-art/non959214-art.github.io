@@ -579,7 +579,7 @@ function ProductPage({ product }: { product: Product }) {
         `1) ${pdpName} — الكود: ${pdpCode} — الكمية: 1`,
         '',
         'عدد الموديلات: 1 — إجمالي القطع: 1',
-        'ممكن أعرف المتاح منه والتوصيل؟',
+        'ممكن أعرف المتاح منه وكام السعر وتكلفة التوصيل؟',
     ].join('\n'))}`;
     const [copied, setCopied] = useState(false);
     useEffect(() => {
