@@ -4,11 +4,18 @@ media:
   input: docs/photos
   output: /photos
 
+# merge: true = بنكتب الحقول اللي في الفورم بس، وأي مفتاح تاني في الملف بيفضل زي ما هو.
+# من غير السطر ده Pages CMS بيشيل أي مفتاح مش موصوف تحت (فيديوهات، ألوان، إلخ).
+settings:
+  content:
+    merge: true
+
 content:
   - name: products
     label: المنتجات
     type: file
     path: docs/products.json
+    format: json
     fields:
       - name: products
         label: موديلات المتجر
@@ -26,7 +33,10 @@ content:
             label: كود الموديل
             type: string
             required: true
-            description: 'بالإنجليزي من غير مسافات، مثال: MOS134 — الكود بيظهر في لينك الموديل ولازم يكون مختلف عن كل الموديلات'
+            pattern:
+              regex: '^mos-\d+$'
+              message: 'لازم يبقى بالشكل ده بالظبط: mos-1047 — حروف mos- صغيرة وبعدها أرقام'
+            description: 'الكود بيظهر في لينك الموديل ولازم يكون مختلف عن كل الموديلات'
           - name: categoryId
             label: القسم
             type: select
@@ -49,17 +59,70 @@ content:
                   label: وحدات تخزين
                 - value: '728'
                   label: مكتب
+                - value: '729'
+                  label: ديكورات خشبية
+                - value: '730'
+                  label: صالون
           - name: image
             label: صورة الموديل
             type: image
             required: true
+          - name: photos
+            label: صور تانية لنفس الموديل
+            type: image
+            list: true
+            description: 'اختياري — لو الموديل ليه أكتر من صورة. سيبيه فاضي لو صورة واحدة'
           - name: short
             label: وصف قصير
             type: text
             description: 'سطر أو سطرين بيظهروا تحت اسم الموديل'
+          - name: pdpShort
+            label: وصف صفحة الموديل (سطر واحد)
+            type: string
+            description: 'اختياري — سطر واحد قصير بيظهر في صفحة الموديل تحت الاسم'
           - name: long
             label: وصف كامل
             type: text
+          - name: colors
+            label: الألوان المتاحة
+            type: object
+            list: true
+            description: 'اختياري — كل لون باسمه وكوده'
+            fields:
+              - name: name
+                label: اسم اللون
+                type: string
+              - name: hex
+                label: كود اللون
+                type: string
+                pattern:
+                  regex: '^#[0-9a-fA-F]{6}$'
+                  message: 'اكتبي كود اللون بالشكل ده: #cbb79a'
+          - name: clip
+            label: فيديو الموديل
+            type: string
+            description: 'اختياري — مسار الفيديو زي /photos/clips/k67.mp4'
+          - name: preview
+            label: فيديو المعاينة على الكارت
+            type: string
+            description: 'اختياري — مسار فيديو قصير بيشتغل على الكارت'
+          - name: videoItem
+            label: موديل بفيديو (إطار طويل)
+            type: boolean
+            description: 'اختياري — فعّليها لو الفيديو هو الأساس في الموديل'
+          - name: clipAspect
+            label: نسبة إطار الفيديو
+            type: string
+            description: 'اختياري — متقدم، مثال: 2 / 3'
+          - name: fit
+            label: طريقة عرض الصورة
+            type: select
+            options:
+              values:
+                - value: cover
+                  label: تغطية (الافتراضي)
+                - value: contain
+                  label: الصورة كاملة
           - name: badge
             label: شارة صغيرة
             type: string
