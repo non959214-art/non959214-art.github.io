@@ -280,9 +280,31 @@ function ProductCard({ product, action = 'اختر الخيارات', badgeSlot 
 
 /* ---------- home ---------- */
 
+// شاشة الموبايل بتتغير معاها أعداد صفوف اليوم (٣ في الصف على الموبايل، ٤ على الديسكتوب).
+function useIsMobile() {
+    const query = '(max-width: 767px)';
+    const [isMobile, setIsMobile] = useState(
+        () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(query).matches,
+    );
+    useEffect(() => {
+        if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+        const mq = window.matchMedia(query);
+        const onChange = () => setIsMobile(mq.matches);
+        onChange();
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+        else mq.addListener(onChange);
+        return () => {
+            if (mq.removeEventListener) mq.removeEventListener('change', onChange);
+            else mq.removeListener(onChange);
+        };
+    }, []);
+    return isMobile;
+}
+
 function Home() {
     // كل صفوف اليوم بتتحسب مرة واحدة، وبعضها ما بيتكررش فيها موديل.
     const rows = useMemo(() => homeRowsForDay(storeDayNumber()), []);
+    const isMobile = useIsMobile();
     // لعبة الطريق: قسم في آخر الصفحة الرئيسية، وبتتفتح كمان من لينك المشاركه ?game=road
     const [roadOpen, setRoadOpen] = useState(false);
     useEffect(() => {
@@ -296,9 +318,10 @@ function Home() {
         }, 1300);
         return () => window.clearTimeout(id);
     }, []);
-    const featuredToday = rows.featured;
+    // عدد كروت صف اليوم: ٣ على الموبايل (زي الشبكة ٣ في الصف) و٤ على الديسكتوب، عشان مايفضلش كارت لوحده في صف تاني.
+    const featuredToday = isMobile ? rows.featured.slice(0, 3) : rows.featured;
     const offerToday = rows.offer;
-    const bestToday = rows.best;
+    const bestToday = isMobile ? rows.best.slice(0, 3) : rows.best;
     return (
         <Shell>
             <section className="store-hero">
@@ -363,7 +386,7 @@ function Home() {
                     <div>
                         <p className="store-eyebrow">مختارات</p>
                         <h2 className="store-sec-title">منتجات مميزة</h2>
-                        <p className="store-sec-sub">٤ موديلات مختارة، بتتغير كل يوم</p>
+                        <p className="store-sec-sub">{`${arabicNum(featuredToday.length)} موديلات مختارة، بتتغير كل يوم`}</p>
                     </div>
                 </div>
                 <div className="store-sec-tools">
