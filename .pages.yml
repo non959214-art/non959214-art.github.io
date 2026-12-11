@@ -16,6 +16,11 @@ content:
     type: file
     path: docs/products.json
     format: json
+    # الإضافة والتعديل مفتوحين، والحذف مقفول: مفيش حذف لملف المنتجات ولا تغيير اسمه من اللوحة
+    operations:
+      create: true
+      rename: false
+      delete: false
     fields:
       - name: products
         label: موديلات المتجر
