@@ -702,6 +702,16 @@ body { background: #0d0d0f; }
     .store-codeband-title { font-size: 17px; }
     .store-codeband-sub { font-size: 13.5px; }
 }
+/* على الموبايل: شريط «بحث بالكود» أصغر (أيقونة وخط ومساحة أقل) عشان ياخد مكان أقل فوق المنتجات */
+@media (max-width: 767px) {
+    .store-codeband-sec { margin-top: 10px; }
+    .store-codeband { padding: 9px 11px; gap: 9px; border-radius: 14px; }
+    .store-codeband-icon { width: 30px; height: 30px; border-radius: 9px; }
+    .store-codeband-icon svg { width: 15px; height: 15px; }
+    .store-codeband-title { font-size: 13.5px; }
+    .store-codeband-sub { font-size: 11px; line-height: 1.45; }
+    .store-codeband-go { font-size: 15px; }
+}
 
 /* ---------- لعبة ذوقك إيه؟ ---------- */
 .store-gameband-sec { padding-top: 8px; }
