@@ -10111,6 +10111,138 @@
    ],
    "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
    "pdpShort": "سفرة كريمي بسطح لامع وكراسي مبطّنة"
+  },
+  {
+   "id": "mos-1072",
+   "name": "سفرة بيج بكراسي بظهر منحوت",
+   "categoryId": "721",
+   "short": "طرابيزة بيج وكراسي مبطّنة بظهر منحوت وقوائم ذهبية",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d44.jpg",
+   "photos": [
+    "/photos/dining/d44.jpg"
+   ],
+   "clip": "/photos/clips/d44.mp4",
+   "preview": "/photos/clips/d44.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة بيج بكراسي مبطّنة بظهر منحوت"
+  },
+  {
+   "id": "mos-1073",
+   "name": "سفرة رخام بقوائم هندسية ذهبي",
+   "categoryId": "721",
+   "short": "طرابيزة رخام أبيض بقوائم هندسية ذهبية وكراسي كريمي",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d45.jpg",
+   "photos": [
+    "/photos/dining/d45.jpg"
+   ],
+   "clip": "/photos/clips/d45.mp4",
+   "preview": "/photos/clips/d45.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "أبيض",
+     "hex": "#f2f1ee"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    },
+    {
+     "name": "كريمي",
+     "hex": "#ece3d4"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة رخام بقوائم هندسية ذهبية"
+  },
+  {
+   "id": "mos-1074",
+   "name": "سفرة بني غامق بكراسي بيج وكونسول بمرآة",
+   "categoryId": "721",
+   "short": "طرابيزة بني غامق بكراسي بيج مبطّنة، ووحدة كونسول بمرآة وقوائم ذهبية",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d46.jpg",
+   "photos": [
+    "/photos/dining/d46.jpg"
+   ],
+   "clip": "/photos/clips/d46.mp4",
+   "preview": "/photos/clips/d46.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "بني غامق",
+     "hex": "#3f2f24"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة بني غامق بكراسي بيج وكونسول بمرآة"
+  },
+  {
+   "id": "mos-1075",
+   "name": "سفرة بني غامق كلاسيك بكراسي مبطّنة",
+   "categoryId": "721",
+   "short": "طرابيزة بني غامق بنقشة كلاسيك وكراسي مبطّنة بتفاصيل ذهبية",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d47.jpg",
+   "photos": [
+    "/photos/dining/d47.jpg"
+   ],
+   "clip": "/photos/clips/d47.mp4",
+   "preview": "/photos/clips/d47.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "بني غامق",
+     "hex": "#4a3527"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة بني غامق كلاسيك بكراسي مبطّنة"
   }
  ]
 }
