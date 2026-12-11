@@ -503,6 +503,38 @@ function ProductPage({ product }: { product: Product }) {
     const shots = product.photos && product.photos.length > 1 ? product.photos : [product.image];
     const [shot, setShot] = useState(product.image);
     useEffect(() => { setShot(product.image); }, [product.id, product.image]);
+    // الكود بيطلع من الاسم عشان يبان لوحده تحت السطر القصير: الاسم فوق، وبعده وصف في سطر، وبعده الكود
+    const codeMatch = product.name.match(/MOS\s*\d+[A-Z]?/i);
+    const pdpCode = (codeMatch ? codeMatch[0] : product.id).replace(/\s+/g, '').toUpperCase();
+    const pdpName = product.name
+        .replace(codeMatch ? codeMatch[0] : '\u0000', '')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/\s*—\s*$/, '')
+        .replace(/^—\s*/, '')
+        .trim() || product.name;
+    const [copied, setCopied] = useState(false);
+    useEffect(() => {
+        if (!copied) return undefined;
+        const id = window.setTimeout(() => setCopied(false), 1800);
+        return () => window.clearTimeout(id);
+    }, [copied]);
+    // زرار النسخ بينسخ الكود لوحده، من غير أي كلام أو مسافات
+    const copyCode = async () => {
+        try {
+            await navigator.clipboard.writeText(pdpCode);
+        } catch {
+            const ta = document.createElement('textarea');
+            ta.value = pdpCode;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch { /* المتصفح رافض النسخ */ }
+            ta.remove();
+        }
+        setCopied(true);
+    };
     const sameCat = products.filter((p) => p.id !== product.id && p.categoryId === product.categoryId);
     const others = [...sameCat, ...products.filter((p) => p.id !== product.id && p.categoryId !== product.categoryId)].slice(0, 6);
     return (
@@ -544,8 +576,17 @@ function ProductPage({ product }: { product: Product }) {
                     />
                 </section> : null}
 
-                <h1 className="pdp-title">{product.name}</h1>
-                <p className="pdp-short">{product.short}</p>
+                <h1 className="pdp-title">{pdpName}</h1>
+                <p className="pdp-short">{product.pdpShort || product.short}</p>
+                <div className="pdp-code-row">
+                    <span className="pdp-code" dir="ltr">{pdpCode}</span>
+                    <button
+                        type="button"
+                        className={`pdp-copy${copied ? ' is-done' : ''}`}
+                        onClick={copyCode}
+                        aria-label={copied ? 'تم نسخ الكود' : `نسخ كود ${pdpCode}`}
+                    >{copied ? 'تم النسخ' : 'نسخ'}</button>
+                </div>
                 {product.priceLabel && <p className="pdp-price pdp-price-range">{product.priceLabel}</p>}
                 {product.priceNote && <p className="pdp-price-note">{product.priceNote}</p>}
                 <a className="pdp-cta" href="#order"><IconBolt size={18} /> اطلب دلوقتي</a>

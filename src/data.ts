@@ -320,6 +320,8 @@ export type Product = {
     name: string;
     categoryId: string;
     short: string;
+    // pdpShort: نسخة أقصر من الوصف بتدخل في سطر واحد على صفحة المنتج (الكارت بياخد short زي ما هو)
+    pdpShort?: string;
     priceLabel: string;
     priceShort: string;
     priceNote: string;

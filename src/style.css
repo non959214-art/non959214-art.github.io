@@ -350,6 +350,17 @@ body { background: #0d0d0f; }
     text-align: center; margin-top: 10px; line-height: 1.25;
 }
 .pdp-short { color: var(--ink-2); font-size: 13.5px; text-align: center; margin-top: 6px; }
+/* الكود لوحده تحت السطر القصير، وجنبه زرار نسخ صغير */
+.pdp-code-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+.pdp-code { direction: ltr; font-size: 12.5px; font-weight: 600; letter-spacing: 1px; color: var(--ink-2); }
+.pdp-copy {
+    font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1;
+    min-height: 40px; min-width: 60px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent; color: var(--ink-2);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.pdp-copy.is-done { border-color: var(--gold); color: var(--gold-bright); }
+
 .pdp-price { text-align: center; margin-top: 14px; font-size: 30px; font-weight: 700; color: var(--gold-bright); line-height: 1.2; }
 .pdp-price s { color: var(--ink-2); font-size: 16px; font-weight: 400; margin-inline-start: 8px; }
 .pdp-price-note { text-align: center; font-size: 12.5px; color: var(--ink-2); margin-top: 6px; }
