@@ -26,7 +26,17 @@ The site fetches `/products.json` when it loads and renders whatever is in it, s
 { "products": [ { "id": "mos-100", "name": "مطبخ MOS100", "categoryId": "720", "image": "/photos/kitchen/k01.jpg", ... } ] }
 ```
 
-`categoryId` is one of `720` مطبخ, `721` سفره, `722` نوم, `723` نوم اطفال, `724` ركنه, `725` انتريه, `727` وحدات تخزين, `728` مكتب. `clip` is optional; leave it out and the product page simply has no video.
+`categoryId` is one of `720` مطبخ, `721` سفره, `722` نوم, `723` نوم اطفال, `724` ركنه, `725` انتريه, `727` وحدات تخزين, `728` مكتب, `729` ديكورات خشبية, `730` صالون. `clip` is optional; leave it out and the product page simply has no video.
+
+## Videos
+
+Every video that comes from the shop owner is published **without audio** — no music, no sound, ever. Strip the audio before the file goes anywhere near `docs/photos/`:
+
+```
+ffmpeg -i in.mp4 -c:v copy -an out.mp4      # lossless, keeps the video stream untouched
+```
+
+The still-image clips made by `make-clips.sh` are silent by construction (`-an`). Check any new file with `ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 file.mp4` — empty output means it is silent.
 
 ## Build
 
