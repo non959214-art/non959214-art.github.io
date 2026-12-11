@@ -9419,6 +9419,220 @@
    "colors": [],
    "long": "صالون من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
    "pdpShort": "كنبة وكرسيين رمادي بظهر منحني وطرابيزة رخام"
+  },
+  {
+   "id": "mos-1050",
+   "name": "غرفة نوم كريمي بظهر مبطّن وقوائم ذهبي MOS1050",
+   "categoryId": "722",
+   "short": "سرير كريمي بظهر مبطّن وقوائم ذهبية، مقعد بأدراج عند رجل السرير وتسريحة بمرآة",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/bedroom/b27.jpg",
+   "photos": [
+    "/photos/bedroom/b27.jpg"
+   ],
+   "clip": "/photos/clips/b27.mp4",
+   "preview": "/photos/clips/b27.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "كريمي",
+     "hex": "#e3d5bb"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    },
+    {
+     "name": "أبيض",
+     "hex": "#f2f1ee"
+    }
+   ],
+   "long": "غرفة نوم من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سرير كريمي بظهر مبطّن وقوائم ذهبية وتسريحة بمرآة"
+  },
+  {
+   "id": "mos-1051",
+   "name": "غرفة نوم رمادي غامق بظهر مبطّن وخطوط ذهبي MOS1051",
+   "categoryId": "722",
+   "short": "سرير رمادي غامق بظهر مبطّن وخطوط ذهبي، دولاب بأبواب مرايا وتسريحة بمرآة دائرية",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/bedroom/b28.jpg",
+   "photos": [
+    "/photos/bedroom/b28.jpg"
+   ],
+   "clip": "/photos/clips/b28.mp4",
+   "preview": "/photos/clips/b28.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "رمادي غامق",
+     "hex": "#4a4a4d"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "غرفة نوم من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سرير رمادي غامق بظهر مبطّن وخطوط ذهبي ودولاب بأبواب مرايا"
+  },
+  {
+   "id": "mos-1052",
+   "name": "غرفة نوم توبي بظهر منحني MOS1052",
+   "categoryId": "722",
+   "short": "سرير بظهر منحني مبطّن بلون توبي، مقعد معدني وتسريحة بمرآة مقوسة",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/bedroom/b29.jpg",
+   "photos": [
+    "/photos/bedroom/b29.jpg"
+   ],
+   "clip": "/photos/clips/b29.mp4",
+   "preview": "/photos/clips/b29.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "توبي",
+     "hex": "#8d7f74"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    }
+   ],
+   "long": "غرفة نوم من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سرير بظهر منحني مبطّن بلون توبي وتسريحة بمرآة مقوسة"
+  },
+  {
+   "id": "mos-1053",
+   "name": "غرفة نوم بيج بظهر مبطّن ومرآة مقوسة MOS1053",
+   "categoryId": "722",
+   "short": "سرير بيج بظهر مبطّن، تسريحة بمرآة مقوسة ودولاب بأبواب مرايا",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/bedroom/b30.jpg",
+   "photos": [
+    "/photos/bedroom/b30.jpg"
+   ],
+   "clip": "/photos/clips/b30.mp4",
+   "preview": "/photos/clips/b30.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "بيج",
+     "hex": "#d8c9b4"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "غرفة نوم من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سرير بيج بظهر مبطّن وتسريحة بمرآة مقوسة"
+  },
+  {
+   "id": "mos-1054",
+   "name": "غرفة نوم رمادي بظهر ذهبي منحني MOS1054",
+   "categoryId": "722",
+   "short": "سرير رمادي بظهر عليه حروف ذهبية منحنية، مقعد ووحدة أدراج بمرايا",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/bedroom/b31.jpg",
+   "photos": [
+    "/photos/bedroom/b31.jpg"
+   ],
+   "clip": "/photos/clips/b31.mp4",
+   "preview": "/photos/clips/b31.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "رمادي",
+     "hex": "#9b9a9c"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "غرفة نوم من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سرير رمادي بظهر عليه حروف ذهبية ووحدة أدراج بمرايا"
+  },
+  {
+   "id": "mos-1055",
+   "name": "غرفة نوم بيج بظهر بخطوط رأسية MOS1055",
+   "categoryId": "722",
+   "short": "سرير بيج بظهر بخطوط رأسية، كومودينو بثلاث أدراج ووحدة أدراج أوسع",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/bedroom/b32.jpg",
+   "photos": [
+    "/photos/bedroom/b32.jpg"
+   ],
+   "clip": "/photos/clips/b32.mp4",
+   "preview": "/photos/clips/b32.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "بيج",
+     "hex": "#e6dcc8"
+    },
+    {
+     "name": "أبيض",
+     "hex": "#f4f1ea"
+    }
+   ],
+   "long": "غرفة نوم من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سرير بيج بظهر بخطوط رأسية وكومودينو بثلاث أدراج"
+  },
+  {
+   "id": "mos-1056",
+   "name": "غرفة نوم أبيض بذهبي وكومودينو بشاحن لاسلكي MOS1056",
+   "categoryId": "722",
+   "short": "سرير أبيض بظهر مبطّن، كومودينو بشاحن لاسلكي ودرج داخلي وتسريحة بمرآة دائرية",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/bedroom/b33.jpg",
+   "photos": [
+    "/photos/bedroom/b33.jpg"
+   ],
+   "clip": "/photos/clips/b33.mp4",
+   "preview": "/photos/clips/b33.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "أبيض",
+     "hex": "#f2f1ee"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "غرفة نوم من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سرير أبيض بظهر مبطّن وكومودينو بشاحن لاسلكي"
   }
  ]
 }
