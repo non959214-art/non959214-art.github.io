@@ -10700,6 +10700,26 @@
    "clip": "",
    "colors": [],
    "long": "مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+  },
+  {
+   "id": "mos-1102",
+   "name": "مطبخ أبيض بوحدات زجاج وفرن مزدوج MOS1102",
+   "categoryId": "720",
+   "short": "مطبخ أبيض بوحدات علوية زجاجية وسطح خشب، وفرن مزدوج وشباك عريض.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/kitchen/k89.jpg",
+   "photos": [
+    "/photos/kitchen/k89.jpg"
+   ],
+   "clip": "/photos/clips/k89.mp4",
+   "preview": "/photos/clips/k89.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [],
+   "long": "مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
   }
  ]
 }
