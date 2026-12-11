@@ -299,15 +299,13 @@ function Home() {
     const bestToday = rows.best;
     return (
         <Shell>
-            <section className="store-lamp-sec">
-                <Link to="/game" className="store-lamp" aria-label="العب معانا">
-                    <span className="store-lamp-cord" aria-hidden="true" />
-                    <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
-                </Link>
-            </section>
             <section className="store-hero">
                 <img className="store-hero-img" src={phHero} alt="" aria-hidden="true" />
                 <div className="store-hero-veil" />
+                <Link to="/game" className="store-lamp store-lamp-hero" aria-label="العب معانا">
+                    <span className="store-lamp-cord" aria-hidden="true" />
+                    <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
+                </Link>
                 <div className="store-hero-top">
                     <p className="store-hero-trust">
                         <span>أكثر من ٢٥ عاماً من الخبرة · تأسست عام 2000</span>
