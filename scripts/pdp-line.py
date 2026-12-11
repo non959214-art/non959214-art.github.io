@@ -61,6 +61,34 @@ def reduce_text(text, level):
     return ' '.join(words).strip().rstrip('،').strip()
 
 
+# سطور مكتوبة بالإيد للمنتجات اللي السطر الآلي فيها كان بيخلص في نص الكلام
+OVERRIDES = {
+    'mos-131': 'مطبخ مريح في الحركة، بلمسة بسيطة وشكل مرتب',
+    'mos-149': 'مطبخ مريح في الحركة والاستخدام، وشكله مرتب دايماً',
+    'mos-151': 'مطبخ مريح في الحركة، تفاصيله بتفرق في الشكل',
+    'mos-157': 'مطبخ عملي بواجهات هادية، بيسهل ترتيب الأدوات',
+    'mos-737': 'طقم رفوف حائط بلون الخشب بخانات سداسية',
+    'mos-748': 'وحدة تلفزيون بباب خشب بيتزحلق ويخفي الرفوف',
+    'mos-755': 'وحدة رفوف حائط بشرائح خشب وإضاءة مخفية',
+    'mos-763': 'مرآة طولية بشكل موجي مع شماعة خشب بنفس التصميم',
+    'mos-782': 'حاجز مشربية خشب بتشكيل مشغول بيفصل المدخل',
+    'mos-843': 'مطبخ عملي بواجهات هادية وألوان رايقة وشكل مرتب',
+    'mos-853': 'غرفة أطفال بتفاصيل بسيطة، مريحة في اللعب والنوم',
+    'mos-860': 'غرفة أطفال عائلية بتستوعب اللعب، بلمسة بسيطة',
+    'mos-867': 'غرفة أطفال دافية بلمسة خشب، وبتفضل مرتبة دايماً',
+    'mos-869': 'غرفة أطفال دافية بلمسة خشب، وتفاصيلها بتفرق',
+    'mos-909': 'ركنة هادية ومريحة للاستخدام اليومي، بتفاصيل بتفرق',
+    'mos-920': 'غرفة أطفال بألوان هادية وشكل مرتب، وإحساس بالدفا',
+}
+
+
+def line_for(product, level):
+    """السطر النهائي: لو المنتج ليه سطر مكتوب بالإيد ناخده، وإلا نقصّر الوصف تلقائياً."""
+    if product['id'] in OVERRIDES:
+        return OVERRIDES[product['id']]
+    return reduce_text(product['short'], level)
+
+
 def load_state():
     if os.path.exists(STATE):
         with open(STATE, encoding='utf-8') as f:
@@ -84,7 +112,7 @@ def cmd_gen():
     cands = []
     for p in data['products']:
         level = state.get(p['id'], 0)
-        cands.append({'id': p['id'], 'text': reduce_text(p['short'], level)})
+        cands.append({'id': p['id'], 'text': line_for(p, level)})
     with open(CANDS, 'w', encoding='utf-8') as f:
         json.dump(cands, f, ensure_ascii=False, indent=0)
     texts = json.dumps([c['text'] for c in cands], ensure_ascii=False)
@@ -134,7 +162,7 @@ def cmd_write():
     values = {}
     for p in data['products']:
         level = state.get(p['id'], 0)
-        line = reduce_text(p['short'], level)
+        line = line_for(p, level)
         values[p['id']] = line
         if line != p['short']:
             p['pdpShort'] = line
@@ -156,7 +184,7 @@ def cmd_dedupe():
     state = load_state()
     lines = {}
     for p in data['products']:
-        lines[p['id']] = reduce_text(p['short'], state.get(p['id'], 0))
+        lines[p['id']] = line_for(p, state.get(p['id'], 0))
     import collections
     groups = collections.defaultdict(list)
     for pid, line in lines.items():

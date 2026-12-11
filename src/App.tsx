@@ -593,7 +593,7 @@ function ProductPage({ product }: { product: Product }) {
 
                 <section className="pdp-order" id="order">
                     <p className="pdp-order-tag"><IconBolt size={14} /> اطلب الموديل</p>
-                    <h2 className="pdp-order-name">{product.name}</h2>
+                    <h2 className="pdp-order-name">{pdpName}</h2>
                     {product.priceLabel && <p className="pdp-order-price pdp-order-price-range">{product.priceLabel}</p>}
 
                     <button type="button" className="pdp-buy" onClick={() => { add(product.id); navigate('/cart'); }}>
@@ -628,7 +628,7 @@ function ProductPage({ product }: { product: Product }) {
 
             <div className="pdp-bar">
                 <div>
-                    <p className="pdp-bar-name">{product.name}</p>
+                    <p className="pdp-bar-name">{pdpName}</p>
                     {product.priceShort && <p className="pdp-bar-price">{product.priceShort}</p>}
                 </div>
                 <div className="pdp-bar-actions">
