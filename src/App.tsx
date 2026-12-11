@@ -497,7 +497,6 @@ function CategoryPage({ cat }: { cat: Category }) {
 
 function ProductPage({ product }: { product: Product }) {
     const [notice, setNotice] = useState('');
-    const navigate = useNavigate();
     const { add } = useCart();
     // الموديل ممكن يكون ليه أكتر من صورة (نفس الموديل من زوايا مختلفة): بنعرضهم كمعرض
     const shots = product.photos && product.photos.length > 1 ? product.photos : [product.image];
@@ -512,6 +511,15 @@ function ProductPage({ product }: { product: Product }) {
         .replace(/\s*—\s*$/, '')
         .replace(/^—\s*/, '')
         .trim() || product.name;
+    // زرار «اطلب الآن» بيفتح واتساب المتجر برسالة جاهزة فيها اسم الموديل وكوده
+    const waOrderHref = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent([
+        'السلام عليكم، عايز أستفسر عن الموديل ده:',
+        `1) ${pdpName} — الكود: ${pdpCode} — الكمية: 1`,
+        '',
+        'عدد الموديلات: 1 — إجمالي القطع: 1',
+        'ممكن أعرف المتاح منه والتوصيل؟',
+        '(أي سؤال تاني هكتبه هنا قبل ما أبعت)',
+    ].join('\n'))}`;
     const [copied, setCopied] = useState(false);
     useEffect(() => {
         if (!copied) return undefined;
@@ -596,9 +604,9 @@ function ProductPage({ product }: { product: Product }) {
                     <h2 className="pdp-order-name">{pdpName}</h2>
                     {product.priceLabel && <p className="pdp-order-price pdp-order-price-range">{product.priceLabel}</p>}
 
-                    <button type="button" className="pdp-buy" onClick={() => { add(product.id); navigate('/cart'); }}>
+                    <a className="pdp-buy" href={waOrderHref} target="_blank" rel="noopener noreferrer">
                         <IconBolt size={18} /> اطلب الآن
-                    </button>
+                    </a>
                     <button type="button" className="pdp-add" onClick={() => { add(product.id); setNotice(`اتضاف للسلة: ${product.name} — لسه محتاج تبعتلنا الاستفسار من صفحة السلة`); }}>
                         <IconBag size={18} /> أضف للسلة
                     </button>
@@ -635,7 +643,7 @@ function ProductPage({ product }: { product: Product }) {
                     <a className="pdp-bar-wa" href={store.whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">
                         <IconWhatsApp size={20} />
                     </a>
-                    <button type="button" className="pdp-bar-btn" onClick={() => setNotice(`هتطلب: ${product.name}`)}>اطلب الآن</button>
+                    <a className="pdp-bar-btn" href={waOrderHref} target="_blank" rel="noopener noreferrer">اطلب الآن</a>
                 </div>
             </div>
         </Shell>

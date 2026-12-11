@@ -417,7 +417,7 @@ body { background: #0d0d0f; }
     display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
     min-height: 52px; border-radius: 999px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
 }
-.pdp-buy { margin-top: 16px; border: 0; background: linear-gradient(180deg, #8a8a8a, #555); color: #fff; }
+.pdp-buy { margin-top: 16px; border: 0; background: linear-gradient(180deg, #8a8a8a, #555); color: #fff; text-decoration: none; }
 .pdp-add { margin-top: 10px; background: transparent; border: 1.5px solid rgba(255, 255, 255, 0.5); color: var(--ink); }
 .pdp-notice { margin-top: 10px; font-size: 12px; color: var(--gold); text-align: center; }
 
@@ -466,6 +466,7 @@ body { background: #0d0d0f; }
 }
 .pdp-bar-wa:disabled { opacity: 1; cursor: default; }
 .pdp-bar-btn {
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
     min-height: 46px; padding: 0 26px; border-radius: 999px; border: 0; cursor: pointer;
     background: linear-gradient(180deg, #8a8a8a, #555); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700;
 }
