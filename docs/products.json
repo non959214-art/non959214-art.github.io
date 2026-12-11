@@ -9633,6 +9633,484 @@
    ],
    "long": "غرفة نوم من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
    "pdpShort": "سرير أبيض بظهر مبطّن وكومودينو بشاحن لاسلكي"
+  },
+  {
+   "id": "mos-1057",
+   "name": "انتريه كريمي منحني بكراسي دوارة",
+   "categoryId": "725",
+   "short": "كنبة كريمي بشكل منحني وكرسيين دوارين، وطرابيزتين بيضاويتين بسطح زجاج",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/salon/a70.jpg",
+   "photos": [
+    "/photos/salon/a70.jpg"
+   ],
+   "clip": "/photos/clips/a70.mp4",
+   "preview": "/photos/clips/a70.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "كريمي",
+     "hex": "#ece3d4"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    }
+   ],
+   "long": "انتريه من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "انتريه كريمي منحني بكراسي دوارة"
+  },
+  {
+   "id": "mos-1058",
+   "name": "انتريه أخضر مخمل ببوفات مبطّنة",
+   "categoryId": "725",
+   "short": "كنبة أخضر مخمل وكرسيين، وطرابيزة دائرية ذهبي وأربع بوفات مبطّنة",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/salon/a71.jpg",
+   "photos": [
+    "/photos/salon/a71.jpg"
+   ],
+   "clip": "/photos/clips/a71.mp4",
+   "preview": "/photos/clips/a71.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "أخضر",
+     "hex": "#2f5d3a"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "انتريه من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "انتريه أخضر مخمل ببوفات مبطّنة"
+  },
+  {
+   "id": "mos-1059",
+   "name": "انتريه رمادي بوكليه بطرابيزة رخام",
+   "categoryId": "725",
+   "short": "كنبة رمادي بوكليه وكراسي، وطرابيزة رخام بقوائم ذهبية",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/salon/a72.jpg",
+   "photos": [
+    "/photos/salon/a72.jpg"
+   ],
+   "clip": "/photos/clips/a72.mp4",
+   "preview": "/photos/clips/a72.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "رمادي",
+     "hex": "#9b9a9c"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "انتريه من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "انتريه رمادي بوكليه بطرابيزة رخام"
+  },
+  {
+   "id": "mos-1060",
+   "name": "انتريه كريمي بقوائم ذهبي وطرابيزة جانبية",
+   "categoryId": "725",
+   "short": "كنبة كريمي بقوائم ذهبية وكراسي، وطرابيزة جانبية دائرية بسطح رخام",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/salon/a73.jpg",
+   "photos": [
+    "/photos/salon/a73.jpg"
+   ],
+   "clip": "/photos/clips/a73.mp4",
+   "preview": "/photos/clips/a73.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "كريمي",
+     "hex": "#ece3d4"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "انتريه من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "انتريه كريمي بقوائم ذهبية وطرابيزة جانبية"
+  },
+  {
+   "id": "mos-1061",
+   "name": "انتريه رمادي منحني بكراسي مبطّنة",
+   "categoryId": "725",
+   "short": "كنبة رمادي منحنية وكراسي مبطّنة، بتفاصيل بسيطة ومريحة",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/salon/a74.jpg",
+   "photos": [
+    "/photos/salon/a74.jpg"
+   ],
+   "clip": "/photos/clips/a74.mp4",
+   "preview": "/photos/clips/a74.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "رمادي",
+     "hex": "#6f6c6a"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    }
+   ],
+   "long": "انتريه من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "انتريه رمادي منحني بكراسي مبطّنة"
+  },
+  {
+   "id": "mos-1062",
+   "name": "انتريه رمادي مخمل بحرف ذهبي",
+   "categoryId": "725",
+   "short": "كنبة رمادي مخمل مبطّنة بحرف ذهبي وكرسيين، بتفاصيل كلاسيك",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/salon/a75.jpg",
+   "photos": [
+    "/photos/salon/a75.jpg"
+   ],
+   "clip": "/photos/clips/a75.mp4",
+   "preview": "/photos/clips/a75.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "رمادي",
+     "hex": "#6f6c6a"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "انتريه من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "انتريه رمادي مخمل مبطّن بحرف ذهبي"
+  },
+  {
+   "id": "mos-1063",
+   "name": "سفرة رخام أبيض بقوائم ذهبي",
+   "categoryId": "721",
+   "short": "طرابيزة رخام أبيض بقوائم ذهبية وكراسي بيج مخمل، وبوفيه أسود بتقسيم هندسي",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d35.jpg",
+   "photos": [
+    "/photos/dining/d35.jpg"
+   ],
+   "clip": "/photos/clips/d35.mp4",
+   "preview": "/photos/clips/d35.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "أبيض",
+     "hex": "#f2f1ee"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة رخام أبيض بقوائم ذهبية وكراسي بيج مخمل"
+  },
+  {
+   "id": "mos-1064",
+   "name": "سفرة بني غامق بكراسي بيج وبوفيه بمرآتين",
+   "categoryId": "721",
+   "short": "طرابيزة بني غامق بكراسي بيج مضفّرة، وبوفيه بمرآتين بيضاويتين وقوائم ذهبية",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d36.jpg",
+   "photos": [
+    "/photos/dining/d36.jpg"
+   ],
+   "clip": "/photos/clips/d36.mp4",
+   "preview": "/photos/clips/d36.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "بني غامق",
+     "hex": "#4a3527"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة بني غامق بكراسي بيج وبوفيه بمرآتين"
+  },
+  {
+   "id": "mos-1065",
+   "name": "سفرة بني غامق بكراسي بيج مبطّنة",
+   "categoryId": "721",
+   "short": "طرابيزة بني غامق بسطح لامع وكراسي بيج مبطّنة",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d37.jpg",
+   "photos": [
+    "/photos/dining/d37.jpg"
+   ],
+   "clip": "/photos/clips/d37.mp4",
+   "preview": "/photos/clips/d37.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "بني غامق",
+     "hex": "#3f2f24"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة بني غامق بكراسي بيج مبطّنة"
+  },
+  {
+   "id": "mos-1066",
+   "name": "سفرة بيج بكراسي مخمل وقوائم ذهبي",
+   "categoryId": "721",
+   "short": "طرابيزة بيج بسطح رخام وكراسي مخمل بيج بقوائم ذهبية",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d38.jpg",
+   "photos": [
+    "/photos/dining/d38.jpg"
+   ],
+   "clip": "/photos/clips/d38.mp4",
+   "preview": "/photos/clips/d38.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "بيج",
+     "hex": "#ded0bb"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة بيج بكراسي مخمل وقوائم ذهبية"
+  },
+  {
+   "id": "mos-1067",
+   "name": "سفرة بيج بكراسي مبطّنة وبوفيه بمرايا",
+   "categoryId": "721",
+   "short": "طرابيزة بيج بكراسي مبطّنة، وبوفيه بأبواب مرايا وقوائم معدنية",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d39.jpg",
+   "photos": [
+    "/photos/dining/d39.jpg"
+   ],
+   "clip": "/photos/clips/d39.mp4",
+   "preview": "/photos/clips/d39.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "بيج",
+     "hex": "#ded0bb"
+    },
+    {
+     "name": "رمادي",
+     "hex": "#9b9a9c"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة بيج بكراسي مبطّنة وبوفيه بمرايا"
+  },
+  {
+   "id": "mos-1068",
+   "name": "سفرة بني غامق وبوفيه بمرآتين",
+   "categoryId": "721",
+   "short": "طرابيزة بني غامق وكراسي بيج بقوائم معدنية، وبوفيه أسود بقوائم ذهبية ومرآتين",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d40.jpg",
+   "photos": [
+    "/photos/dining/d40.jpg"
+   ],
+   "clip": "/photos/clips/d40.mp4",
+   "preview": "/photos/clips/d40.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "بني غامق",
+     "hex": "#3f2f24"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة بني غامق وبوفيه بمرآتين"
+  },
+  {
+   "id": "mos-1069",
+   "name": "سفرة كريمي بكراسي بيج وبوفيه بمرايا",
+   "categoryId": "721",
+   "short": "طرابيزة كريمي بسطح لامع وكراسي بيج، وبوفيه بأبواب مرايا وقوائم ذهبية",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d41.jpg",
+   "photos": [
+    "/photos/dining/d41.jpg"
+   ],
+   "clip": "/photos/clips/d41.mp4",
+   "preview": "/photos/clips/d41.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "كريمي",
+     "hex": "#e8dcc8"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة كريمي بكراسي بيج وبوفيه بمرايا"
+  },
+  {
+   "id": "mos-1070",
+   "name": "سفرة سطح زجاج غامق بقوائم ذهبي",
+   "categoryId": "721",
+   "short": "طرابيزة سطح زجاج غامق بقوائم ذهبية وكراسي كريمي، وبوفيه بأبواب معيّنة ومرايا",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d42.jpg",
+   "photos": [
+    "/photos/dining/d42.jpg"
+   ],
+   "clip": "/photos/clips/d42.mp4",
+   "preview": "/photos/clips/d42.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "أسود",
+     "hex": "#1d1d1d"
+    },
+    {
+     "name": "كريمي",
+     "hex": "#ece3d4"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة سطح زجاج غامق بقوائم ذهبية وكراسي كريمي"
+  },
+  {
+   "id": "mos-1071",
+   "name": "سفرة كريمي بسطح لامع وكراسي مبطّنة",
+   "categoryId": "721",
+   "short": "طرابيزة كريمي بسطح لامع وكراسي كريمي مبطّنة، وبوفيه بتقسيم معيّن",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/dining/d43.jpg",
+   "photos": [
+    "/photos/dining/d43.jpg"
+   ],
+   "clip": "/photos/clips/d43.mp4",
+   "preview": "/photos/clips/d43.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [
+    {
+     "name": "كريمي",
+     "hex": "#efe8dc"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d9cdbd"
+    },
+    {
+     "name": "ذهبي",
+     "hex": "#c9a45c"
+    }
+   ],
+   "long": "سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "سفرة كريمي بسطح لامع وكراسي مبطّنة"
   }
  ]
 }
