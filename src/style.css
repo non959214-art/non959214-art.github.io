@@ -141,8 +141,10 @@ body { background: #0d0d0f; }
 .store-offer-grid { grid-template-columns: 1fr 1fr; }
 .store-best-grid { grid-template-columns: 1fr 1fr; }
 .store-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
-.store-card-media { position: relative; aspect-ratio: 4 / 3; background: #26262a; }
-.store-card-media img { width: 100%; height: 100%; object-fit: cover; }
+.store-card-media { position: relative; aspect-ratio: 4 / 3; background: #26262a; overflow: hidden; }
+/* الصورة بتتقفل جوّه الكارت: من غير كده الصورة الطولية بتكبّر الكارت، وكروت الصف الواحد بتطلع بارتفاعات مختلفة */
+.store-card-media > a { position: absolute; inset: 0; display: block; }
+.store-card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .store-card-video {
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; display: block;
