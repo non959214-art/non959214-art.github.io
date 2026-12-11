@@ -98,8 +98,9 @@ body { background: #0d0d0f; }
 .store-catrows { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 .store-cattiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 .store-cattile { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
-.store-cattile-media { position: relative; display: block; aspect-ratio: 1 / 1; background: #1c1c20; }
-.store-cattile-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.store-cattile-media { position: relative; display: block; aspect-ratio: 1 / 1; background: #1c1c20; min-height: 0; overflow: hidden; }
+/* الصورة بتتثبّت جوّه المربع: من غير كده الصورة الطولية بتكبّر المربع وبيطلع بأطوال مختلفة */
+.store-cattile-media > img:not(.store-cattile-logo) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 /* اللوجو شفاف على الصورة، نفس المكان والحجم في كل المربعات */
 .store-cattile-media .store-cattile-logo {
     position: absolute; inset-block-end: 10px; inset-inline-start: 10px;
@@ -121,6 +122,17 @@ body { background: #0d0d0f; }
 .store-catrow-go {
     flex: 0 0 auto; padding: 8px 22px; border-radius: 999px;
     background: rgba(255, 255, 255, 0.92); color: #111; font-size: 12.5px; font-weight: 700;
+}
+
+/* على الموبايل: كروت الأقسام أصغر، ٣ في الصف، عشان الأقسام تيجي ورا بعضها في الشاشة */
+@media (max-width: 767px) {
+    .store-cattiles { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .store-cattile { border-radius: 12px; }
+    .store-cattile-media .store-cattile-logo { width: 32px; inset-block-end: 6px; inset-inline-start: 6px; }
+    .store-cattile-foot { padding: 9px 6px 10px; justify-content: center; min-height: 44px; }
+    .store-cattile-name { font-size: 12.5px; text-align: center; line-height: 1.3; }
+    .store-cattile-arrow { display: none; }
+    .store-cattile-soon { font-size: 10.5px; text-align: center; }
 }
 
 /* ---------- product cards ---------- */
@@ -627,10 +639,15 @@ body { background: #0d0d0f; }
     .store-sec-focus .store-eyebrow { font-size: 13.5px; }
     .store-sec-focus .store-sec-title { font-size: 27px; line-height: 1.4; }
     .store-sec-focus .store-sec-sub { font-size: 15px; line-height: 1.6; }
-    .store-sec-focus .store-card-media { aspect-ratio: auto; height: 176px; }
-    .store-sec-focus .store-card-name { font-size: 16px; line-height: 1.45; }
-    .store-sec-focus .store-card-price { font-size: 14.5px; }
-    .store-sec-focus .store-price-note { font-size: 12.5px; }
+    .store-sec-focus .store-grid { gap: 10px; }
+    .store-sec-focus .store-card { border-radius: 14px; }
+    .store-sec-focus .store-card-media { aspect-ratio: auto; height: 126px; }
+    .store-sec-focus .store-card-body { padding: 8px 9px 10px; gap: 5px; }
+    .store-sec-focus .store-card-name { font-size: 13px; line-height: 1.4; }
+    .store-sec-focus .store-card-price { font-size: 12px; gap: 3px; }
+    .store-sec-focus .store-price-note { font-size: 10.5px; line-height: 1.45; margin-top: 3px; }
+    .store-sec-focus .store-card .store-btn { min-height: 34px; font-size: 11px; padding: 5px 6px; border-radius: 10px; gap: 4px; }
+    .store-sec-focus .store-heart { width: 26px; height: 26px; }
 }
 
 /* ---------- شريط "بحث بالكود" في الرئيسية ---------- */
