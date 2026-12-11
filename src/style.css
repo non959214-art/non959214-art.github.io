@@ -360,6 +360,8 @@ body { background: #0d0d0f; }
     cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .pdp-copy.is-done { border-color: var(--gold); color: var(--gold-bright); }
+/* سطر اللون تحت الكود: بلون دهبي عشان يلفت النظر من غير ما يزحم */
+.pdp-color-note { color: var(--gold); font-size: 12.5px; font-weight: 600; text-align: center; margin-top: 8px; }
 
 .pdp-price { text-align: center; margin-top: 14px; font-size: 30px; font-weight: 700; color: var(--gold-bright); line-height: 1.2; }
 .pdp-price s { color: var(--ink-2); font-size: 16px; font-weight: 400; margin-inline-start: 8px; }
