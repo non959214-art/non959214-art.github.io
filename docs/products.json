@@ -10720,6 +10720,108 @@
    "fit": "cover",
    "colors": [],
    "long": "مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+  },
+  {
+   "id": "mos-1103",
+   "name": "وحدة مطبخ خشب برفوف زجاج MOS1103",
+   "categoryId": "720",
+   "short": "وحدة خشب برفوف زجاج وأدراج سفلية، بتتحط في الركنة.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/kitchen/k90.jpg",
+   "photos": [
+    "/photos/kitchen/k90.jpg"
+   ],
+   "clip": "",
+   "colors": [],
+   "long": "وحدة مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+  },
+  {
+   "id": "mos-1104",
+   "name": "وحدة مطبخ خشب برفوف مفتوحة MOS1104",
+   "categoryId": "720",
+   "short": "وحدة خشب برفوف مفتوحة وسطح خشب، وأدراج تحت السطح.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/kitchen/k91.jpg",
+   "photos": [
+    "/photos/kitchen/k91.jpg"
+   ],
+   "clip": "",
+   "colors": [],
+   "long": "وحدة مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+  },
+  {
+   "id": "mos-1105",
+   "name": "وحدة مطبخ خشب غامق بأرفف زجاج MOS1105",
+   "categoryId": "720",
+   "short": "وحدة خشب غامق بأرفف زجاج وسطح رخام، وأدراج واسعة.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/kitchen/k92.jpg",
+   "photos": [
+    "/photos/kitchen/k92.jpg"
+   ],
+   "clip": "",
+   "colors": [],
+   "long": "وحدة مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+  },
+  {
+   "id": "mos-1106",
+   "name": "وحدة مطبخ خشب بوحدات زجاج MOS1106",
+   "categoryId": "720",
+   "short": "وحدة خشب بوحدات علوية زجاجية وسطح خشب، ورفوف جانبية بإضاءة.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/kitchen/k93.jpg",
+   "photos": [
+    "/photos/kitchen/k93.jpg"
+   ],
+   "clip": "",
+   "colors": [],
+   "long": "وحدة مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+  },
+  {
+   "id": "mos-1107",
+   "name": "وحدة مطبخ رمادي غامق برفوف مفتوحة MOS1107",
+   "categoryId": "720",
+   "short": "وحدة رمادي غامق برفوف مفتوحة وسطح رخام، وأدراج سفلية.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/kitchen/k94.jpg",
+   "photos": [
+    "/photos/kitchen/k94.jpg"
+   ],
+   "clip": "",
+   "colors": [],
+   "long": "وحدة مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+  },
+  {
+   "id": "mos-1108",
+   "name": "وحدة مطبخ خشب غامق بوحدات زجاج MOS1108",
+   "categoryId": "720",
+   "short": "وحدة خشب غامق بوحدات زجاج وسطح رخام، وأدراج تحت السطح.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/kitchen/k95.jpg",
+   "photos": [
+    "/photos/kitchen/k95.jpg"
+   ],
+   "clip": "",
+   "colors": [],
+   "long": "وحدة مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
   }
  ]
 }
