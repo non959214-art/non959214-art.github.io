@@ -260,15 +260,17 @@ function ProductCard({ product, action = 'اختر الخيارات', badgeSlot 
             </div>
             <div className="store-card-body">
                 <h3 className="store-card-name"><Link to={`/product/${product.id}`}>{product.name}</Link></h3>
+                {/* وصف قصير تحت اسم كل موديل: بيظهر في الكارت وفي صفحة الموديل */}
+                {product.short && <p className="store-card-short">{product.short}</p>}
                 {product.priceLabel && <p className="store-card-price store-card-price-range">{product.priceLabel}</p>}
                 {product.priceNote && <p className="store-price-note">{product.priceNote}</p>}
                 <Link to={`/product/${product.id}`} className="store-btn store-btn-gold">{action}</Link>
                 <div className="store-card-actions">
-                    <button type="button" className={`store-btn store-btn-add${added ? ' is-added' : ''}`} onClick={addToCart}>
-                        <IconBag size={15} /> {added ? 'اتضافت ✓' : 'أضف للسلة'}
+                    <button type="button" className={`store-btn store-btn-add${added ? ' is-added' : ''}`} onClick={addToCart} aria-label="أضف للسلة">
+                        <IconBag size={15} /> <span className="store-card-action-txt">{added ? 'اتضافت ✓' : 'أضف للسلة'}</span>
                     </button>
-                    <a className="store-wa store-wa-card" href={store.whatsappLink} target="_blank" rel="noopener noreferrer">
-                        <IconWhatsApp size={16} /> واتساب
+                    <a className="store-wa store-wa-card" href={store.whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="اسأل عن الموديل على واتساب">
+                        <IconWhatsApp size={16} /> <span className="store-card-action-txt">واتساب</span>
                     </a>
                 </div>
             </div>

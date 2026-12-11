@@ -165,6 +165,8 @@ body { background: #0d0d0f; }
 .store-heart[aria-pressed="true"] svg { fill: currentColor; }
 .store-card-body { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .store-card-name { font-size: 14px; font-weight: 700; }
+/* الوصف القصير تحت اسم الموديل في الكارت */
+.store-card-short { font-size: 12px; line-height: 1.6; color: var(--ink-2); margin: 0; }
 .store-card-price { font-size: 13px; color: var(--gold); font-weight: 700; }
 .store-card-price s { color: var(--ink-2); font-weight: 400; font-size: 11.5px; margin-inline-start: 4px; }
 .store-card-price bdi, .store-card-price s { white-space: nowrap; }
@@ -634,20 +636,45 @@ body { background: #0d0d0f; }
     .cart-foot { max-width: 560px; margin-inline: auto; }
 }
 
-/* ---------- أقسام مختارة (منتجات مميزة / عرض اليوم / الأكثر طلباً): خط أوضح وصور أصغر ---------- */
+/* ---------- أقسام مختارة (منتجات مميزة / عرض اليوم / الأكثر طلباً): خط أوضح ---------- */
 @media (max-width: 767px) {
     .store-sec-focus .store-eyebrow { font-size: 13.5px; }
     .store-sec-focus .store-sec-title { font-size: 27px; line-height: 1.4; }
     .store-sec-focus .store-sec-sub { font-size: 15px; line-height: 1.6; }
-    .store-sec-focus .store-grid { gap: 10px; }
-    .store-sec-focus .store-card { border-radius: 14px; }
-    .store-sec-focus .store-card-media { aspect-ratio: auto; height: 126px; }
-    .store-sec-focus .store-card-body { padding: 8px 9px 10px; gap: 5px; }
-    .store-sec-focus .store-card-name { font-size: 13px; line-height: 1.4; }
-    .store-sec-focus .store-card-price { font-size: 12px; gap: 3px; }
-    .store-sec-focus .store-price-note { font-size: 10.5px; line-height: 1.45; margin-top: 3px; }
-    .store-sec-focus .store-card .store-btn { min-height: 34px; font-size: 11px; padding: 5px 6px; border-radius: 10px; gap: 4px; }
-    .store-sec-focus .store-heart { width: 26px; height: 26px; }
+}
+
+/* ---------- على الموبايل: كروت المنتجات ٣ في الصف زي كروت الأقسام الرئيسية ---------- */
+@media (max-width: 767px) {
+    .store-grid, .store-featured-grid, .store-offer-grid, .store-best-grid {
+        grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .store-card { border-radius: 12px; }
+    /* الصورة مربعة زي كروت الأقسام، عشان الكارت ميبقاش طويل */
+    .store-card-media { aspect-ratio: 1 / 1; height: auto; }
+    .store-badge { inset-inline-start: 5px; padding: 1px 5px; border-radius: 6px; font-size: 8.5px; line-height: 1.5; }
+    .store-badge-new { top: 5px; }
+    .store-badge-off { top: 21px; }
+    .store-badge-offer { top: 5px; }
+    .store-heart { width: 22px; height: 22px; inset-inline-end: 5px; top: 5px; }
+    .store-heart svg { width: 12px; height: 12px; }
+    .store-card-body { padding: 6px 6px 7px; gap: 3px; }
+    /* الاسم بيفضل مقروء، والخط بيكبر شوية مع عرض الشاشة */
+    .store-card-name { font-size: clamp(11.5px, 3vw, 13px); line-height: 1.35; }
+    .store-card-short {
+        font-size: clamp(10px, 2.7vw, 11.5px); line-height: 1.5; margin-top: 1px;
+        display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+    }
+    .store-card-price { font-size: clamp(10.5px, 2.8vw, 12px); gap: 2px; }
+    .store-price-note { font-size: clamp(9.5px, 2.5vw, 10.5px); line-height: 1.4; margin-top: 2px; }
+    /* الزرار الطويل بيتشال من الكارت: الكارت نفسه بيفتح صفحة الموديل */
+    .store-card-body > .store-btn-gold { display: none; }
+    /* وأزرار السلة والواتساب بقت أيقونات صغيرة، والاسم في aria-label */
+    .store-card-actions { gap: 5px; margin-top: 3px; }
+    .store-card-actions .store-btn, .store-card-actions .store-wa-card {
+        min-height: 27px; padding: 3px 4px; border-radius: 9px; gap: 0;
+    }
+    .store-card-action-txt { display: none; }
+    .store-card-actions svg { width: 14px; height: 14px; }
 }
 
 /* ---------- شريط "بحث بالكود" في الرئيسية ---------- */
