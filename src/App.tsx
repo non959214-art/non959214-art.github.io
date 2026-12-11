@@ -3,7 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-ro
 const logo = '/photos/logo.webp';
 const mapImg = '/photos/map-minya.jpg';
 const phHero = '/photos/hero-living-room.jpg';
-import { categories, categoryCoverForDay, homeRowsForDay, mapDirectionsUrl, money, orderedCategories, products, store, storeDayNumber, type Category, type Product } from './data';
+import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, mapDirectionsUrl, money, orderedCategories, products, store, storeDayNumber, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
 
 /* ---------- icons ---------- */
@@ -345,7 +345,10 @@ function OfferBanner({ product }: { product: Product }) {
 
 function Home() {
     // كل صفوف اليوم بتتحسب مرة واحدة، وبعضها ما بيتكررش فيها موديل.
-    const rows = useMemo(() => homeRowsForDay(storeDayNumber()), []);
+    const rows = useMemo(() => {
+        const day = storeDayNumber();
+        return homeRowsForDay(day, bestSellerPool, firstOfCategoryForDay(day));
+    }, []);
     const isMobile = useIsMobile();
     // لعبة الطريق: قسم في آخر الصفحة الرئيسية، وبتتفتح كمان من لينك المشاركه ?game=road
     const [roadOpen, setRoadOpen] = useState(false);
@@ -514,7 +517,14 @@ function Categories() {
 
 function CategoryPage({ cat }: { cat: Category }) {
     const items = products.filter((p) => p.categoryId === cat.id);
-    const [sort, setSort] = useState('newest');
+    // ترتيب القسم: افتراضي «ترتيب اليوم» — خلط ثابت بتاريخ النهارده (بيتغير بعد نص الليل)،
+    // و«الأحدث» ترتيب حقيقي من الأحدث للأقدم.
+    const [sort, setSort] = useState('day');
+    const day = storeDayNumber();
+    const ordered = useMemo(
+        () => (sort === 'newest' ? [...items].reverse() : categoryOrderForDay(items, day)),
+        [items, sort, day],
+    );
     return (
         <Shell>
             <nav className="store-crumb" aria-label="مسار">
@@ -523,10 +533,11 @@ function CategoryPage({ cat }: { cat: Category }) {
             <h1 className="store-title">{cat.name}</h1>
             <p className="store-count">{items.length} منتج</p>
             <select className="store-select" value={sort} onChange={(e) => setSort(e.target.value)} aria-label="ترتيب">
+                <option value="day">ترتيب اليوم</option>
                 <option value="newest">الأحدث</option>
             </select>
             {items.length > 0 ? (
-                <div className="store-grid">{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+                <div className="store-grid">{ordered.map((p) => <ProductCard key={p.id} product={p} />)}</div>
             ) : (
                 <div className="store-empty">
                     <span className="store-empty-icon"><IconClock size={26} /></span>

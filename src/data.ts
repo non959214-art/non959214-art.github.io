@@ -593,6 +593,76 @@ export const storeDayNumber = (now: Date = new Date()) => {
     return Math.floor(Date.parse(`${key}T00:00:00Z`) / 86400000);
 };
 
+// ---------- ترتيب الأقسام اليومي ----------
+// خلط ثابت بالتاريخ: نفس الترتيب لكل الزوار طول اليوم، وبيتغير بعد نص الليل بتوقيت القاهرة.
+// مش عشوائي مع كل تحميل، عشان الصفحة ما تتقلبش تحت إيد اللي بيتفرج.
+const hash32 = (s: string) => {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i += 1) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+};
+
+// مولّد أرقام ثابت البذرة: نفس البذرة = نفس التتابع، عشان الترتيب يفضل زي ما هو لكل الزوار.
+const mulberry32 = (seed: number) => {
+    let a = seed >>> 0;
+    return () => {
+        a = (a + 0x6d2b79f5) >>> 0;
+        let t = Math.imul(a ^ (a >>> 15), a | 1);
+        t = (t + Math.imul(t ^ (t >>> 7), t | 61)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+};
+
+// ترتيب القسم في يوم معيّن: خلط بالتاريخ، وبعده توزيع الفيديوهات على الشبكة بالتبادل
+// عشان ما تتكدسش كلها فوق أو تحت.
+export const categoryOrderForDay = (list: Product[], day: number): Product[] => {
+    const rand = mulberry32(hash32(`category-${day}`));
+    const shuffled = [...list];
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = tmp;
+    }
+    const videos = shuffled.filter((p) => p.videoItem);
+    const rest = shuffled.filter((p) => !p.videoItem);
+    if (!videos.length || !rest.length) return shuffled;
+    const out: Product[] = [];
+    const step = rest.length / videos.length;
+    let vi = 0;
+    rest.forEach((p, i) => {
+        if (vi < videos.length && i >= Math.round(vi * step)) {
+            out.push(videos[vi]);
+            vi += 1;
+        }
+        out.push(p);
+    });
+    while (vi < videos.length) {
+        out.push(videos[vi]);
+        vi += 1;
+    }
+    return out;
+};
+
+// أول موديل في كل قسم في ترتيب اليوم — الرئيسية بتتجنبه في «عرض اليوم» عشان ما يتكررش
+export const firstOfCategoryForDay = (day: number): Set<string> => {
+    const byCat = new Map<string, Product[]>();
+    products.forEach((p) => {
+        const list = byCat.get(p.categoryId);
+        if (list) list.push(p);
+        else byCat.set(p.categoryId, [p]);
+    });
+    const first = new Set<string>();
+    byCat.forEach((list) => {
+        const ordered = categoryOrderForDay(list, day);
+        if (ordered[0]) first.add(ordered[0].id);
+    });
+    return first;
+};
+
 // ترتيب تاني لنفس الكتالوج، مزحزح، فصفوف اليوم ما بتاخدش نفس الموديلات.
 const offerDeck: Product[] = (() => {
     const shift = Math.floor(featuredDeck.length / 3);
@@ -627,13 +697,15 @@ export type HomeRows = { featured: Product[]; offer: Product[]; best: Product[] 
 export const bestSellerPool: string[] = products.map((p) => p.id);
 const BEST_ROW_SIZE = 4;
 
-export const homeRowsForDay = (day: number, pool: string[] = bestSellerPool): HomeRows => {
+export const homeRowsForDay = (day: number, pool: string[] = bestSellerPool, avoid: Set<string> = new Set()): HomeRows => {
     const taken = new Set<string>();
     const featured = featuredDeck.length
         ? takeRow(featuredDeck, 4, rowStart(day, featuredDeck.length, 4, 11), taken)
         : [];
-    const offer = offerDeck.length
-        ? takeRow(offerDeck, 2, rowStart(day, offerDeck.length, 2, 7), taken)
+    // عرض اليوم بيتجنّب أول موديل في كل قسم في ترتيب النهارده، عشان ما يبانش في مكانين
+    const offerPool = offerDeck.filter((p) => !avoid.has(p.id));
+    const offer = offerPool.length
+        ? takeRow(offerPool, 2, rowStart(day, offerPool.length, 2, 7), taken)
         : [];
     // القايمة اللي بتوصل من صاحبة المتجر بترتب على ترتيب الكتالوج المخلوط،
     // عشان الصف ما يطلعش أربع مطابخ ورا بعض.
