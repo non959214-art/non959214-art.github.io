@@ -590,7 +590,6 @@ function ProductPage({ product }: { product: Product }) {
                 <p className="pdp-color-note">متاح تنفيذ اللون حسب الرغبة</p>
                 {product.priceLabel && <p className="pdp-price pdp-price-range">{product.priceLabel}</p>}
                 {product.priceNote && <p className="pdp-price-note">{product.priceNote}</p>}
-                <a className="pdp-cta" href="#order"><IconBolt size={18} /> اطلب دلوقتي</a>
 
                 <section className="pdp-order" id="order">
                     <p className="pdp-order-tag"><IconBolt size={14} /> اطلب الموديل</p>
