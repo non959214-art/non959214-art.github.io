@@ -520,7 +520,7 @@ function CategoryPage({ cat }: { cat: Category }) {
     // ترتيب القسم: افتراضي «ترتيب اليوم» — خلط ثابت بتاريخ النهارده (بيتغير بعد نص الليل)،
     // و«الأحدث» ترتيب حقيقي من الأحدث للأقدم.
     const [sort, setSort] = useState('day');
-    const day = storeDayNumber();
+    const day = storeDayNumber() + 1; // TEMP: معاينة ترتيب بكرة
     const ordered = useMemo(
         () => (sort === 'newest' ? [...items].reverse() : categoryOrderForDay(items, day)),
         [items, sort, day],
