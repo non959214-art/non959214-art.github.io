@@ -10328,6 +10328,129 @@
    "clip": "",
    "colors": [],
    "long": "ركنة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+  },
+  {
+   "id": "mos-1081",
+   "name": "مطبخ أبيض بوحدات زجاج وسطح خشب MOS1081",
+   "categoryId": "720",
+   "short": "مطبخ أبيض بوحدات علوية زجاجية وسطح خشب، ووحدة سفلية بأدراج واسعة.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/kitchen/k68.jpg",
+   "photos": [
+    "/photos/kitchen/k68.jpg"
+   ],
+   "clip": "/photos/clips/k68.mp4",
+   "preview": "/photos/clips/k68.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [],
+   "long": "مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "مطبخ أبيض بوحدات زجاج وسطح خشب"
+  },
+  {
+   "id": "mos-1082",
+   "name": "مطبخ كريمي بفرن مدمج وسطح خشب MOS1082",
+   "categoryId": "720",
+   "short": "مطبخ كريمي بوحدات زجاجية وسطح خشب، وفرن مدمج وحوض تحت الشباك.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/kitchen/k69.jpg",
+   "photos": [
+    "/photos/kitchen/k69.jpg"
+   ],
+   "clip": "/photos/clips/k69.mp4",
+   "preview": "/photos/clips/k69.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [],
+   "long": "مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "مطبخ كريمي بفرن مدمج وسطح خشب"
+  },
+  {
+   "id": "mos-1083",
+   "name": "مطبخ أبيض بجزيرة وسطح خشب MOS1083",
+   "categoryId": "720",
+   "short": "مطبخ أبيض بوحدات زجاجية وجزيرة بسطح خشب، ومساحة تخزين بأدراج.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/kitchen/k70.jpg",
+   "photos": [
+    "/photos/kitchen/k70.jpg"
+   ],
+   "clip": "/photos/clips/k70.mp4",
+   "preview": "/photos/clips/k70.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [],
+   "long": "مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "مطبخ أبيض بجزيرة وسطح خشب"
+  },
+  {
+   "id": "mos-1084",
+   "name": "مطبخ كريمي بجزيرة زجاج وسطح خشب MOS1084",
+   "categoryId": "720",
+   "short": "مطبخ كريمي بجزيرة بواجهة زجاجية وسطح خشب، ووحدات علوية بزجاج.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/kitchen/k71.jpg",
+   "photos": [
+    "/photos/kitchen/k71.jpg"
+   ],
+   "clip": "/photos/clips/k71.mp4",
+   "preview": "/photos/clips/k71.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [],
+   "long": "مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "مطبخ كريمي بجزيرة زجاج وسطح خشب"
+  },
+  {
+   "id": "mos-1085",
+   "name": "مطبخ كريمي بوحدات بيضاء وسطح خشب MOS1085",
+   "categoryId": "720",
+   "short": "مطبخ كريمي بوحدات بيضاء وسطح خشب، وحوض تحت الشباك وفرن بلت إن.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "فيديو",
+   "image": "/photos/kitchen/k72.jpg",
+   "photos": [
+    "/photos/kitchen/k72.jpg"
+   ],
+   "clip": "/photos/clips/k72.mp4",
+   "preview": "/photos/clips/k72.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "colors": [],
+   "long": "مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "مطبخ كريمي بوحدات بيضاء وسطح خشب"
+  },
+  {
+   "id": "mos-1086",
+   "name": "مطبخ كريمي بوحدات زجاج ورفوف مضاءة MOS1086",
+   "categoryId": "720",
+   "short": "مطبخ كريمي بوحدات علوية زجاجية وسطح خشب، ورفوف بإضاءة داخل الدولاب.",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": "",
+   "badge": "",
+   "image": "/photos/kitchen/k73.jpg",
+   "photos": [
+    "/photos/kitchen/k73.jpg"
+   ],
+   "clip": "",
+   "colors": [],
+   "long": "مطبخ من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+   "pdpShort": "مطبخ كريمي بوحدات زجاج ورفوف مضاءة"
   }
  ]
 }
