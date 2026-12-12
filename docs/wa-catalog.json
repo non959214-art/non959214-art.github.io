@@ -1,6 +1,6 @@
 {
  "origin": "https://elmostafa-furniture.pages.dev",
- "count": 627,
+ "count": 633,
  "models": {
   "MOS100": {
    "code": "MOS100",
@@ -6278,6 +6278,74 @@
    "photos": [],
    "page": "https://elmostafa-furniture.pages.dev/product/mos-1210/",
    "caption": "غرفة نوم كلاسيك بيج بظهر محفور\nالكود: MOS1210\n\nسرير كلاسيك بيج بظهر محفور، مع كومودينو وتسريحة بمرايا.\n\nغرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1210/"
+  },
+  "MOS1211": {
+   "code": "MOS1211",
+   "name": "غرفة نوم",
+   "categoryId": "722",
+   "short": "سرير بظهر مبطّن منحني ومسند عريض، بلون بيج.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/b67.jpg",
+   "photos": [
+    "https://elmostafa-furniture.pages.dev/photos/bedroom/b68.jpg"
+   ],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1211/",
+   "caption": "غرفة نوم\nالكود: MOS1211\n\nسرير بظهر مبطّن منحني ومسند عريض، بلون بيج.\n\nغرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1211/"
+  },
+  "MOS1212": {
+   "code": "MOS1212",
+   "name": "غرفة نوم",
+   "categoryId": "722",
+   "short": "سرير بظهر مقوّس بحدود بلون الخشب، مع مسند مبطّن.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/b71.jpg",
+   "photos": [
+    "https://elmostafa-furniture.pages.dev/photos/bedroom/b69.jpg",
+    "https://elmostafa-furniture.pages.dev/photos/bedroom/b70.jpg"
+   ],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1212/",
+   "caption": "غرفة نوم\nالكود: MOS1212\n\nسرير بظهر مقوّس بحدود بلون الخشب، مع مسند مبطّن.\n\nغرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1212/"
+  },
+  "MOS1213": {
+   "code": "MOS1213",
+   "name": "غرفة نوم",
+   "categoryId": "722",
+   "short": "سرير بظهر مضلّع بلون نبيتي، بتشطيب مبطّن.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/b72.jpg",
+   "photos": [
+    "https://elmostafa-furniture.pages.dev/photos/bedroom/b73.jpg",
+    "https://elmostafa-furniture.pages.dev/photos/bedroom/b74.jpg"
+   ],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1213/",
+   "caption": "غرفة نوم\nالكود: MOS1213\n\nسرير بظهر مضلّع بلون نبيتي، بتشطيب مبطّن.\n\nغرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1213/"
+  },
+  "MOS1214": {
+   "code": "MOS1214",
+   "name": "غرفة نوم",
+   "categoryId": "722",
+   "short": "سرير بظهر مموّج بلون أزرق، بتفاصيل مبطّنة.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/b75.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1214/",
+   "caption": "غرفة نوم\nالكود: MOS1214\n\nسرير بظهر مموّج بلون أزرق، بتفاصيل مبطّنة.\n\nغرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1214/"
+  },
+  "MOS1215": {
+   "code": "MOS1215",
+   "name": "مكتب",
+   "categoryId": "728",
+   "short": "مكتب بحواف منحنية ورف تحته، بلون خشب.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/desk/m44.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1215/",
+   "caption": "مكتب\nالكود: MOS1215\n\nمكتب بحواف منحنية ورف تحته، بلون خشب.\n\nمكتب من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1215/"
+  },
+  "MOS1216": {
+   "code": "MOS1216",
+   "name": "مكتب",
+   "categoryId": "728",
+   "short": "مكتب حائطي بلون وردي بدرجين.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/desk/m45.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1216/",
+   "caption": "مكتب\nالكود: MOS1216\n\nمكتب حائطي بلون وردي بدرجين.\n\nمكتب من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1216/"
   }
  }
 }

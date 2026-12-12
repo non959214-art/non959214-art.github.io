@@ -14802,6 +14802,113 @@
       "clip": "/photos/clips/b44.mp4",
       "preview": "/photos/clips/b44.mp4",
       "videoItem": true
+    },
+    {
+      "id": "mos-1211",
+      "name": "غرفة نوم MOS1211",
+      "categoryId": "722",
+      "short": "سرير بظهر مبطّن منحني ومسند عريض، بلون بيج.",
+      "pdpShort": "سرير بظهر مبطّن منحني ومسند عريض، بلون بيج.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "جديد",
+      "image": "/photos/bedroom/b67.jpg",
+      "photos": [
+        "/photos/bedroom/b67.jpg",
+        "/photos/bedroom/b68.jpg"
+      ],
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+    },
+    {
+      "id": "mos-1212",
+      "name": "غرفة نوم MOS1212",
+      "categoryId": "722",
+      "short": "سرير بظهر مقوّس بحدود بلون الخشب، مع مسند مبطّن.",
+      "pdpShort": "سرير بظهر مقوّس بحدود بلون الخشب، مع مسند مبطّن.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "جديد",
+      "image": "/photos/bedroom/b71.jpg",
+      "photos": [
+        "/photos/bedroom/b71.jpg",
+        "/photos/bedroom/b69.jpg",
+        "/photos/bedroom/b70.jpg"
+      ],
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+    },
+    {
+      "id": "mos-1213",
+      "name": "غرفة نوم MOS1213",
+      "categoryId": "722",
+      "short": "سرير بظهر مضلّع بلون نبيتي، بتشطيب مبطّن.",
+      "pdpShort": "سرير بظهر مضلّع بلون نبيتي، بتشطيب مبطّن.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "جديد",
+      "image": "/photos/bedroom/b72.jpg",
+      "photos": [
+        "/photos/bedroom/b72.jpg",
+        "/photos/bedroom/b73.jpg",
+        "/photos/bedroom/b74.jpg"
+      ],
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+    },
+    {
+      "id": "mos-1214",
+      "name": "غرفة نوم MOS1214",
+      "categoryId": "722",
+      "short": "سرير بظهر مموّج بلون أزرق، بتفاصيل مبطّنة.",
+      "pdpShort": "سرير بظهر مموّج بلون أزرق، بتفاصيل مبطّنة.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "جديد",
+      "image": "/photos/bedroom/b75.jpg",
+      "photos": [
+        "/photos/bedroom/b75.jpg"
+      ],
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+    },
+    {
+      "id": "mos-1215",
+      "name": "مكتب MOS1215",
+      "categoryId": "728",
+      "short": "مكتب بحواف منحنية ورف تحته، بلون خشب.",
+      "pdpShort": "مكتب بحواف منحنية ورف تحته، بلون خشب.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "جديد",
+      "image": "/photos/desk/m44.jpg",
+      "photos": [
+        "/photos/desk/m44.jpg"
+      ],
+      "colors": [],
+      "long": "مكتب من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
+    },
+    {
+      "id": "mos-1216",
+      "name": "مكتب MOS1216",
+      "categoryId": "728",
+      "short": "مكتب حائطي بلون وردي بدرجين.",
+      "pdpShort": "مكتب حائطي بلون وردي بدرجين.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "جديد",
+      "image": "/photos/desk/m45.jpg",
+      "photos": [
+        "/photos/desk/m45.jpg"
+      ],
+      "colors": [],
+      "long": "مكتب من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس."
     }
   ]
 }
