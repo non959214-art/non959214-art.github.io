@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { genLookup } from './gen-lookup.mjs';
 import { genStatic } from './gen-static.mjs';
+import { genWaCatalog } from './gen-wa-catalog.mjs';
 
 const SRC = 'docs';
 const OUT = 'dist';
@@ -16,6 +17,14 @@ try {
     genLookup(process.cwd());
 } catch (err) {
     console.warn('cf-build: gen-lookup اتخطّت —', err.message);
+}
+
+// كتالوج واتساب: بيتولّد من نفس المنتجات قبل النسخ، فالرد التلقائي بيفضل متزامن مع المتجر
+try {
+    const wa = genWaCatalog(process.cwd());
+    console.log(`cf-build: wa-catalog — ${wa.count} موديل`);
+} catch (err) {
+    console.warn('cf-build: gen-wa-catalog اتخطّت —', err.message);
 }
 
 fs.rmSync(OUT, { recursive: true, force: true });

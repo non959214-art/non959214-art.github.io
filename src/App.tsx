@@ -644,6 +644,8 @@ function ProductPage({ product }: { product: Product }) {
         'السلام عليكم، عايز أستفسر عن الموديل ده:',
         `1) ${pdpName} — الكود: ${pdpCode} — الكمية: 1`,
         '',
+        `لينك الموديل: ${window.location.origin}/product/${product.id}/`,
+        '',
         'عدد الموديلات: 1 — إجمالي القطع: 1',
         'ممكن أعرف المتاح منه وكام السعر وتكلفة التوصيل؟',
     ].join('\n'))}`;
