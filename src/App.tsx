@@ -736,6 +736,11 @@ function ProductPage({ product }: { product: Product }) {
                         ))}
                     </div>
                 )}
+                <section className="pdp-about">
+                    <h2 className="pdp-h2">عن المنتج</h2>
+                    <p>{product.long}</p>
+                </section>
+
                 <p className="pdp-color-note">{product.categoryId === '720' ? 'يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون.' : 'يتم تنفيذ اللون حسب رغبة العميل.'}</p>
                 {product.priceLabel && <p className="pdp-price pdp-price-range">{product.priceLabel}</p>}
                 {product.priceNote && <p className="pdp-price-note">{product.priceNote}</p>}
@@ -761,11 +766,6 @@ function ProductPage({ product }: { product: Product }) {
                     title={product.categoryId === '720' ? 'موديلات مطبخ تانية' : 'موديلات تانية'}
                     items={others.map((p) => ({ src: p.image, href: `/product/${p.id}`, label: p.name }))}
                 />
-
-                <section className="pdp-about">
-                    <h2 className="pdp-h2">عن المنتج</h2>
-                    <p>{product.long}</p>
-                </section>
 
                 <div className="pdp-links">
                     <a href="#order">الخصوصية</a>
