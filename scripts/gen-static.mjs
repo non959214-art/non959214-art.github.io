@@ -89,7 +89,9 @@ export function genStatic(root, { pages = true, outDir = 'docs' } = {}) {
         const url = `${ORIGIN}/product/${p.id}/`;
         const html = pageHtml(shell, {
             title: `${p.name} | ${SITE_NAME}`,
-            description: `${p.pdpShort || p.short} اطلب الموديل أو استفسر عنه على واتساب.`,
+            // وصف المعاينة في واتساب: الوصف القصير، وبعده نقطة، وبعده سطر الطلب —
+            // من غير النقطة كان الوصف والسطر بيلزقوا في بعض
+            description: `${(p.pdpShort || p.short).trim().replace(/[.،]\s*$/, '')}. اطلب الموديل أو استفسر عنه على واتساب.`,
             image: ORIGIN + p.image,
             url,
         });
