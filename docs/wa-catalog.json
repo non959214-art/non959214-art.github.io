@@ -1,6 +1,6 @@
 {
  "origin": "https://elmostafa-furniture.pages.dev",
- "count": 633,
+ "count": 657,
  "models": {
   "MOS100": {
    "code": "MOS100",
@@ -6346,6 +6346,246 @@
    "photos": [],
    "page": "https://elmostafa-furniture.pages.dev/product/mos-1216/",
    "caption": "مكتب\nالكود: MOS1216\n\nمكتب حائطي بلون وردي بدرجين.\n\nمكتب من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1216/"
+  },
+  "MOS1221": {
+   "code": "MOS1221",
+   "name": "مطبخ بلون بيج بحواف وقاعدة خشب",
+   "categoryId": "720",
+   "short": "مطبخ بلون بيج بوحدات علوية وسفلية بحواف خشب، وسطح فاتح، وقاعدة خشب أسفل الوحدات.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k107.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1221/",
+   "caption": "مطبخ بلون بيج بحواف وقاعدة خشب\nالكود: MOS1221\n\nمطبخ بلون بيج بوحدات علوية وسفلية بحواف خشب، وسطح فاتح، وقاعدة خشب أسفل الوحدات.\n\nوحدة مطبخ من مجموعة موبيليات المصطفى. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1221/"
+  },
+  "MOS1222": {
+   "code": "MOS1222",
+   "name": "مطبخ بلون رمادي بسطح وظهر أسود",
+   "categoryId": "720",
+   "short": "مطبخ رمادي بوحدات علوية زجاجية وسطح أسود، مع وحدة بار بحواف خشب قدّامه.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k108.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1222/",
+   "caption": "مطبخ بلون رمادي بسطح وظهر أسود\nالكود: MOS1222\n\nمطبخ رمادي بوحدات علوية زجاجية وسطح أسود، مع وحدة بار بحواف خشب قدّامه.\n\nوحدة مطبخ من مجموعة موبيليات المصطفى. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1222/"
+  },
+  "MOS1223": {
+   "code": "MOS1223",
+   "name": "مطبخ خشب بوحدات زجاجية وأرفف مفتوحة",
+   "categoryId": "720",
+   "short": "مطبخ خشب بلون بني، بوحدات علوية زجاجية وأرفف مفتوحة، وسطح أسود.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k109.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1223/",
+   "caption": "مطبخ خشب بوحدات زجاجية وأرفف مفتوحة\nالكود: MOS1223\n\nمطبخ خشب بلون بني، بوحدات علوية زجاجية وأرفف مفتوحة، وسطح أسود.\n\nوحدة مطبخ من مجموعة موبيليات المصطفى. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1223/"
+  },
+  "MOS1225": {
+   "code": "MOS1225",
+   "name": "مطبخ بلون ليلكي بجزيرة وسطح فاتح",
+   "categoryId": "720",
+   "short": "مطبخ بلون ليلكي بوحدات علوية وسفلية، وسطح فاتح، وجزيرة بضلف مشرّحة.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k111.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1225/",
+   "caption": "مطبخ بلون ليلكي بجزيرة وسطح فاتح\nالكود: MOS1225\n\nمطبخ بلون ليلكي بوحدات علوية وسفلية، وسطح فاتح، وجزيرة بضلف مشرّحة.\n\nوحدة مطبخ من مجموعة موبيليات المصطفى. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1225/"
+  },
+  "MOS1226": {
+   "code": "MOS1226",
+   "name": "مطبخ كحلي بجزيرة وأرفف مفتوحة",
+   "categoryId": "720",
+   "short": "مطبخ كحلي بوحدات علوية وسفلية، وأرفف مفتوحة بحواف خشب، وسطح فاتح وجزيرة.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k112.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1226/",
+   "caption": "مطبخ كحلي بجزيرة وأرفف مفتوحة\nالكود: MOS1226\n\nمطبخ كحلي بوحدات علوية وسفلية، وأرفف مفتوحة بحواف خشب، وسطح فاتح وجزيرة.\n\nوحدة مطبخ من مجموعة موبيليات المصطفى. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1226/"
+  },
+  "MOS1227": {
+   "code": "MOS1227",
+   "name": "مطبخ خشب بني غامق بجزيرة سوداء",
+   "categoryId": "720",
+   "short": "مطبخ خشب بلون بني غامق بوحدات علوية وسفلية، وسطح أسود، وجزيرة بلون أسود.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k113.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1227/",
+   "caption": "مطبخ خشب بني غامق بجزيرة سوداء\nالكود: MOS1227\n\nمطبخ خشب بلون بني غامق بوحدات علوية وسفلية، وسطح أسود، وجزيرة بلون أسود.\n\nوحدة مطبخ من مجموعة موبيليات المصطفى. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1227/"
+  },
+  "MOS1228": {
+   "code": "MOS1228",
+   "name": "مطبخ خشب بني بمقابض سودا وسطح أسود",
+   "categoryId": "720",
+   "short": "مطبخ خشب بلون بني بخطوط واضحة، بمقابض سودا، وسطح أسود، وحوض وتليوقات سودا.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k114.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1228/",
+   "caption": "مطبخ خشب بني بمقابض سودا وسطح أسود\nالكود: MOS1228\n\nمطبخ خشب بلون بني بخطوط واضحة، بمقابض سودا، وسطح أسود، وحوض وتليوقات سودا.\n\nوحدة مطبخ من مجموعة موبيليات المصطفى. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1228/"
+  },
+  "MOS1229": {
+   "code": "MOS1229",
+   "name": "مطبخ خشب غامق بمقابض دهبي وسطح أبيض",
+   "categoryId": "720",
+   "short": "مطبخ خشب غامق بوحدات علوية طويلة، ومقابض دهبي، وسطح أبيض، وحوض أبيض بتليوقات دهبي.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k115.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1229/",
+   "caption": "مطبخ خشب غامق بمقابض دهبي وسطح أبيض\nالكود: MOS1229\n\nمطبخ خشب غامق بوحدات علوية طويلة، ومقابض دهبي، وسطح أبيض، وحوض أبيض بتليوقات دهبي.\n\nوحدة مطبخ من مجموعة موبيليات المصطفى. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1229/"
+  },
+  "MOS1230": {
+   "code": "MOS1230",
+   "name": "مطبخ أسود بباب زجاج ورف زجاجات",
+   "categoryId": "720",
+   "short": "مطبخ بلون أسود بوحدات علوية وسفلية، وباب زجاج، ورف زجاجات في الوحدة العالية، وسطح جرانيت.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k116.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1230/",
+   "caption": "مطبخ أسود بباب زجاج ورف زجاجات\nالكود: MOS1230\n\nمطبخ بلون أسود بوحدات علوية وسفلية، وباب زجاج، ورف زجاجات في الوحدة العالية، وسطح جرانيت.\n\nوحدة مطبخ من مجموعة موبيليات المصطفى. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1230/"
+  },
+  "MOS1231": {
+   "code": "MOS1231",
+   "name": "مطبخ كحلي لامع بوحدات زجاج",
+   "categoryId": "720",
+   "short": "مطبخ كحلي لامع بوحدات علوية زجاجية، وسطح أبيض، وظهر بلاط أسود، ووحدات سفلية بأدراج.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k117.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1231/",
+   "caption": "مطبخ كحلي لامع بوحدات زجاج\nالكود: MOS1231\n\nمطبخ كحلي لامع بوحدات علوية زجاجية، وسطح أبيض، وظهر بلاط أسود، ووحدات سفلية بأدراج.\n\nوحدة مطبخ من مجموعة موبيليات المصطفى. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1231/"
+  },
+  "MOS1232": {
+   "code": "MOS1232",
+   "name": "مطبخ رمادي غامق بفيديو",
+   "categoryId": "720",
+   "short": "مطبخ رمادي غامق بوحدات علوية وسفلية، وسطح أسود، وحوض ستانلس، ووحدات سفلية بأدراج.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k118.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1232/",
+   "caption": "مطبخ رمادي غامق بفيديو\nالكود: MOS1232\n\nمطبخ رمادي غامق بوحدات علوية وسفلية، وسطح أسود، وحوض ستانلس، ووحدات سفلية بأدراج.\n\nمطبخ عصري وأنيق تجربة طهي فريدة مع تصميمه المبتكر والمساحة الواسعة للتخزين. ✨ استمتع بتحضير أشهى المأكولات بوخزانات مغلقة تحمي أدوات المطبخ وتمنع تناثر الغبار والأوساخ. ✨ 🚀 أطلق إبداعك مع سطح الطهي الكبير والمستدام الذي يلبي احتياجاتك المختلفة. 🛡️ احمي مطبخك وعائلتك من درجات الحرارة المرتفعة بفضل نظام التبريد الفعال والممتاز. 💧 استفد من نظام التصريف السهل الذي يجعل تنظيف المكان مهمة ممتعة وسريعة. المطبخ المثالي لأسلوب حياة عصري، يشمل: ⚡ طاقة تخزين عالية في الأجهزة المنزلية لسهولة الحركة والتنظيم. ⚡ مستلزمات المطبخ عالية الجودة والمتانة لضمان تجربة استخدام ممتعة. ✨ تصميم عصري وأنيق يتناسب مع ديكورات المطابخ المتنوعة. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1232/"
+  },
+  "MOS1233": {
+   "code": "MOS1233",
+   "name": "غرفة نوم",
+   "categoryId": "722",
+   "short": "سرير خشب بني غامق بظهر مقسّم ومسند عريض، وقدم مرتفع بنفس التقسيم، مع كومودينو.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/b76.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1233/",
+   "caption": "غرفة نوم\nالكود: MOS1233\n\nسرير خشب بني غامق بظهر مقسّم ومسند عريض، وقدم مرتفع بنفس التقسيم، مع كومودينو.\n\nغرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1233/"
+  },
+  "MOS1234": {
+   "code": "MOS1234",
+   "name": "غرفة نوم",
+   "categoryId": "722",
+   "short": "سرير بقاعدة خشب منخفضة من غير أرجل، وظهر خشب بسيط، مع كومودينو خشب.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/b77.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1234/",
+   "caption": "غرفة نوم\nالكود: MOS1234\n\nسرير بقاعدة خشب منخفضة من غير أرجل، وظهر خشب بسيط، مع كومودينو خشب.\n\nغرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1234/"
+  },
+  "MOS1235": {
+   "code": "MOS1235",
+   "name": "غرفة نوم",
+   "categoryId": "722",
+   "short": "سرير خشب بني غامق بظهر مقسّم وقدم منحني، على أربع قوائم خشب.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/b78.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1235/",
+   "caption": "غرفة نوم\nالكود: MOS1235\n\nسرير خشب بني غامق بظهر مقسّم وقدم منحني، على أربع قوائم خشب.\n\nغرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1235/"
+  },
+  "MOS1236": {
+   "code": "MOS1236",
+   "name": "غرفة نوم",
+   "categoryId": "722",
+   "short": "سرير بلون بيج بظهر مضلّع وإضاءة مخفية، ودولاب مدمج على الجانبين بأرفف مفتوحة.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/b79.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1236/",
+   "caption": "غرفة نوم\nالكود: MOS1236\n\nسرير بلون بيج بظهر مضلّع وإضاءة مخفية، ودولاب مدمج على الجانبين بأرفف مفتوحة.\n\nغرفة نوم من مجموعة موبيليات المصطفى. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1236/"
+  },
+  "MOS1237": {
+   "code": "MOS1237",
+   "name": "سريرين اطفال بلون بيج بظهر مبطّن",
+   "categoryId": "723",
+   "short": "سريرين بظهر مبطّن بلون بيج وإطار خشب، مع كومودينو وتسريحة بمراية ودولاب بأبواب مرايا.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kids/n76.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1237/",
+   "caption": "سريرين اطفال بلون بيج بظهر مبطّن\nالكود: MOS1237\n\nسريرين بظهر مبطّن بلون بيج وإطار خشب، مع كومودينو وتسريحة بمراية ودولاب بأبواب مرايا.\n\nغرفة نوم اطفال من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1237/"
+  },
+  "MOS1238": {
+   "code": "MOS1238",
+   "name": "دولاب بني غامق بوحدات علوية وأدراج",
+   "categoryId": "727",
+   "short": "دولاب بلون بني غامق بوحدات علوية منفصلة، وأدراج في النص، ومقابض طويلة.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/storage/u51.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1238/",
+   "caption": "دولاب بني غامق بوحدات علوية وأدراج\nالكود: MOS1238\n\nدولاب بلون بني غامق بوحدات علوية منفصلة، وأدراج في النص، ومقابض طويلة.\n\nوحدة تخزين من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1238/"
+  },
+  "MOS1239": {
+   "code": "MOS1239",
+   "name": "دولاب خشب مفتوح بمرآة دهبي",
+   "categoryId": "727",
+   "short": "دولاب خشب مفتوح بأرفف وقضيب تعليق، وجارور بأدراج، ومرآة بإطار دهبي.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/storage/u52.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1239/",
+   "caption": "دولاب خشب مفتوح بمرآة دهبي\nالكود: MOS1239\n\nدولاب خشب مفتوح بأرفف وقضيب تعليق، وجارور بأدراج، ومرآة بإطار دهبي.\n\nوحدة تخزين من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1239/"
+  },
+  "MOS1240": {
+   "code": "MOS1240",
+   "name": "دولاب كريمي لامع بمقابض دهبي وإضاءة",
+   "categoryId": "727",
+   "short": "دولاب كريمي لامع بوحدات كبيرة وأدراج، ومقابض دهبي، ورفوف بإضاءة على الجنب.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/storage/u53.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1240/",
+   "caption": "دولاب كريمي لامع بمقابض دهبي وإضاءة\nالكود: MOS1240\n\nدولاب كريمي لامع بوحدات كبيرة وأدراج، ومقابض دهبي، ورفوف بإضاءة على الجنب.\n\nوحدة تخزين من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1240/"
+  },
+  "MOS1241": {
+   "code": "MOS1241",
+   "name": "دولاب كريمي بمرآة بيضاوية وتسريحة",
+   "categoryId": "727",
+   "short": "دولاب كريمي بوحدات كبيرة، وجنب مضلّع، وتسريحة بمرآة بيضاوية بإضاءة، وبوف.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/storage/u54.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1241/",
+   "caption": "دولاب كريمي بمرآة بيضاوية وتسريحة\nالكود: MOS1241\n\nدولاب كريمي بوحدات كبيرة، وجنب مضلّع، وتسريحة بمرآة بيضاوية بإضاءة، وبوف.\n\nوحدة تخزين من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1241/"
+  },
+  "MOS1242": {
+   "code": "MOS1242",
+   "name": "دولاب خشب بتسريحة ومرآة",
+   "categoryId": "727",
+   "short": "دولاب خشب بلون بني ببابين طويلين، وتسريحة بأدراج ومرآة بإضاءة، وكرسي بلون وردي.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/storage/u55.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1242/",
+   "caption": "دولاب خشب بتسريحة ومرآة\nالكود: MOS1242\n\nدولاب خشب بلون بني ببابين طويلين، وتسريحة بأدراج ومرآة بإضاءة، وكرسي بلون وردي.\n\nوحدة تخزين من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1242/"
+  },
+  "MOS1243": {
+   "code": "MOS1243",
+   "name": "دولاب رمادي غامق بمقابض دهبي",
+   "categoryId": "727",
+   "short": "دولاب رمادي غامق بوحدات كبيرة ومقابض دهبي طويلة، ووحدة أرفف مفتوحة على الجنب.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/storage/u56.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1243/",
+   "caption": "دولاب رمادي غامق بمقابض دهبي\nالكود: MOS1243\n\nدولاب رمادي غامق بوحدات كبيرة ومقابض دهبي طويلة، ووحدة أرفف مفتوحة على الجنب.\n\nوحدة تخزين من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1243/"
+  },
+  "MOS1244": {
+   "code": "MOS1244",
+   "name": "دولاب بيج لامع بمرآة بإضاءة",
+   "categoryId": "727",
+   "short": "دولاب بيج لامع بوحدات كبيرة ومقابض سودا، ومرآة طويلة بإضاءة، وجارور معلّق.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/storage/u57.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1244/",
+   "caption": "دولاب بيج لامع بمرآة بإضاءة\nالكود: MOS1244\n\nدولاب بيج لامع بوحدات كبيرة ومقابض سودا، ومرآة طويلة بإضاءة، وجارور معلّق.\n\nوحدة تخزين من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1244/"
+  },
+  "MOS1245": {
+   "code": "MOS1245",
+   "name": "دولاب أخضر فاتح ببابين أبيض",
+   "categoryId": "727",
+   "short": "دولاب أخضر فاتح ببابين بلون أبيض ومقابض دهبي، ووحدة أرفف مفتوحة، وإضاءة سبوتات من فوق.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/storage/u58.jpg",
+   "photos": [],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1245/",
+   "caption": "دولاب أخضر فاتح ببابين أبيض\nالكود: MOS1245\n\nدولاب أخضر فاتح ببابين بلون أبيض ومقابض دهبي، ووحدة أرفف مفتوحة، وإضاءة سبوتات من فوق.\n\nوحدة تخزين من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1245/"
   }
  }
 }
