@@ -750,6 +750,20 @@ function ProductPage({ product }: { product: Product }) {
 
                 <section className="pdp-about">
                     <h2 className="pdp-h2">عن المنتج</h2>
+                    {product.specs && product.specs.length > 0 && (
+                        <div className="pdp-specs">
+                            {product.specs.map((group) => (
+                                <div className="pdp-specs-group" key={group.title}>
+                                    <p className="pdp-specs-title">{group.title}</p>
+                                    <ul className="pdp-specs-list">
+                                        {group.items.map((item) => (
+                                            <li key={item}>{item}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                     <p>{product.long}</p>
                 </section>
 

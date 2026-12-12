@@ -461,6 +461,11 @@ body { background: #0d0d0f; }
 .pdp-stamp b { font-size: 15px; }
 .pdp-stamp span { font-size: 10px; }
 
+.pdp-specs { margin: 2px 0 14px; }
+.pdp-specs-group + .pdp-specs-group { margin-top: 12px; }
+.pdp-specs-title { color: #ececee; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.pdp-specs-list { margin: 0; padding-inline-start: 18px; }
+.pdp-specs-list li { color: rgba(236, 236, 238, 0.78); font-size: 13.5px; line-height: 1.9; }
 .pdp-about { margin-top: 26px; }
 .pdp-h2 { font-size: 20px; font-weight: 700; text-align: end; margin-bottom: 8px; }
 .pdp-about p { color: rgba(236, 236, 238, 0.78); font-size: 13.5px; line-height: 2; }
