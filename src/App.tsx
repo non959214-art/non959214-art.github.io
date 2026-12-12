@@ -1,10 +1,56 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 const logo = '/photos/logo.webp';
 const mapImg = '/photos/map-minya.jpg';
 const phHero = '/photos/hero-living-room.jpg';
 import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, mapDirectionsUrl, money, orderedCategories, products, store, storeDayNumber, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
+
+/* ---------- عنوان ووصف وصورة المشاركة ---------- */
+
+// واتساب وفيسبوك ما بيشغّلوش جافاسكريبت، فالمعاينة بتتقرا من الـ HTML نفسه:
+// مع البناء بنولّد نسخة من index.html لكل موديل وكل قسم فيها العنوان والوصف وصورة
+// الموديل (scripts/gen-static.mjs). الهوك ده بيحدّث نفس القيم مع التنقّل جوّه الموقع.
+const SITE_ORIGIN = 'https://elmostafa-furniture.pages.dev';
+const SITE_NAME = 'موبيليات المصطفى';
+
+function usePageMeta({ title, description, image, noindex }: { title: string; description: string; image?: string; noindex?: boolean }) {
+    const { pathname } = useLocation();
+    useEffect(() => {
+        const url = SITE_ORIGIN + pathname;
+        document.title = title;
+        const setMeta = (key: 'name' | 'property', name: string, content: string) => {
+            let el = document.head.querySelector(`meta[${key}="${name}"]`);
+            if (!el) {
+                el = document.createElement('meta');
+                el.setAttribute(key, name);
+                document.head.appendChild(el);
+            }
+            el.setAttribute('content', content);
+        };
+        setMeta('name', 'description', description);
+        setMeta('property', 'og:title', title);
+        setMeta('property', 'og:description', description);
+        setMeta('property', 'og:url', url);
+        if (image) setMeta('property', 'og:image', image.startsWith('http') ? image : SITE_ORIGIN + image);
+        let canonical = document.head.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+            canonical = document.createElement('link');
+            canonical.setAttribute('rel', 'canonical');
+            document.head.appendChild(canonical);
+        }
+        canonical.setAttribute('href', url);
+        const robots = document.head.querySelector('meta[name="robots"]');
+        if (noindex && !robots) {
+            const el = document.createElement('meta');
+            el.setAttribute('name', 'robots');
+            el.setAttribute('content', 'noindex,follow');
+            document.head.appendChild(el);
+        } else if (!noindex && robots) {
+            robots.remove();
+        }
+    }, [title, description, image, noindex, pathname]);
+}
 
 /* ---------- icons ---------- */
 
@@ -344,6 +390,11 @@ function OfferBanner({ product }: { product: Product }) {
 }
 
 function Home() {
+    usePageMeta({
+        title: `${SITE_NAME} | أثاث ومطابخ وانتريهات`,
+        description: 'مطابخ، انتريهات، ركنات، غرف نوم، سفرة، وحدات تخزين ومكاتب. اسأل عن أي موديل على واتساب.',
+        image: phHero,
+    });
     // كل صفوف اليوم بتتحسب مرة واحدة، وبعضها ما بيتكررش فيها موديل.
     const rows = useMemo(() => {
         const day = storeDayNumber();
@@ -494,6 +545,11 @@ function Home() {
 /* ---------- categories ---------- */
 
 function Categories() {
+    usePageMeta({
+        title: `الأقسام | ${SITE_NAME}`,
+        description: 'كل أقسام موبيليات المصطفى: مطابخ، سفرة، نوم، نوم أطفال، ركنات، انتريهات، صالون، وحدات تخزين، مكتب وديكورات خشبية.',
+        image: phHero,
+    });
     const [q, setQ] = useState('');
     const list = useMemo(() => orderedCategories.filter((c) => c.name.includes(q.trim())), [q]);
     return (
@@ -519,6 +575,11 @@ function CategoryPage({ cat }: { cat: Category }) {
     const items = products.filter((p) => p.categoryId === cat.id);
     // ترتيب القسم: افتراضي «ترتيب اليوم» — خلط ثابت بتاريخ النهارده (بيتغير بعد نص الليل)،
     // و«الأحدث» ترتيب حقيقي من الأحدث للأقدم.
+    usePageMeta({
+        title: `${cat.name} | ${SITE_NAME}`,
+        description: `${items.length} موديل ${cat.name} في ${SITE_NAME}. اتفرج على الصور، واطلب أو استفسر عن أي موديل على واتساب.`,
+        image: items[0]?.image || phHero,
+    });
     const [sort, setSort] = useState('day');
     const day = storeDayNumber();
     const ordered = useMemo(
@@ -604,6 +665,11 @@ function ProductPage({ product }: { product: Product }) {
         }
         setCopied(true);
     };
+    usePageMeta({
+        title: `${product.name} | ${SITE_NAME}`,
+        description: `${product.pdpShort || product.short} اطلب الموديل أو استفسر عنه على واتساب.`,
+        image: product.image,
+    });
     const sameCat = products.filter((p) => p.id !== product.id && p.categoryId === product.categoryId);
     const others = [...sameCat, ...products.filter((p) => p.id !== product.id && p.categoryId !== product.categoryId)].slice(0, 6);
     return (
@@ -714,17 +780,32 @@ function ProductPage({ product }: { product: Product }) {
 /* ---------- search ---------- */
 
 function SearchPage() {
-    const [q, setQ] = useState('');
+    // البحث بيتخزّن في اللينك (?q=) عشان تقدر تبعته لحد أو ترجع له بعدين.
+    const [params, setParams] = useSearchParams();
+    const q = params.get('q') ?? '';
     const [cat, setCat] = useState('all');
     const [sort, setSort] = useState('default');
-    const list = products.filter((p) => (cat === 'all' || p.categoryId === cat) && p.name.includes(q.trim()));
+    const setQ = (value: string) => {
+        const next = new URLSearchParams(params);
+        if (value.trim()) next.set('q', value);
+        else next.delete('q');
+        setParams(next, { replace: true });
+    };
+    const needle = q.trim().toLowerCase();
+    const list = products.filter((p) => (cat === 'all' || p.categoryId === cat)
+        && (!needle || p.name.toLowerCase().includes(needle) || p.id.toLowerCase().includes(needle)));
+    usePageMeta({
+        title: `تصفّح المنتجات | ${SITE_NAME}`,
+        description: 'ابحث بالاسم أو بكود الموديل في موبيليات المصطفى، أو اتفرج على الأقسام.',
+        image: phHero,
+    });
     return (
         <Shell>
             <h1 className="store-title">تصفّح المنتجات</h1>
-            <p className="store-lead">ابحث، فلتر، رتب، اعثر على اللي بتدور عليه.</p>
+            <p className="store-lead">ابحث بالاسم أو بكود الموديل، واختار القسم.</p>
             <label className="store-search">
                 <IconSearch size={18} />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن منتج أو اكتب كود الموديل..." aria-label="ابحث عن منتج" />
             </label>
             <select className="store-select" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="الفئة">
                 <option value="all">كل الفئات</option>
@@ -736,7 +817,50 @@ function SearchPage() {
             <p className="store-count">{list.length} منتج</p>
             {list.length > 0
                 ? <div className="store-grid">{list.map((p) => <ProductCard key={p.id} product={p} action="أضف للسلة" />)}</div>
-                : <p className="store-empty-line">مفيش منتجات مطابقة للبحث ده.</p>}
+                : (
+                    <div className="store-empty">
+                        <span className="store-empty-icon"><IconSearch size={28} /></span>
+                        <h2 className="store-empty-title">مفيش نتائج</h2>
+                        <p className="store-empty-text">
+                            {needle
+                                ? `مفيش موديل بالاسم «${q.trim()}». جرّب تكتب كود الموديل (زي MOS1057) في بحث الكود، أو اتفرج على الأقسام.`
+                                : 'مفيش موديلات في القسم ده دلوقتي. اتفرج على الأقسام التانية.'}
+                        </p>
+                        <div className="store-empty-actions">
+                            <a className="store-btn store-btn-gold" href="/lookup/">بحث بالكود</a>
+                            <Link className="store-btn store-btn-ghost" to="/categories">كل الأقسام</Link>
+                        </div>
+                    </div>
+                )}
+        </Shell>
+    );
+}
+
+/* ---------- صفحة مش موجودة ---------- */
+
+// أي لينك غلط أو موديل اتشال: رسالة عربي واضحة وطريق رجوع، بدل صفحة فاضية.
+function NotFoundPage({ product = false }: { product?: boolean }) {
+    usePageMeta({
+        title: `الصفحة مش موجودة | ${SITE_NAME}`,
+        description: 'اللينك ده مش موجود في موبيليات المصطفى. تقدر تتفرج على الأقسام أو تدوّر بكود الموديل.',
+        image: phHero,
+        noindex: true,
+    });
+    return (
+        <Shell>
+            <div className="store-empty">
+                <span className="store-empty-icon"><IconSearch size={28} /></span>
+                <h2 className="store-empty-title">{product ? 'المنتج ده مش موجود' : 'الصفحة دي مش موجودة'}</h2>
+                <p className="store-empty-text">
+                    {product
+                        ? 'يمكن الكود اتكتب غلط أو الموديل اتشال من المتجر. اكتب الكود في بحث الكود، أو اتفرج على الأقسام.'
+                        : 'يمكن اللينك قديم أو فيه غلطة. تقدر ترجع للرئيسية أو تتفرج على الأقسام.'}
+                </p>
+                <div className="store-empty-actions">
+                    <Link className="store-btn store-btn-gold" to="/categories">الأقسام</Link>
+                    <a className="store-btn store-btn-ghost" href="/lookup/">بحث بالكود</a>
+                </div>
+            </div>
         </Shell>
     );
 }
@@ -2063,6 +2187,9 @@ export function App() {
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/game" element={<GamePage />} />
                 <Route path="/quiz" element={<GamePage />} />
+                {/* موديل مش موجود، وأي لينك تاني مالوش صفحة */}
+                <Route path="/product/*" element={<NotFoundPage product />} />
+                <Route path="*" element={<NotFoundPage />} />
             </Routes>
             </CartProvider>
         </div>

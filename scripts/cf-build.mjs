@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { genLookup } from './gen-lookup.mjs';
+import { genStatic } from './gen-static.mjs';
 
 const SRC = 'docs';
 const OUT = 'dist';
@@ -25,4 +26,7 @@ fs.cpSync(SRC, OUT, {
 
 if (!fs.existsSync(path.join(OUT, 'index.html'))) throw new Error('index.html مش موجود في dist');
 if (fs.existsSync(path.join(OUT, '404.html'))) throw new Error('404.html لسه موجود في dist');
+
+// robots.txt و sitemap.xml وصفحة معاينة لكل موديل وقسم (عنوان ووصف وصورة المشاركة).
+genStatic(process.cwd(), { pages: true, outDir: OUT });
 console.log('cf-build: dist ->', fs.readdirSync(OUT).sort().join(', '));

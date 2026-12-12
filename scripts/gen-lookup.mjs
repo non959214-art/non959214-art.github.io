@@ -392,6 +392,30 @@ export function genLookup(root = process.cwd()) {
             1,
         ) + '\n',
     );
+    // مانيفست المتجر نفسه: صفحة البحث بالكود ليها مانيفستها فوق (اسمها «بحث بالكود»
+    // وبتفتح /lookup/)، فالمتجر بياخد مانيفست باسمه بيفتح الرئيسية.
+    fs.writeFileSync(
+        path.join(root, 'docs/manifest-store.webmanifest'),
+        JSON.stringify(
+            {
+                name: 'موبيليات المصطفى',
+                short_name: 'المصطفى',
+                lang: 'ar',
+                dir: 'rtl',
+                start_url: '/',
+                scope: '/',
+                display: 'standalone',
+                background_color: '#0d0d0f',
+                theme_color: '#0d0d0f',
+                icons: [
+                    { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+                    { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+                ],
+            },
+            null,
+            1,
+        ) + '\n',
+    );
     console.log('gen-lookup: docs/lookup/index.html —', data.items.length, 'موديل');
     return data.items.length;
 }
