@@ -60,8 +60,8 @@ export function genStatic(root, { pages = true, outDir = 'docs' } = {}) {
     const urls = [
         `${ORIGIN}/`,
         `${ORIGIN}/categories`,
-        ...cats.map((id) => `${ORIGIN}/category/${id}`),
-        ...products.map((p) => `${ORIGIN}/product/${p.id}`),
+        ...cats.map((id) => `${ORIGIN}/category/${id}/`),
+        ...products.map((p) => `${ORIGIN}/product/${p.id}/`),
     ];
     const sitemap = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -86,7 +86,7 @@ export function genStatic(root, { pages = true, outDir = 'docs' } = {}) {
     let made = 0;
 
     for (const p of products) {
-        const url = `${ORIGIN}/product/${p.id}`;
+        const url = `${ORIGIN}/product/${p.id}/`;
         const html = pageHtml(shell, {
             title: `${p.name} | ${SITE_NAME}`,
             description: `${p.pdpShort || p.short} اطلب الموديل أو استفسر عنه على واتساب.`,
@@ -102,7 +102,7 @@ export function genStatic(root, { pages = true, outDir = 'docs' } = {}) {
     for (const id of cats) {
         const name = catNames.get(id);
         const n = products.filter((p) => p.categoryId === id).length;
-        const url = `${ORIGIN}/category/${id}`;
+        const url = `${ORIGIN}/category/${id}/`;
         const html = pageHtml(shell, {
             title: `${name} | ${SITE_NAME}`,
             description: `${n} موديل ${name} في ${SITE_NAME}. اتفرج على الصور، واطلب أو استفسر عن أي موديل على واتساب.`,
