@@ -722,7 +722,7 @@ function ProductPage({ product }: { product: Product }) {
                         aria-label={copied ? 'تم نسخ الكود' : `نسخ كود ${pdpCode}`}
                     >{copied ? 'تم النسخ' : 'نسخ'}</button>
                 </div>
-                <p className="pdp-color-note">متاح تنفيذ اللون حسب الرغبة</p>
+                <p className="pdp-color-note">{product.categoryId === '720' ? 'يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون.' : 'يتم تنفيذ اللون حسب رغبة العميل.'}</p>
                 {product.priceLabel && <p className="pdp-price pdp-price-range">{product.priceLabel}</p>}
                 {product.priceNote && <p className="pdp-price-note">{product.priceNote}</p>}
 
