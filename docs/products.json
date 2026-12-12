@@ -12395,6 +12395,216 @@
       "clip": "/photos/clips/k93.mp4",
       "preview": "/photos/clips/k93.mp4",
       "videoItem": true
+    },
+    {
+      "id": "mos-1201",
+      "name": "غرفة نوم بيج بظهر عالي وخطوط ذهبية MOS1201",
+      "categoryId": "722",
+      "short": "سرير بيج بظهر عالي مفصّل وخطوط ذهبية، مع كومودينو وتسريحة بمراية.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "فيديو",
+      "image": "/photos/bedroom/b57.jpg",
+      "photos": [
+        "/photos/bedroom/b57.jpg"
+      ],
+      "fit": "cover",
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+      "pdpShort": "سرير بيج بظهر عالي مفصّل وخطوط ذهبية، مع كومودينو وتسريحة بمراية.",
+      "clip": "/photos/clips/b35.mp4",
+      "preview": "/photos/clips/b35.mp4",
+      "videoItem": true
+    },
+    {
+      "id": "mos-1202",
+      "name": "غرفة نوم كريمي بسرير مبطّن ودولاب بمرايا MOS1202",
+      "categoryId": "722",
+      "short": "سرير كريمي بظهر مقوّس مبطّن، مع تسريحة بمراية بيضا ودولاب بأبواب مرايا.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "فيديو",
+      "image": "/photos/bedroom/b58.jpg",
+      "photos": [
+        "/photos/bedroom/b58.jpg"
+      ],
+      "fit": "cover",
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+      "pdpShort": "سرير كريمي بظهر مقوّس مبطّن، مع تسريحة بمراية بيضا ودولاب بأبواب مرايا.",
+      "clip": "/photos/clips/b36.mp4",
+      "preview": "/photos/clips/b36.mp4",
+      "videoItem": true
+    },
+    {
+      "id": "mos-1203",
+      "name": "غرفة نوم رمادي بيج بظهر عالي MOS1203",
+      "categoryId": "722",
+      "short": "سرير رمادي بيج بظهر عالي مفصّل، مع تسريحة بمراية مدوّرة وكومودينو.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "فيديو",
+      "image": "/photos/bedroom/b59.jpg",
+      "photos": [
+        "/photos/bedroom/b59.jpg"
+      ],
+      "fit": "cover",
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+      "pdpShort": "سرير رمادي بيج بظهر عالي مفصّل، مع تسريحة بمراية مدوّرة وكومودينو.",
+      "clip": "/photos/clips/b37.mp4",
+      "preview": "/photos/clips/b37.mp4",
+      "videoItem": true
+    },
+    {
+      "id": "mos-1204",
+      "name": "غرفة نوم بيج بخطوط ذهبية وإضاءة في الظهر MOS1204",
+      "categoryId": "722",
+      "short": "سرير بيج بخطوط ذهبية وإضاءة في الظهر، مع تسريحة بمراية وبنش بأدراج.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "فيديو",
+      "image": "/photos/bedroom/b60.jpg",
+      "photos": [
+        "/photos/bedroom/b60.jpg"
+      ],
+      "fit": "cover",
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+      "pdpShort": "سرير بيج بخطوط ذهبية وإضاءة في الظهر، مع تسريحة بمراية وبنش بأدراج.",
+      "clip": "/photos/clips/b38.mp4",
+      "preview": "/photos/clips/b38.mp4",
+      "videoItem": true
+    },
+    {
+      "id": "mos-1205",
+      "name": "غرفة نوم رمادي بظهر موّاج MOS1205",
+      "categoryId": "722",
+      "short": "سرير رمادي بظهر موّاج مرتفع، مع تسريحة بمراية عالية وبنش وكومودينو مدوّر.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "فيديو",
+      "image": "/photos/bedroom/b61.jpg",
+      "photos": [
+        "/photos/bedroom/b61.jpg"
+      ],
+      "fit": "cover",
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+      "pdpShort": "سرير رمادي بظهر موّاج مرتفع، مع تسريحة بمراية عالية وبنش وكومودينو مدوّر.",
+      "clip": "/photos/clips/b39.mp4",
+      "preview": "/photos/clips/b39.mp4",
+      "videoItem": true
+    },
+    {
+      "id": "mos-1206",
+      "name": "غرفة نوم بيج بسرير مبطّن وتسريحة بيضا MOS1206",
+      "categoryId": "722",
+      "short": "سرير بيج بظهر مبطّن بخطوط طولية، مع كومودينو وتسريحة بيضا بثلاث أدراج.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "فيديو",
+      "image": "/photos/bedroom/b62.jpg",
+      "photos": [
+        "/photos/bedroom/b62.jpg"
+      ],
+      "fit": "cover",
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+      "pdpShort": "سرير بيج بظهر مبطّن بخطوط طولية، مع كومودينو وتسريحة بيضا بثلاث أدراج.",
+      "clip": "/photos/clips/b40.mp4",
+      "preview": "/photos/clips/b40.mp4",
+      "videoItem": true
+    },
+    {
+      "id": "mos-1207",
+      "name": "غرفة نوم رمادي بظهر عالي وخطوط ذهبية MOS1207",
+      "categoryId": "722",
+      "short": "سرير رمادي بظهر عالي مفصّل وخطوط ذهبية، مع تسريحة بمراية وكومودينو وبنش.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "فيديو",
+      "image": "/photos/bedroom/b63.jpg",
+      "photos": [
+        "/photos/bedroom/b63.jpg"
+      ],
+      "fit": "cover",
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+      "pdpShort": "سرير رمادي بظهر عالي مفصّل وخطوط ذهبية، مع تسريحة بمراية وكومودينو وبنش.",
+      "clip": "/photos/clips/b41.mp4",
+      "preview": "/photos/clips/b41.mp4",
+      "videoItem": true
+    },
+    {
+      "id": "mos-1208",
+      "name": "غرفة نوم بيضا بسرير مبطّن وكومودينو بشاحن MOS1208",
+      "categoryId": "722",
+      "short": "سرير بيضا بظهر مبطّن، مع تسريحة بمراية مدوّرة وكومودينو فيه شاحن لاسلكي وإضاءة.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "فيديو",
+      "image": "/photos/bedroom/b64.jpg",
+      "photos": [
+        "/photos/bedroom/b64.jpg"
+      ],
+      "fit": "cover",
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+      "pdpShort": "سرير بيضا بظهر مبطّن، مع تسريحة بمراية مدوّرة وكومودينو فيه شاحن لاسلكي وإضاءة.",
+      "clip": "/photos/clips/b42.mp4",
+      "preview": "/photos/clips/b42.mp4",
+      "videoItem": true
+    },
+    {
+      "id": "mos-1209",
+      "name": "غرفة نوم بيج بظهر مبطّن وتسريحة بمراية مقوّسة MOS1209",
+      "categoryId": "722",
+      "short": "سرير بيج بظهر مبطّن وخطوط ذهبية، مع كومودينو وتسريحة بمراية مقوّسة ودولاب بأبواب مرايا.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "فيديو",
+      "image": "/photos/bedroom/b65.jpg",
+      "photos": [
+        "/photos/bedroom/b65.jpg"
+      ],
+      "fit": "cover",
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+      "pdpShort": "سرير بيج بظهر مبطّن وخطوط ذهبية، مع كومودينو وتسريحة بمراية مقوّسة ودولاب بأبواب مرايا.",
+      "clip": "/photos/clips/b43.mp4",
+      "preview": "/photos/clips/b43.mp4",
+      "videoItem": true
+    },
+    {
+      "id": "mos-1210",
+      "name": "غرفة نوم كلاسيك بيج بظهر محفور MOS1210",
+      "categoryId": "722",
+      "short": "سرير كلاسيك بيج بظهر محفور، مع كومودينو وتسريحة بمرايا.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "فيديو",
+      "image": "/photos/bedroom/b66.jpg",
+      "photos": [
+        "/photos/bedroom/b66.jpg"
+      ],
+      "fit": "cover",
+      "colors": [],
+      "long": "غرفة نوم من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.",
+      "pdpShort": "سرير كلاسيك بيج بظهر محفور، مع كومودينو وتسريحة بمرايا.",
+      "clip": "/photos/clips/b44.mp4",
+      "preview": "/photos/clips/b44.mp4",
+      "videoItem": true
     }
   ]
 }
