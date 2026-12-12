@@ -212,6 +212,8 @@ function CategoryCard({ cat }: { cat: Category }) {
 
 // مربع القسم زي الصورة اللي بعتتها: صورة كبيرة، واللوجو شفاف عليها، والاسم وتحته خط وفوقه سهم.
 function CategoryTile({ cat, image, empty = false }: { cat: Category; image: string; empty?: boolean }) {
+    // عدد الموديلات بيتحسب من المنتجات نفسها وقت العرض، مش رقم مكتوب في الكود، عشان يفضل مظبوط دايمًا
+    const n = products.filter((p) => p.categoryId === cat.id).length;
     return (
         <Link to={`/category/${cat.id}`} className="store-cattile">
             <span className={`store-cattile-media${empty ? ' store-cattile-media-empty' : ''}`}>
@@ -221,7 +223,10 @@ function CategoryTile({ cat, image, empty = false }: { cat: Category; image: str
                 <img className="store-cattile-logo" src={logo} alt="" aria-hidden="true" />
             </span>
             <span className="store-cattile-foot">
-                <span className="store-cattile-name">{cat.name}</span>
+                <span className="store-cattile-txt">
+                    <span className="store-cattile-name">{cat.name}</span>
+                    {n > 0 && <span className="store-cattile-count">{`${arabicNum(n)} موديل`}</span>}
+                </span>
                 <span className="store-cattile-arrow" aria-hidden="true">←</span>
             </span>
         </Link>
@@ -592,7 +597,7 @@ function CategoryPage({ cat }: { cat: Category }) {
                 <Link to="/">الرئيسية</Link><span>‹</span><Link to="/categories">الفئات</Link><span>‹</span><span>{cat.name}</span>
             </nav>
             <h1 className="store-title">{cat.name}</h1>
-            <p className="store-count">{items.length} منتج</p>
+            <p className="store-count">{`${arabicNum(items.length)} موديل`}</p>
             <select className="store-select" value={sort} onChange={(e) => setSort(e.target.value)} aria-label="ترتيب">
                 <option value="day">ترتيب اليوم</option>
                 <option value="newest">الأحدث</option>
@@ -741,7 +746,8 @@ function ProductPage({ product }: { product: Product }) {
                     <p>{product.long}</p>
                 </section>
 
-                <p className="pdp-color-note">{product.categoryId === '720' ? 'يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون.' : 'يتم تنفيذ اللون حسب رغبة العميل.'}</p>
+                {/* المطبخ: جملة المقاسات واللون بقت في وصف المنتج، فمش بنكرّرها تحت الكود */}
+                {product.categoryId !== '720' && <p className="pdp-color-note">يتم تنفيذ اللون حسب رغبة العميل.</p>}
                 {product.priceLabel && <p className="pdp-price pdp-price-range">{product.priceLabel}</p>}
                 {product.priceNote && <p className="pdp-price-note">{product.priceNote}</p>}
 
