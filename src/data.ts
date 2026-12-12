@@ -391,7 +391,7 @@ const kitchenProducts: Product[] = kitchenPhotos.map((photo, i) => ({
 export const salonPhotos = [a01, a02, a03, a04, a05, a06, a07];
 
 const salonShort = 'موديل انتريه من مجموعة موبيليات المصطفى.';
-const salonLong = 'موديل انتريه من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
+const salonLong = 'موديل انتريه من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
 
 export const salonProducts: Product[] = salonPhotos.map((photo, i) => ({
     id: `mos-${300 + i}`,
@@ -416,7 +416,7 @@ export const salonProducts: Product[] = salonPhotos.map((photo, i) => ({
 export const diningPhotos = [d01, d02, d03, d04, d05, d06, d07, d08, d09, d10];
 
 const diningShort = 'موديل سفرة من مجموعة موبيليات المصطفى.';
-const diningLong = 'موديل سفرة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
+const diningLong = 'موديل سفرة من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
 
 export const diningProducts: Product[] = diningPhotos.map((photo, i) => ({
     id: `mos-${200 + i}`,
@@ -438,7 +438,7 @@ export const diningProducts: Product[] = diningPhotos.map((photo, i) => ({
 export const storagePhotos = [u01, u02];
 
 const storageShort = 'وحدة تخزين من مجموعة موبيليات المصطفى.';
-const storageLong = 'وحدة تخزين من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
+const storageLong = 'وحدة تخزين من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
 
 export const storageProducts: Product[] = storagePhotos.map((photo, i) => ({
     id: `mos-${400 + i}`,
@@ -460,7 +460,7 @@ export const storageProducts: Product[] = storagePhotos.map((photo, i) => ({
 export const kidsPhotos = [n01];
 
 const kidsShort = 'غرفة اطفال من مجموعة موبيليات المصطفى.';
-const kidsLong = 'غرفة اطفال من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
+const kidsLong = 'غرفة اطفال من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
 
 export const kidsProducts: Product[] = kidsPhotos.map((photo, i) => ({
     id: `mos-${500 + i}`,
@@ -483,9 +483,9 @@ export const cornerPhotos = [r01, r02, r03, r04, r05, r06, r07, r08, r09, r10];
 export const bedroomPhotos = [b01, b02, b03, b04, b05, b06, b07];
 
 const cornerShort = 'ركنة من مجموعة موبيليات المصطفى.';
-const cornerLong = 'ركنة من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
+const cornerLong = 'ركنة من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
 const bedroomShort = 'غرفة نوم من مجموعة موبيليات المصطفى.';
-const bedroomLong = 'غرفة نوم من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
+const bedroomLong = 'غرفة نوم من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
 
 export const cornerProducts: Product[] = cornerPhotos.map((photo, i) => ({
     id: `mos-${600 + i}`,
@@ -523,7 +523,7 @@ export const bedroomProducts: Product[] = bedroomPhotos.map((photo, i) => ({
 export const deskPhotos = [m01, m02, m03, m04, m05, m06, m07, m08];
 
 const deskShort = 'مكتب من مجموعة موبيليات المصطفى.';
-const deskLong = 'مكتب من مجموعة موبيليات المصطفى. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
+const deskLong = 'مكتب من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.';
 
 export const deskProducts: Product[] = deskPhotos.map((photo, i) => ({
     id: `mos-${800 + i}`,
