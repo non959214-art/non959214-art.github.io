@@ -111,14 +111,14 @@ function MenuDrawer({ onClose }: { onClose: () => void }) {
                 <div className="store-drawer-head">
                     <span>تصفّح</span>
                     <button type="button" className="store-iconbtn" onClick={onClose} aria-label="إغلاق"><IconClose size={22} /></button>
-                </div>
+                    </div>
                 <Link className="store-drawer-link" to="/" onClick={onClose}>الرئيسية</Link>
                 <Link className="store-drawer-link" to="/categories" onClick={onClose}>الفئات</Link>
                 <div className="store-drawer-cats">
                     {orderedCategories.map((cat) => (
                         <Link key={cat.id} className="store-drawer-catlink" to={`/category/${cat.id}`} onClick={onClose}>{cat.name}</Link>
-                    ))}
-                </div>
+                        ))}
+                    </div>
                 <Link className="store-drawer-link" to="/search" onClick={onClose}>الأكثر مبيعاً</Link>
                 <Link className="store-drawer-link" to="/search" onClick={onClose}>العروض</Link>
                 <Link className="store-drawer-link" to="/game" onClick={onClose}>العب معانا</Link>
@@ -169,12 +169,12 @@ function SiteFooter() {
                 <div>
                     <h2 className="store-foot-h">تسوّق</h2>
                     <Link className="store-foot-link" to="/categories">جميع الفئات</Link>
-                </div>
+                    </div>
                 <div>
                     <h2 className="store-foot-h">تواصل معنا</h2>
                     <p className="store-foot-addr">{store.address}</p>
                     <Link className="store-foot-link" to="/contact">صفحة التواصل والموقع</Link>
-                </div>
+                    </div>
             </div>
             <p className="store-foot-copy">{store.copyright}</p>
         </footer>
@@ -318,7 +318,7 @@ function ProductCard({ product, action = 'اختر الخيارات', badgeSlot 
                     <a className="store-wa store-wa-card" href={store.whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="اسأل عن الموديل على واتساب">
                         <IconWhatsApp size={16} /> <span className="store-card-action-txt">واتساب</span>
                     </a>
-                </div>
+                    </div>
             </div>
         </article>
     );
@@ -368,13 +368,13 @@ function OfferBanner({ product }: { product: Product }) {
                     <p className="store-eyebrow">اليوم فقط</p>
                     <h2 className="store-sec-title">عرض اليوم · خصم {arabicNum(pct)}٪</h2>
                     <p className="store-sec-sub">العرض لين آخر اليوم، وبعد كده السعر يرجع زي ما كان</p>
-                </div>
+                    </div>
             </div>
             <Link to={`/product/${product.id}`} className="store-offer-card">
                 <div className="store-offer-media">
                     <img src={product.image} alt={name} loading="lazy" />
                     <span className="store-offer-flag">خصم {arabicNum(pct)}٪</span>
-                </div>
+                    </div>
                 <div className="store-offer-body">
                     <h3 className="store-offer-name">{name}</h3>
                     <p className="store-offer-code" dir="ltr">{code}</p>
@@ -383,7 +383,7 @@ function OfferBanner({ product }: { product: Product }) {
                         <span className="store-offer-new">{arabicNum(money(after))}</span>
                     </p>
                     <span className="store-offer-cta">شوف الموديل ←</span>
-                </div>
+                    </div>
             </Link>
         </section>
     );
@@ -439,7 +439,7 @@ function Home() {
                         <span>أعلى جودة وأفضل سعر</span>
                     </p>
                     <p className="store-hero-line">دقة التفاصيل تعكس مهارة أيدٍ محترفة، لنقدم جودة تُرى وتدوم.</p>
-                </div>
+                    </div>
                 <div className="store-hero-copy">
                     <p className="store-eyebrow">أثاث وديكور</p>
                     <h1 className="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</h1>
@@ -447,7 +447,7 @@ function Home() {
                     <div className="store-hero-actions">
                         <Link to="/categories" className="store-hero-link">تسوق حسب الغرفة <span aria-hidden="true">←</span></Link>
                     </div>
-                </div>
+                    </div>
             </section>
             <section className="store-sec store-codeband-sec">
                 <a className="store-codeband" href="/lookup/">
@@ -466,10 +466,10 @@ function Home() {
                         <p className="store-eyebrow">تصنيفات مختارة</p>
                         <p className="store-sec-sub">اختر من بين مجموعة متنوعة من الفئات</p>
                     </div>
-                </div>
+                    </div>
                 <div className="store-sec-tools">
                     <Link className="store-all" to="/categories">عرض الكل ←</Link>
-                </div>
+                    </div>
                 <div className="store-cattiles">
                     {orderedCategories.map((cat) => (
                         <CategoryTile
@@ -478,8 +478,8 @@ function Home() {
                             image={categoryCoverForDay(cat.id, storeDayNumber(), cat.image)}
                             empty={!products.some((p) => p.categoryId === cat.id)}
                         />
-                    ))}
-                </div>
+                        ))}
+                    </div>
             </section>
 
             <section className="store-sec store-sec-focus">
@@ -489,13 +489,13 @@ function Home() {
                         <h2 className="store-sec-title">منتجات مميزة</h2>
                         <p className="store-sec-sub">{`${arabicNum(featuredToday.length)} موديلات مختارة، بتتغير كل يوم`}</p>
                     </div>
-                </div>
+                    </div>
                 <div className="store-sec-tools">
                     <Link className="store-all" to="/search">عرض الكل ←</Link>
-                </div>
+                    </div>
                 <div className="store-grid store-featured-grid">
                     {featuredToday.map((p) => <ProductCard key={p.id} product={p} />)}
-                </div>
+                    </div>
             </section>
 
             {offerProduct ? (
@@ -507,13 +507,13 @@ function Home() {
                             <p className="store-eyebrow">اليوم فقط</p>
                             <h2 className="store-sec-title">عرض اليوم</h2>
                             <p className="store-sec-sub">موديلين مختارين لليوم، وبكرة غيرهم</p>
-                        </div>
+                            </div>
                     </div>
                     <div className="store-grid store-offer-grid">
                         {offerToday.map((p) => <ProductCard key={p.id} product={p} badgeSlot />)}
                     </div>
                 </section>
-            )}
+                )}
 
             {bestToday.length > 0 && (
                 <section className="store-sec store-sec-focus">
@@ -521,13 +521,13 @@ function Home() {
                         <div>
                             <p className="store-eyebrow">مختارات العملاء</p>
                             <h2 className="store-sec-title">الأكثر طلباً</h2>
-                        </div>
+                            </div>
                     </div>
                     <div className="store-grid store-best-grid">
                         {bestToday.map((p) => <ProductCard key={p.id} product={p} />)}
                     </div>
                 </section>
-            )}
+                )}
 
             <section className="store-road-sec">
                 <p className="store-road-eyebrow">لعبة جديدة</p>
@@ -610,8 +610,8 @@ function CategoryPage({ cat }: { cat: Category }) {
                         </a>
                         <Link className="store-btn store-btn-ghost" to="/categories">كل الأقسام</Link>
                     </div>
-                </div>
-            )}
+                    </div>
+                )}
         </Shell>
     );
 }
@@ -679,7 +679,7 @@ function ProductPage({ product }: { product: Product }) {
                     <div className={`pdp-circle${product.fit === 'contain' ? ' pdp-circle-fit' : ''}`}>
                         <img src={shot} alt={product.name} />
                     </div>
-                </div>
+                    </div>
 
                 {shots.length > 1 && <div className="pdp-thumbs" role="tablist" aria-label="صور الموديل">
                     {shots.map((s) => (
@@ -693,8 +693,8 @@ function ProductPage({ product }: { product: Product }) {
                         >
                             <img src={s} alt="" loading="lazy" decoding="async" />
                         </button>
-                    ))}
-                </div>}
+                        ))}
+                    </div>}
 
                 {product.clip ? <section className={`pdp-clip${product.videoItem ? ' pdp-clip-tall' : ''}`}>
                     <p className="pdp-clip-cap">فيديو قصير للموديل</p>
@@ -721,7 +721,21 @@ function ProductPage({ product }: { product: Product }) {
                         onClick={copyCode}
                         aria-label={copied ? 'تم نسخ الكود' : `نسخ كود ${pdpCode}`}
                     >{copied ? 'تم النسخ' : 'نسخ'}</button>
-                </div>
+                    </div>
+                {product.specs && product.specs.length > 0 && (
+                    <div className="pdp-specs">
+                        {product.specs.map((group) => (
+                            <div className="pdp-specs-group" key={group.title}>
+                                <p className="pdp-specs-title">{group.title}</p>
+                                <ul className="pdp-specs-list">
+                                    {group.items.map((item) => (
+                                        <li key={item}>{item}</li>
+                                ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
+                )}
                 <p className="pdp-color-note">{product.categoryId === '720' ? 'يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون.' : 'يتم تنفيذ اللون حسب رغبة العميل.'}</p>
                 {product.priceLabel && <p className="pdp-price pdp-price-range">{product.priceLabel}</p>}
                 {product.priceNote && <p className="pdp-price-note">{product.priceNote}</p>}
@@ -750,20 +764,6 @@ function ProductPage({ product }: { product: Product }) {
 
                 <section className="pdp-about">
                     <h2 className="pdp-h2">عن المنتج</h2>
-                    {product.specs && product.specs.length > 0 && (
-                        <div className="pdp-specs">
-                            {product.specs.map((group) => (
-                                <div className="pdp-specs-group" key={group.title}>
-                                    <p className="pdp-specs-title">{group.title}</p>
-                                    <ul className="pdp-specs-list">
-                                        {group.items.map((item) => (
-                                            <li key={item}>{item}</li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            ))}
-                        </div>
-                    )}
                     <p>{product.long}</p>
                 </section>
 
@@ -772,20 +772,20 @@ function ProductPage({ product }: { product: Product }) {
                     <a href="#order">الشروط</a>
                     <a href="#order">الاسترجاع</a>
                     <Link to="/contact">تواصل معنا</Link>
-                </div>
+                    </div>
             </div>
 
             <div className="pdp-bar">
                 <div>
                     <p className="pdp-bar-name">{pdpName}</p>
                     {product.priceShort && <p className="pdp-bar-price">{product.priceShort}</p>}
-                </div>
+                    </div>
                 <div className="pdp-bar-actions">
                     <a className="pdp-bar-wa" href={store.whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">
                         <IconWhatsApp size={20} />
                     </a>
                     <a className="pdp-bar-btn" href={waOrderHref} target="_blank" rel="noopener noreferrer">اطلب الآن</a>
-                </div>
+                    </div>
             </div>
         </Shell>
     );
@@ -843,7 +843,7 @@ function SearchPage() {
                         <div className="store-empty-actions">
                             <a className="store-btn store-btn-gold" href="/lookup/">بحث بالكود</a>
                             <Link className="store-btn store-btn-ghost" to="/categories">كل الأقسام</Link>
-                        </div>
+                            </div>
                     </div>
                 )}
         </Shell>
@@ -873,7 +873,7 @@ function NotFoundPage({ product = false }: { product?: boolean }) {
                 <div className="store-empty-actions">
                     <Link className="store-btn store-btn-gold" to="/categories">الأقسام</Link>
                     <a className="store-btn store-btn-ghost" href="/lookup/">بحث بالكود</a>
-                </div>
+                    </div>
             </div>
         </Shell>
     );
@@ -906,7 +906,7 @@ function CartPage() {
                         <p className="store-head-card-sub">لسه ما ضفتش أي منتج</p>
                     </div>
                     <span className="store-head-card-icon"><IconCart size={20} /></span>
-                </div>
+                    </div>
                 <EmptyCard
                     icon={<IconCart size={30} />}
                     title="السلة فاضية"
@@ -923,7 +923,7 @@ function CartPage() {
                 <div>
                     <h1 className="store-head-card-title">سلة المشتريات</h1>
                     <p className="store-head-card-sub">{count} قطعة في {items.length} موديل</p>
-                </div>
+                    </div>
                 <span className="store-head-card-icon"><IconCart size={20} /></span>
             </div>
 
@@ -940,7 +940,7 @@ function CartPage() {
                                 <span className="cart-qty-n">{it.qty}</span>
                                 <button type="button" onClick={() => setQty(it.product.id, it.qty + 1)} aria-label={`زيادة كمية ${it.product.name}`}>+</button>
                             </div>
-                        </div>
+                            </div>
                         <button type="button" className="cart-remove" onClick={() => remove(it.product.id)} aria-label={`حذف ${it.product.name} من السلة`}>
                             <IconClose size={16} />
                         </button>
@@ -960,7 +960,7 @@ function CartPage() {
                 <div className="cart-foot-links">
                     <Link to="/categories" className="store-btn store-btn-ghost">كمل تسوّق</Link>
                     <button type="button" className="cart-clear" onClick={clear}>فضّي السلة</button>
-                </div>
+                    </div>
             </div>
         </Shell>
     );
@@ -973,7 +973,7 @@ function WishlistPage() {
                 <div>
                     <h1 className="store-head-card-title">المفضلة</h1>
                     <p className="store-head-card-sub">ابدأ بحفظ منتجاتك المفضلة عشان تلاقيها هنا</p>
-                </div>
+                    </div>
                 <span className="store-head-card-icon"><IconHeart size={20} /></span>
             </div>
             <EmptyCard
@@ -1463,7 +1463,7 @@ function GamePage() {
                     </form>
                     <p className="store-game-stepsline">ركنه · غرفه نوم · سفره · مطبخ</p>
                 </section>
-            )}
+                )}
             {stage === 'pick' && (
                 <section className="store-game">
                     <div className={`store-timer${timeLeft <= 3 ? ' store-timer-hot' : ''}`} aria-live="polite">
@@ -1490,7 +1490,7 @@ function GamePage() {
                         <button type="button" className="store-quiz-back" onClick={restart}>ابدأ من الأول</button>
                     </div>
                 </section>
-            )}
+                )}
             {stage === 'result' && (
                 <section className="store-game store-game-result">
                     <p className="store-eyebrow">بيت {cleanName}</p>
@@ -1525,7 +1525,7 @@ function GamePage() {
                                     <span className="store-gate-lbl">{entering ? 'أهلاً بيك' : 'دوس على البوابة وادخل بيتك'}</span>
                                 </button>
                             </div>
-                        </div>
+                            </div>
                     ) : (
                         <div className="store-inside">
                             <div className="store-balloons">
@@ -1545,7 +1545,7 @@ function GamePage() {
                                             <span key={i} style={{ background: balloonColors[i % balloonColors.length], left: `${4 + i * 6.6}%`, animationDelay: `${i * 0.05}s` }} />
                                         ))}
                                     </div>
-                                )}
+                                    )}
                             </div>
                             <p className="store-game-popline">
                                 {allPopped ? 'مبروك عليك بيتك 🎉' : `فرقع البالونات (${arabicNum(popped.length)} من ${arabicNum(balloonColors.length)})`}
@@ -1581,15 +1581,15 @@ function GamePage() {
                                     <a className="store-btn" href={card} download="بيتك-في-موبيليات-المصطفى.png">
                                         <IconDownload size={17} /> نزّل كارت بيتك
                                     </a>
-                                )}
+                                    )}
                                 <button type="button" className="store-btn" onClick={restart}>العب تاني</button>
                             </div>
                             {card && <img className="store-quiz-card" src={card} alt="كارت بيتك" />}
                             <p className="store-quiz-text">كل مره تلعب فيها بتشوف موديلات مختلفه من شغلنا. اختار على ذوقك، وابعت اللعبه لصحابك يشوفوا هيبنوا بيتهم إزاي.</p>
-                        </div>
+                            </div>
                     )}
                 </section>
-            )}
+                )}
             {timeUp && (
                 <div className="store-tears" role="dialog" aria-label="خلص الوقت">
                     <div className="store-tears-drops" aria-hidden="true">
@@ -1611,8 +1611,8 @@ function GamePage() {
                         <button type="button" className="store-btn store-btn-gold store-tears-btn" onClick={retry}>حاول تاني</button>
                         <button type="button" className="store-btn store-tears-btn2" onClick={restart}>اغير الاسم</button>
                     </div>
-                </div>
-            )}
+                    </div>
+                )}
         </Shell>
     );
 }
@@ -2025,7 +2025,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                             </div>
                             <p className="road-hint">امسك العربية بإصبعك واسحبها في الطريق</p>
                             <div className="road-progress"><span ref={barRef} /></div>
-                        </div>
+                            </div>
                         <div
                             className="road-wrap"
                             ref={wrapRef}
@@ -2096,7 +2096,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                                     )}
                                 </svg>
                             )}
-                        </div>
+                            </div>
                     </div>
                 )}
 
@@ -2112,7 +2112,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                         <div className="road-actions">
                             <button type="button" className="store-btn store-btn-gold" onClick={retry}>حاول تاني</button>
                             <button type="button" className="store-btn" onClick={() => { setStage('name'); setName(''); }}>اغير الاسم</button>
-                        </div>
+                            </div>
                     </section>
                 )}
 
@@ -2139,7 +2139,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                                     ))}
                                 </div>
                             )}
-                        </div>
+                            </div>
                         <p className="store-game-popline">
                             {allPopped ? 'مبروك عليك أثاثك 🎉' : `فرقع البالونات (${arabicNum(popped.length)} من ${arabicNum(balloonColors.length)})`}
                         </p>
@@ -2155,7 +2155,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                                     <IconFacebook size={17} /> تابعنا على الفيس كل يوم لعبه جديده
                                 </a>
                             <button type="button" className="store-btn" onClick={retry}>العب تاني</button>
-                        </div>
+                            </div>
                     </section>
                 )}
             </div>
